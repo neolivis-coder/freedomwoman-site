@@ -229,6 +229,7 @@
   if (td) {
     const d = new Date();
     let s = fmt({ weekday: "long", day: "numeric", month: "long", year: "numeric" }, d);
+    if (lang === "fa") { try { const o = {}; new Intl.DateTimeFormat("fa-IR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).formatToParts(d).forEach((p) => { o[p.type] = p.value; }); s = `${o.weekday} ${o.day} ${o.month} ${o.year}`; } catch {} }
     if (lang === "fa") s += " · " + fmt({ day: "numeric", month: "long", year: "numeric" }, d, "fa-IR-u-ca-gregory");
     td.textContent = s;
   }
