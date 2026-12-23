@@ -20,7 +20,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, urllib.request, urllib.parse
-          key = os.environ['NEOCITIES_API_TOKEN']
+          key = os.environ['NEOCITIES_API_TOKEN'].strip()
           req = urllib.request.Request('https://neocities.org/api/list', headers={'Authorization': 'Bearer ' + key})
           files = json.load(urllib.request.urlopen(req))['files']
           n = 0
