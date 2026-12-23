@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>بیوگرافی — نیکا شاکرمی • زنان و آزادی</title>
+  <meta name="description" content="بیوگرافی نیکا شاکرمی، نوجوان ۱۷ ساله و یکی از شهدای خیزش زن، زندگی، آزادی، کشته‌شده توسط نیروهای امنیتی." />
+  <meta name="author" content="ربابه" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="بیوگرافی — نیکا شاکرمی" />
+  <meta property="og:description" content="روایتی از زندگی، شهادت و میراث نیکا شاکرمی در جنبش زن، زندگی، آزادی." />
+  <meta property="og:image" content="/images/nika.jpg" />
+  <meta property="og:type" content="profile" />
+
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    :root {
+      --surface: #f8f9fa;
+      --border: #c8ccd1;
+      --primary: #3366cc;
+      --text: #202122;
+      --muted: #54595d;
+    }
+
+body {
+  font-family: 'Roboto', 'Vazir', sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--surface);
+  margin: 0;
+  direction: rtl;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.nav__menu {
+  display: flex;
+  gap: 16px;
+}
+
+.nav__menu a {
+  text-decoration: none;
+  color: var(--primary);
+  font-size: 0.95rem;
+}
+
+.nav__toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.langbar__row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  padding: 8px 0;
+  background: #f1f3f5;
+}
+
+.chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--primary);
+  color: #fff;
+}
+
+.bio {
+  padding: 24px 0;
+}
+
+.bio__header {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.bio__photo {
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.bio__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bio__title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.backlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  color: var(--primary);
+  text-decoration: none;
+  border: 1px solid var(--primary);
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.bio__meta {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.infobox {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.infobox table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.infobox th, .infobox td {
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+
+.infobox th {
+  background: #eaecf0;
+  font-weight: bold;
+}
+
+.bio__content {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.bio__text {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.bio__text h2 {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+
+.bio__text p {
+  margin-bottom: 16px;
+}
+
+.bio__side {
+  position: sticky;
+  top: 80px;
+}
+
+.bio__side .card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.btn--secondary {
+  background: var(--surface);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.callout {
+  border: 1px solid #94a3b8;
+  background: linear-gradient(0deg, rgba(148,163,184,.12), rgba(148,163,184,.12));
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.callout__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.callout__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.statline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.statdot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #2563eb;
+}
+
+.small-note {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.comments {
+  margin-top: 24px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.comment__form {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.input, .textarea {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  width: 100%;
+  font-family: inherit;
+}
+
+.textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+@media (max-width: 980px) {
+  .bio__header {
+    grid-template-columns: 1fr;
+  }
+
+  .bio__content {
+    grid-template-columns: 1fr;
+  }
+
+  .bio__side {
+    position: static;
+  }
+
+  .nav__menu {
+    display: none;
+  }
+
+  .nav__menu.is-open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 16px;
+  }
+
+  .nav__toggle {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .bio__photo {
+    max-width: 200px;
+    margin: 0 auto;
+  }
+
+  .infobox th, .infobox td {
+    display: block;
+    text-align: right;
+  }
+}  </style></head>
+<body>
+  <header class="site-header">
+    <div class="container header__row">
+      <a class="brand" href="/"><span class="brand__logo">☼</span><span class="brand__text">زنان و آزادی</span></a>
+      <nav class="nav" aria-label="Main">
+        <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="منو">☰</button>
+        <div class="nav__menu" id="navMenu">
+          <a href="/" data-i18n="nav.home">خانه</a>
+          <a href="/martyrs.html" data-i18n="nav.martyrs">شهدا</a>
+          <a href="/prisoners.html" data-i18n="nav.prisoners">زندانیان</a>
+          <a href="/#call-section" data-i18n="nav.calls">فراخوان</a>
+          <a href="/#about" data-i18n="nav.about">درباره</a>
+        </div>
+      </nav>
+    </div>
+    <div class="langbar" role="region" aria-label="نوار زبان">
+      <div class="container langbar__row" role="group" aria-label="زبان">
+        <button class="chip" data-lang="fa" aria-pressed="true">فارسی</button>
+        <button class="chip" data-lang="fr" aria-pressed="false">Français</button>
+        <button class="chip" data-lang="en" aria-pressed="false">English</button>
+        <button class="chip" data-lang="de" aria-pressed="false">Deutsch</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container bio">
+    <section class="bio__header">
+      <div class="bio__photo">
+        <img src="/images/nika.jpg" alt="نیکا شاکرمی">
+      </div>
+      <div>
+        <div class="bio__title">
+          <span id="personName">نیکا شاکرمی</span>
+          <a class="backlink" href="/martyrs.html" id="backBtn" data-i18n="bio.actions.back.martyrs">بازگشت به فهرست شهدا</a>
+        </div>
+        <p class="bio__meta" id="personMeta">نوجوان ۱۷ ساله، معترض در خیزش ۱۴۰۱، کشته‌شده توسط نیروهای امنیتی</p>
+        <div class="infobox" id="infoboxTable"></div>
+      </div>
+    </section>
+
+<section class="bio__content">
+  <div class="bio__text" id="bioText"></div>
+  <aside class="bio__side">
+    <div class="card">
+      <h3 data-i18n="bio.actions.title">اقدامات</h3>
+      <div class="share">
+        <a class="btn" id="shareBtn" data-i18n="bio.actions.share">اشتراک‌گذاری</a>
+        <a class="btn btn--secondary" href="/martyrs.html" data-i18n="bio.actions.back.martyrs">بازگشت به فهرست شهدا</a>
+      </div>
+    </div>
+    <div class="card callout" id="calloutBox" aria-live="polite">
+      <div class="callout__title"> <span data-i18n="callout.title">فراخوان: عدالت برای نیکا شاکرمی و جنبش زن، زندگی، آزادی</span></div>
+      <div class="callout__meta">
+        <div class="statline"><span class="statdot"></span><span data-i18n="callout.counter.label">آرای ثبت‌شده (این دستگاه):</span> <strong id="voteCount">0</strong></div>
+        <button class="btn" id="btnVote" type="button" data-i18n="callout.vote">حمایت</button>
+      </div>
+      <div class="call-actions">
+        <a class="btn" id="btnOpenPetition" target="_blank" rel="noopener" data-i18n="callout.open">نمایش PDF فراخوان</a>
+        <a class="btn" id="btnDownloadPetition" download data-i18n="callout.download">دانلود</a>
+      </div>
+      <p class="small-note" data-i18n="callout.note">رأی/حمایت شما محلی ذخیره می‌شود و در آمار سایت نمایش داده می‌شود.</p>
+    </div>
+  </aside>
+</section>
+
+<section class="comments">
+  <h2 data-i18n="comments.title">نظرات شما</h2>
+  <form class="comment__form card" id="commentForm" novalidate>
+    <input class="input" id="cName" type="text" placeholder="نام (اختیاری)" data-i18n-placeholder="comments.name">
+    <input class="input" id="cCity" type="text" placeholder="شهر (اختیاری)" data-i18n-placeholder="comments.city">
+    <textarea class="textarea" id="cText" placeholder="نظر شما…" data-i18n-placeholder="comments.text" required></textarea>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap">
+      <button class="btn" type="submit" data-i18n="comments.submit">ارسال نظر</button>
+      <button class="btn btn--secondary" type="button" id="clearComments" data-i18n="comments.clear">پاک کردن نظرات (این دستگاه)</button>
+    </div>
+    <div class="muted" id="cMsg"></div>
+  </form>
+  <div id="commentsList"></div>
+</section>  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__row">
+      <div><strong data-i18n="footer.authorLabel">نویسنده</strong>: ربابه <span class="sep">•</span> <strong data-i18n="footer.dateLabel">تاریخ</strong>: ۱۴۰۴-۰۶-۲۰</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+      const cfg = window.AppConfig || { defaultLang: "fa" };
+      const i18n = window.i18n || {};
+      const langLS = "mj.lang";
+      let lang = localStorage.getItem(langLS) || cfg.defaultLang;
+
+      const overlay = {
+        fa: {
+          "bio.biography": "زندگی‌نامه",
+          "bio.protests": "اعتراضات ۱۴۰۱",
+          "bio.legacy": "میراث",
+          "bio.actions.title": "اقدامات",
+          "bio.actions.share": "اشتراک‌گذاری",
+          "bio.actions.back.martyrs": "بازگشت به فهرست شهدا",
+          "callout.title": "فراخوان: عدالت برای نیکا شاکرمی و جنبش زن، زندگی، آزادی",
+          "callout.vote": "حمایت",
+          "callout.counter.label": "آرای ثبت‌شده (این دستگاه):",
+          "callout.open": "نمایش PDF فراخوان",
+          "callout.download": "دانلود",
+          "callout.note": "رأی/حمایت شما محلی ذخیره می‌شود و در آمار سایت نمایش داده می‌شود.",
+          "comments.title": "نظرات شما",
+          "comments.name": "نام (اختیاری)",
+          "comments.city": "شهر (اختیاری)",
+          "comments.text": "نظر شما…",
+          "comments.submit": "ارسال نظر",
+          "comments.clear": "پاک کردن نظرات (این دستگاه)",
+          "nav.home": "خانه",
+          "nav.martyrs": "شهدا",
+          "nav.prisoners": "زندانیان",
+          "nav.calls": "فراخوان",
+          "nav.about": "درباره",
+          "footer.authorLabel": "نویسنده",
+          "footer.dateLabel": "تاریخ"
+        },
+        fr: {
+          "bio.biography": "Biographie",
+          "bio.protests": "Manifestations de 2022",
+          "bio.legacy": "Héritage",
+          "bio.actions.title": "Actions",
+          "bio.actions.share": "Partager",
+          "bio.actions.back.martyrs": "Retour à la liste des martyrs",
+          "callout.title": "APPEL : Justice pour Nika Shakarami et Femme, Vie, Liberté",
+          "callout.vote": "Soutenir",
+          "callout.counter.label": "Votes enregistrés (cet appareil) :",
+          "callout.open": "Ouvrir l’appel (PDF)",
+          "callout.download": "Télécharger",
+          "callout.note": "Votre soutien est stocké localement et reflété dans les statistiques.",
+          "comments.title": "Commentaires",
+          "comments.name": "Nom (optionnel)",
+          "comments.city": "Ville (optionnel)",
+          "comments.text": "Votre message…",
+          "comments.submit": "Envoyer",
+          "comments.clear": "Effacer les commentaires (cet appareil)",
+          "nav.home": "Accueil",
+          "nav.martyrs": "Martyrs",
+          "nav.prisoners": "Prisonniers",
+          "nav.calls": "Appel",
+          "nav.about": "À propos",
+          "footer.authorLabel": "Auteur",
+          "footer.dateLabel": "Date"
+        },
+        en: {
+          "bio.biography": "Biography",
+          "bio.protests": "2022 Protests",
+          "bio.legacy": "Legacy",
+          "bio.actions.title": "Actions",
+          "bio.actions.share": "Share",
+          "bio.actions.back.martyrs": "Back to Martyrs",
+          "callout.title": "CALL: Justice for Nika Shakarami & Women, Life, Freedom",
+          "callout.vote": "Support",
+          "callout.counter.label": "Votes recorded (this device):",
+          "callout.open": "Open Call PDF",
+          "callout.download": "Download",
+          "callout.note": "Your support is stored locally and reflected in site stats.",
+          "comments.title": "Comments",
+          "comments.name": "Name (optional)",
+          "comments.city": "City (optional)",
+          "comments.text": "Your message…",
+          "comments.submit": "Submit",
+          "comments.clear": "Clear comments (this device)",
+          "nav.home": "Home",
+          "nav.martyrs": "Martyrs",
+          "nav.prisoners": "Prisoners",
+          "nav.calls": "Call",
+          "nav.about": "About",
+          "footer.authorLabel": "Author",
+          "footer.dateLabel": "Date"
+        },
+        de: {
+          "bio.biography": "Biografie",
+          "bio.protests": "Proteste 2022",
+          "bio.legacy": "Vermächtnis",
+          "bio.actions.title": "Aktionen",
+          "bio.actions.share": "Teilen",
+          "bio.actions.back.martyrs": "Zurück zur Liste der Märtyrer",
+          "callout.title": "AUFRUF: Gerechtigkeit für Nika Shakarami & Frau, Leben, Freiheit",
+          "callout.vote": "Unterstützen",
+          "callout.counter.label": "Erfasste Stimmen (dieses Gerät):",
+          "callout.open": "Aufruf-PDF öffnen",
+          "callout.download": "Herunterladen",
+          "callout.note": "Ihre Unterstützung wird lokal gespeichert und in den Statistiken angezeigt.",
+          "comments.title": "Kommentare",
+          "comments.name": "Name (optional)",
+          "comments.city": "Stadt (optional)",
+          "comments.text": "Ihre Nachricht…",
+          "comments.submit": "Senden",
+          "comments.clear": "Kommentare löschen (dieses Gerät)",
+          "nav.home": "Startseite",
+          "nav.martyrs": "Märtyrer",
+          "nav.prisoners": "Gefangene",
+          "nav.calls": "Aufruf",
+          "nav.about": "Über uns",
+          "footer.authorLabel": "Autor",
+          "footer.dateLabel": "Datum"
+        }
+      };
+      Object.keys(overlay).forEach(k => { i18n[k] = Object.assign({}, i18n[k] || {}, overlay[k]); });
+
+      function t(k) {
+        const d = i18n[lang] || i18n[cfg.defaultLang] || {};
+        return d[k] || k;
+      }
+
+      function renderI18n() {
+        $$("[data-i18n]").forEach(el => el.textContent = t(el.getAttribute("data-i18n")));
+        $$("[data-i18n-placeholder]").forEach(el => el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder"))));
+      }
+
+      const person = {
+        id: "nika-shakarami",
+        type: "martyr",
+        photo: "/images/nika.jpg",
+        petitionPdf: "/files/nika-freedom.pdf",
+        name: {
+          fa: "نیکا شاکرمی",
+          fr: "Nika Shakarami",
+          en: "Nika Shakarami",
+          de: "Nika Shakarami"
+        },
+        meta: {
+          fa: "نوجوان ۱۷ ساله، معترض در خیزش ۱۴۰۱، کشته‌شده توسط نیروهای امنیتی",
+          fr: "Jeune de 17 ans, manifestante lors des protestations de 2022, tuée par les forces de sécurité",
+          en: "17-year-old protester in 2022 uprising, killed by security forces",
+          de: "17-jährige Demonstrantin im Aufstand 2022, von Sicherheitskräften getötet"
+        },
+        infobox: {
+          fa: [
+            { key: "نام", value: "نیکا شاکرمی" },
+            { key: "تاریخ تولد", value: "۱۰ مهر ۱۳۸۴ (۲ اکتبر ۲۰۰۵)" },
+            { key: "محل تولد", value: "خرم‌آباد، لرستان، ایران" },
+            { key: "شغل", value: "کارگر در کافه" },
+            { key: "تاریخ ناپدید شدن", value: "۲۹ شهریور ۱۴۰۱ (۲۰ سپتامبر ۲۰۲۲)" },
+            { key: "تاریخ شهادت", value: "۲۹ شهریور ۱۴۰۱ (۲۰ سپتامبر ۲۰۲۲)" },
+            { key: "محل شهادت", value: "تهران، ایران" },
+            { key: "علت شهادت", value: "ضربات باتوم به سر، تجاوز و کشته شدن توسط نیروهای امنیتی" },
+            { key: "آخرین به‌روزرسانی", value: "شهریور ۱۴۰۴ (سپتامبر ۲۰۲۵)" }
+          ],
+          fr: [
+            { key: "Nom", value: "Nika Shakarami" },
+            { key: "Naissance", value: "2 octobre 2005" },
+            { key: "Lieu de naissance", value: "Khorramabad, Lorestan, Iran" },
+            { key: "Profession", value: "Travailleuse dans un café" },
+            { key: "Date de disparition", value: "20 septembre 2022" },
+            { key: "Date de décès", value: "20 septembre 2022" },
+            { key: "Lieu de décès", value: "Téhéran, Iran" },
+            { key: "Cause du décès", value: "Coups de matraque à la tête, viol et tuée par les forces de sécurité" },
+            { key: "Dernière mise à jour", value: "Septembre 2025" }
+          ],
+          en: [
+            { key: "Name", value: "Nika Shakarami" },
+            { key: "Born", value: "2 October 2005" },
+            { key: "Birthplace", value: "Khorramabad, Lorestan, Iran" },
+            { key: "Occupation", value: "Café worker" },
+            { key: "Date of Disappearance", value: "20 September 2022" },
+            { key: "Date of Death", value: "20 September 2022" },
+            { key: "Place of Death", value: "Tehran, Iran" },
+            { key: "Cause of Death", value: "Beaten to death with batons on head, assaulted by security forces" },
+            { key: "Last Update", value: "September 2025" }
+          ],
+          de: [
+            { key: "Name", value: "Nika Shakarami" },
+            { key: "Geboren", value: "2. Oktober 2005" },
+            { key: "Geburtsort", value: "Khorramabad, Lorestan, Iran" },
+            { key: "Beruf", value: "Arbeiterin in einem Café" },
+            { key: "Datum des Verschwindens", value: "20. September 2022" },
+            { key: "Todestag", value: "20. September 2022" },
+            { key: "Todesort", value: "Teheran, Iran" },
+            { key: "Todesursache", value: "Zu Tode geprügelt mit Schlagstöcken am Kopf, missbraucht von Sicherheitskräften" },
+            { key: "Letzte Aktualisierung", value: "September 2025" }
+          ]
+        },
+        content: {
+          fa: {
+            biography: [
+              "نیکا شاکرمی در ۱۰ مهر ۱۳۸۴ (۲ اکتبر ۲۰۰۵) در خرم‌آباد، استان لرستان به دنیا آمد. او پس از مرگ پدرش به تهران نزد خاله‌اش آتاش شاکرمی نقل مکان کرد و در یک کافه کار می‌کرد.",
+              "نیکا نوجوانی جسور و پرجنب‌وجوش بود که به آزادی و حقوق زنان اعتقاد راسخ داشت. او هیچ سابقه سیاسی سازمان‌یافته‌ای نداشت، اما صدای نسل جوان ایران برای تغییر بود."
+            ],
+            protests: [
+              "در ۲۹ شهریور ۱۴۰۱ (۲۰ سپتامبر ۲۰۲۲)، نیکا در اعتراضات خیزش زن، زندگی، آزادی در تهران شرکت کرد. ویدیوهایی از او نشان می‌دهد که روسری‌اش را آتش زد و شعارهای ضدحکومتی سر داد.",
+              "پس از شرکت در اعتراضات، نیکا توسط نیروهای امنیتی تعقیب و ربوده شد. اسناد محرمانه‌ای که به بی‌بی‌سی درز کرده، نشان می‌دهد که او در ون مخفی توسط مأموران سپاه پاسداران مورد تجاوز و ضرب و شتم قرار گرفت و در همان روز کشته شد."
+            ],
+            legacy: [
+              "پیکر نیکا هشت روز بعد در نزدیکی محل اعتراضات پیدا شد. گواهی مرگ او حاکی از ضربات متعدد با جسم سخت (باتوم) به سر است، اما رژیم ادعا کرد خودکشی کرده است.",
+              "مرگ نیکا نمادی از خشونت رژیم علیه معترضان شد و نام او در سراسر جهان طنین‌انداز گردید. خانواده‌اش تحت فشار قرار گرفتند و عمه و عمویش بازداشت شدند. یاد نیکا همچنان الهام‌بخش مبارزه برای عدالت و آزادی است."
+            ]
+          },
+          fr: {
+            biography: [
+              "Nika Shakarami est née le 2 octobre 2005 à Khorramabad, province de Lorestan. Après la mort de son père, elle s’est installée à Téhéran chez sa tante Atash Shakarami et travaillait dans un café.",
+              "Nika était une adolescente courageuse et dynamique, profondément attachée à la liberté et aux droits des femmes. Sans passé politique organisé, elle représentait la voix de la jeunesse iranienne pour le changement."
+            ],
+            protests: [
+              "Le 20 septembre 2022, Nika a participé aux manifestations du soulèvement Femme, Vie, Liberté à Téhéran. Des vidéos la montrent en train de brûler son foulard et de scander des slogans antigouvernementaux.",
+              "Après les manifestations, Nika a été poursuivie et enlevée par les forces de sécurité. Des documents confidentiels divulgués à la BBC révèlent qu’elle a été violée et battue dans un fourgon secret par des agents des Gardiens de la Révolution et tuée le même jour."
+            ],
+            legacy: [
+              "Son corps a été retrouvé huit jours plus tard près du site des manifestations. Le certificat de décès indique des coups multiples avec un objet dur (matraque) à la tête, mais le régime a prétendu à un suicide.",
+              "La mort de Nika est devenue un symbole de la violence du régime contre les manifestants, et son nom résonne dans le monde entier. Sa famille a subi des pressions, avec l’arrestation de sa tante et de son oncle. Son souvenir continue d’inspirer la lutte pour la justice et la liberté."
+            ]
+          },
+          en: {
+            biography: [
+              "Nika Shakarami was born on 2 October 2005 in Khorramabad, Lorestan province. After her father’s death, she moved to Tehran to live with her aunt Atash Shakarami and worked in a café.",
+              "Nika was a bold and vibrant teenager, deeply committed to freedom and women’s rights. With no organized political background, she embodied the voice of Iran’s youth calling for change."
+            ],
+            protests: [
+              "On 20 September 2022, Nika joined the Women, Life, Freedom uprising protests in Tehran. Videos show her burning her headscarf and chanting anti-government slogans.",
+              "After participating in the protests, Nika was chased and abducted by security forces. Leaked confidential documents to the BBC reveal she was sexually assaulted and beaten in a secret van by IRGC agents and killed that same day."
+            ],
+            legacy: [
+              "Her body was found eight days later near the protest site. The death certificate indicates multiple blows with a hard object (baton) to the head, but the regime claimed suicide.",
+              "Nika’s death became a symbol of the regime’s violence against protesters, and her name echoes worldwide. Her family faced pressure, with her aunt and uncle arrested. Her memory continues to inspire the fight for justice and freedom."
+            ]
+          },
+          de: {
+            biography: [
+              "Nika Shakarami wurde am 2. Oktober 2005 in Khorramabad, Provinz Lorestan, geboren. Nach dem Tod ihres Vaters zog sie zu ihrer Tante Atash Shakarami nach Teheran und arbeitete in einem Café.",
+              "Nika war eine mutige und lebendige Jugendliche, die leidenschaftlich für Freiheit und Frauenrechte eintrat. Ohne organisierte politische Vergangenheit verkörperte sie die Stimme der iranischen Jugend für Veränderung."
+            ],
+            protests: [
+              "Am 20. September 2022 nahm Nika an den Protesten des Aufstands Frau, Leben, Freiheit in Teheran teil. Videos zeigen, wie sie ihr Kopftuch anzündete und anti-regierungs Slogans skandierte.",
+              "Nach den Protesten wurde Nika von Sicherheitskräften verfolgt und entführt. Vertrauliche Dokumente, die der BBC zugespielt wurden, enthüllen, dass sie in einem geheimen Van von IRGC-Agenten sexuell missbraucht und zu Tode geprügelt wurde, noch am selben Tag."
+            ],
+            legacy: [
+              "Ihr Leichnam wurde acht Tage später nahe dem Protestort gefunden. Der Totenschein weist multiple Schläge mit einem harten Gegenstand (Schlagstock) am Kopf aus, doch das Regime behauptete Suizid.",
+              "Nikās Tod wurde zum Symbol für die Gewalt des Regimes gegen Demonstranten, und ihr Name hallt weltweit wider. Ihre Familie geriet unter Druck, mit der Verhaftung ihrer Tante und ihres Onkels. Ihr Andenken inspiriert weiterhin den Kampf für Gerechtigkeit und Freiheit."
+            ]
+          }
+        }
+      };
+
+      function renderAll() {
+        renderI18n();
+        const name = person.name[lang] || person.name[cfg.defaultLang];
+        const meta = person.meta[lang] || person.meta[cfg.defaultLang];
+        const infobox = person.infobox[lang] || person.infobox[cfg.defaultLang];
+        const content = person.content[lang] || person.content[cfg.defaultLang];
+
+        $("#personName").textContent = name;
+        $("#personMeta").textContent = meta;
+
+        const infoboxTable = $("#infoboxTable");
+        infoboxTable.innerHTML = `<table>${infobox.map(item => `<tr><th>${item.key}</th><td>${item.value}</td></tr>`).join("")}</table>`;
+
+        const bioText = $("#bioText");
+        bioText.innerHTML = `
+          <h2 data-i18n="bio.biography">${t("bio.biography")}</h2>
+          ${content.biography.map(p => `<p>${p}</p>`).join("")}
+          <h2 data-i18n="bio.protests">${t("bio.protests")}</h2>
+          ${content.protests.map(p => `<p>${p}</p>`).join("")}
+          <h2 data-i18n="bio.legacy">${t("bio.legacy")}</h2>
+          ${content.legacy.map(p => `<p>${p}</p>`).join("")}
+        `;
+
+        const pdf = person.petitionPdf || location.href;
+        $("#btnOpenPetition").href = pdf;
+        $("#btnDownloadPetition").href = pdf;
+
+        $$(".chip").forEach(c => c.setAttribute("aria-pressed", c.getAttribute("data-lang") === lang ? "true" : "false"));
+      }
+
+      renderAll();
+
+      $("#backBtn")?.addEventListener("click", (e) => {
+        if (history.length > 1) {
+          e.preventDefault();
+          history.back();
+        }
+      });
+
+      $("#shareBtn")?.addEventListener("click", async () => {
+        const url = location.href;
+        const title = person.name[lang] || person.name[cfg.defaultLang];
+        const text = person.meta[lang] || person.meta[cfg.defaultLang] || "";
+        if (navigator.share) {
+          try { await navigator.share({ title, text, url }); } catch (e) {}
+        } else {
+          try { await navigator.clipboard.writeText(url); alert(t("bio.actions.share") + " کپی شد!"); } catch (e) {}
+        }
+      });
+
+      const LS = "stats:nika-shakarami";
+      const voteCountEl = $("#voteCount");
+      function getVotes() { return +localStorage.getItem(LS) || 0; }
+      function setVotes(n) { localStorage.setItem(LS, n); voteCountEl.textContent = n; }
+      setVotes(getVotes());
+      $("#btnVote")?.addEventListener("click", () => {
+        const n = getVotes() + 1;
+        setVotes(n);
+        const btn = $("#btnVote");
+        btn.textContent = t("callout.vote") + " ✓";
+        btn.disabled = true;
+      });
+
+      if (window.Comments && typeof window.Comments.create === "function") {
+        const cm = window.Comments.create("comments:nika-shakarami");
+        cm.mount({
+          listEl: $("#commentsList"),
+          formEl: $("#commentForm"),
+          nameEl: $("#cName"),
+          cityEl: $("#cCity"),
+          textEl: $("#cText"),
+          msgEl: $("#cMsg"),
+          clearEl: $("#clearComments")
+        });
+      }
+
+      const navToggle = $("#navToggle"), navMenu = $("#navMenu");
+      navToggle?.addEventListener("click", () => {
+        const open = navMenu.classList.toggle("is-open");
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      $$(".langbar .chip").forEach(ch => {
+        ch.addEventListener("click", () => {
+          localStorage.setItem(langLS, ch.getAttribute("data-lang"));
+          lang = localStorage.getItem(langLS) || cfg.defaultLang;
+          document.documentElement.setAttribute("lang", lang);
+          document.documentElement.setAttribute("dir", lang === "fa" ? "rtl" : "ltr");
+          renderAll();
+        });
+      });
+
+      window.addEventListener("storage", e => {
+        if (e.key === langLS) {
+          lang = localStorage.getItem(langLS) || cfg.defaultLang;
+          document.documentElement.setAttribute("lang", lang);
+          document.documentElement.setAttribute("dir", lang === "fa" ? "rtl" : "ltr");
+          renderAll();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+

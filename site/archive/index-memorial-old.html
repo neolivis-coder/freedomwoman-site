@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woman, Life, Freedom — Memorial</title>
+<meta name="description" content="A multilingual living memorial to those who gave their lives in Iran's Woman, Life, Freedom movement and the 2025–2026 uprising.">
+<meta property="og:title" content="Woman, Life, Freedom — زن، زندگی، آزادی">
+<meta property="og:description" content="Their names live on. We stand beside the women of Iran.">
+<meta property="og:image" content="https://freedomwoman.neocities.org/images/slider.jpg">
+<meta name="theme-color" content="#231a3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 58V34' stroke='%232f6b4f' stroke-width='3'/%3E%3Cpath d='M18 14c4 6 8 8 14 8s10-2 14-8c2 14-4 24-14 24S16 28 18 14z' fill='%23c0353f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="memorial/style.css">
+</head>
+<body>
+
+<a class="skip" href="#memorial" data-i="nav.memorial">Memorial</a>
+
+<header class="topbar" id="top">
+  <a class="brand" href="#top" aria-label="Home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path class="stem" d="M32 60V34"/><path class="petal" d="M18 14c4 6 8 8 14 8s10-2 14-8c2 14-4 24-14 24S16 28 18 14z"/></svg>
+    <span class="brand-fa">زن · زندگی · آزادی</span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#memorial" data-i="nav.memorial"></a>
+    <a href="#numbers" data-i="nav.numbers"></a>
+    <a href="#timeline" data-i="nav.timeline"></a>
+    <a href="#prisoners" data-i="navx.prisoners"></a>
+    <a href="#videos" data-i="navx.videos"></a>
+    <a href="#women" data-i="nav.women"></a>
+    <a href="#sources" data-i="nav.sources"></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language" id="langSwitch"></div>
+</header>
+
+<section class="hero">
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="sun" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="kicker" data-i="kicker"></p>
+    <h1 class="hero-title" data-i="title"></h1>
+    <p class="hero-fa" aria-hidden="true">زن · زندگی · آزادی</p>
+    <p class="hero-sub" data-i="sub"></p>
+    <div class="candle-row" aria-hidden="true">
+      <span class="candle"><i></i></span><span class="candle tall"><i></i></span><span class="candle"><i></i></span>
+    </div>
+    <a class="btn" href="#memorial" data-i="cta"></a>
+  </div>
+  <svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 C240 60 420 150 720 96 S1200 40 1440 100 V160 H0Z"/></svg>
+</section>
+
+<div class="ribbon" id="ribbon" aria-hidden="true">
+  <div class="ribbon-row"><div class="ribbon-track r1"></div></div>
+  <div class="ribbon-row"><div class="ribbon-track r2"></div></div>
+</div>
+
+<main>
+  <div id="galleryList" hidden></div>
+
+  <section id="about" class="wrap narrow about">
+    <span class="eyebrow-ico" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="stem" d="M32 60V34"/><path class="petal" d="M18 14c4 6 8 8 14 8s10-2 14-8c2 14-4 24-14 24S16 28 18 14z"/></svg></span>
+    <h2 data-i="aboutTitle"></h2>
+    <div data-list="about" class="prose"></div>
+  </section>
+
+  <section id="memorial" class="memorial">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i="memorialTitle"></h2>
+        <p class="muted" data-i="memorialIntro"></p>
+      </div>
+      <div class="controls">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input type="search" id="q" autocomplete="off">
+        </label>
+        <div class="chips" id="movChips" role="group"></div>
+        <div class="chips" id="catChips" role="group"></div>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="numbers" class="band night">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i="numbersTitle"></h2>
+        <p class="muted" data-i="numbersNote"></p>
+      </div>
+      <div class="stats" id="stats"></div>
+      <article class="un">
+        <h3 data-i="unTitle"></h3>
+        <p data-i="un"></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="timeline" class="wrap">
+    <div class="sec-head"><h2 data-i="timelineTitle"></h2></div>
+    <ol class="timeline" id="tl"></ol>
+  </section>
+
+  <section id="prisoners" class="band soft">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i="prisonersTitle"></h2>
+        <p class="muted" data-i="prisonersIntro"></p>
+      </div>
+      <div class="prisoners" id="prisonerList"></div>
+      <p class="small muted"><span data-i="lastCheck"></span></p>
+    </div>
+  </section>
+
+  <section id="videos" class="band night">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i="videosTitle"></h2>
+        <p class="muted" data-i="videosIntro"></p>
+      </div>
+      <div class="videos" id="videoList"></div>
+    </div>
+  </section>
+
+  <section id="women" class="women-band">
+    <div class="wrap narrow women">
+      <div class="faces" id="faces" aria-hidden="true"></div>
+      <h2 data-i="womenTitle"></h2>
+      <div data-list="women" class="prose"></div>
+      <p class="pledge" data-i="pledge"></p>
+    </div>
+  </section>
+
+  <section id="designer" class="designer-band"></section>
+
+  <section id="sources" class="wrap narrow">
+    <div class="sec-head"><h2 data-i="sourcesTitle"></h2></div>
+    <p data-i="sourcesIntro"></p>
+    <ul class="orgs" id="orgs"></ul>
+    <p class="muted small" data-i="correction"></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <svg class="foot-tulip" viewBox="0 0 64 64" aria-hidden="true"><path class="stem" d="M32 60V34"/><path class="petal" d="M18 14c4 6 8 8 14 8s10-2 14-8c2 14-4 24-14 24S16 28 18 14z"/></svg>
+  <p class="foot-fa">زن · زندگی · آزادی</p>
+  <p data-i="footer"></p>
+  <p class="ds-credit"></p>
+  <p class="small muted">#WomanLifeFreedom · #MahsaAmini</p>
+</footer>
+
+<script src="memorial/i18n.js"></script>
+<script src="memorial/data.js"></script>
+<script src="memorial/app.js"></script>
+<script src="memorial/designer.js"></script>
+<script src="memorial/live.js"></script>
+</body>
+</html>

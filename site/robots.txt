@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /fa/search.html
+Disallow: /ar/search.html
+Disallow: /en/search.html
+Disallow: /fr/search.html
+Disallow: /de/search.html
+Sitemap: https://freedomwoman.neocities.org/sitemap.xml

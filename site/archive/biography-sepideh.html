@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>بیوگرافی — سپیده قلیان • زنان و آزادی</title>
+  <meta name="description" content="پروندهٔ سپیده قلیان، فعال مدنی و کارگری، آزادشده در ژوئن ۲۰۲۵، با فراخوان حمایت و آمار محلی." />
+  <meta name="author" content="ربابه" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="بیوگرافی — سپیده قلیان" />
+  <meta property="og:description" content="روایتی از زندگی، فعالیت‌ها و مقاومت سپیده قلیان در جنبش حقوق کارگران و زنان." />
+  <meta property="og:image" content="/images/sepideh.jpg" />
+  <meta property="og:type" content="profile" />
+
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    :root {
+      --surface: #f8f9fa;
+      --border: #c8ccd1;
+      --primary: #3366cc;
+      --text: #202122;
+      --muted: #54595d;
+    }
+
+    body {
+      font-family: 'Roboto', 'Vazir', sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--surface);
+      margin: 0;
+      direction: rtl;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .site-header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav__menu {
+      display: flex;
+      gap: 16px;
+    }
+
+    .nav__menu a {
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .nav__toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .langbar__row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      padding: 8px 0;
+      background: #f1f3f5;
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .bio {
+      padding: 24px 0;
+    }
+
+    .bio__header {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .bio__photo {
+      aspect-ratio: 3 / 4;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .bio__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .bio__title {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .backlink {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.95rem;
+      color: var(--primary);
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .bio__meta {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .infobox {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .infobox table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .infobox th, .infobox td {
+      padding: 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    .infobox th {
+      background: #eaecf0;
+      font-weight: bold;
+    }
+
+    .bio__content {
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .bio__text {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .bio__text h2 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .bio__text p {
+      margin-bottom: 16px;
+    }
+
+    .bio__side {
+      position: sticky;
+      top: 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .bio__side .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .btn--secondary {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .callout {
+      border: 1px solid #94a3b8;
+      background: linear-gradient(0deg, rgba(148,163,184,.12), rgba(148,163,184,.12));
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .callout__title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .callout__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .statline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    .statdot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #2563eb;
+    }
+
+    .small-note {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .kv {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 10px;
+      font-size: 0.95rem;
+    }
+
+    .kv dt {
+      color: var(--muted);
+      font-weight: bold;
+    }
+
+    .kv dd {
+      margin: 0;
+    }
+
+    @media (max-width: 980px) {
+      .bio__header {
+        grid-template-columns: 1fr;
+      }
+
+      .bio__content {
+        grid-template-columns: 1fr;
+      }
+
+      .bio__side {
+        position: static;
+      }
+
+      .nav__menu {
+        display: none;
+      }
+
+      .nav__menu.is-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border: 1px solid var(--border);
+        padding: 16px;
+      }
+
+      .nav__toggle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .bio__photo {
+        max-width: 200px;
+        margin: 0 auto;
+      }
+
+      .infobox th, .infobox td {
+        display: block;
+        text-align: right;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header__row">
+      <a class="brand" href="/"><span class="brand__logo">☼</span><span class="brand__text">زنان و آزادی</span></a>
+      <nav class="nav" aria-label="Main">
+        <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="منو">☰</button>
+        <div class="nav__menu" id="navMenu">
+          <a href="/" data-i18n="nav.home">خانه</a>
+          <a href="/martyrs.html" data-i18n="nav.martyrs">شهدا</a>
+          <a href="/prisoners.html" data-i18n="nav.prisoners">زندانیان</a>
+          <a href="/#call-section" data-i18n="nav.calls">فراخوان</a>
+          <a href="/#about" data-i18n="nav.about">درباره</a>
+        </div>
+      </nav>
+    </div>
+    <div class="langbar" role="region" aria-label="نوار زبان">
+      <div class="container langbar__row" role="group" aria-label="زبان">
+        <button class="chip" data-lang="fa" aria-pressed="true">فارسی</button>
+        <button class="chip" data-lang="fr" aria-pressed="false">Français</button>
+        <button class="chip" data-lang="en" aria-pressed="false">English</button>
+        <button class="chip" data-lang="de" aria-pressed="false">Deutsch</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container bio">
+    <section class="bio__header">
+      <div class="bio__photo">
+        <img src="/images/sepideh.jpg" alt="سپیده قلیان">
+      </div>
+      <div>
+        <div class="bio__title">
+          <span id="personName">سپیده قلیان</span>
+          <a class="backlink" href="/prisoners.html" id="backBtn" data-i18n="bio.actions.back.prisoners">بازگشت به فهرست زندانیان</a>
+        </div>
+        <p class="bio__meta" id="personMeta">فعال مدنی و کارگری، آزادشده در ژوئن ۲۰۲۵</p>
+        <div class="infobox" id="infoboxTable"></div>
+      </div>
+    </section>
+
+    <section class="bio__content">
+      <div class="bio__text" id="bioText"></div>
+      <aside class="bio__side">
+        <div class="card">
+          <h3 data-i18n="bio.case.title">وضعیت پرونده</h3>
+          <dl class="kv" id="caseKV"></dl>
+        </div>
+        <div class="card callout" id="calloutBox" aria-live="polite">
+          <div class="callout__title">🕊️ <span data-i18n="callout.title">فراخوان: حمایت از سپیده قلیان</span></div>
+          <div class="callout__meta">
+            <div class="statline"><span class="statdot"></span><span data-i18n="callout.counter.label">آرای ثبت‌شده (این دستگاه):</span>&nbsp;<strong id="voteCount">0</strong></div>
+            <button class="btn" id="btnVote" type="button" data-i18n="callout.vote">رأی به حمایت</button>
+          </div>
+          <div class="call-actions">
+            <a class="btn" id="btnOpenPetition" target="_blank" rel="noopener" data-i18n="callout.open">نمایش PDF فراخوان</a>
+            <a class="btn" id="btnDownloadPetition" download data-i18n="callout.download">دانلود</a>
+          </div>
+          <p class="small-note" data-i18n="callout.note">رأی شما محلی ذخیره می‌شود و در آمار سایت نمایش داده می‌گردد.</p>
+        </div>
+        <div class="card">
+          <div class="share">
+            <a class="btn" id="shareBtn" data-i18n="bio.actions.share">اشتراک‌گذاری</a>
+            <a class="btn btn--secondary" href="/prisoners.html" data-i18n="bio.actions.back.prisoners">بازگشت به فهرست زندانیان</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__row">
+      <div><strong data-i18n="footer.authorLabel">نویسنده</strong>: ربابه <span class="sep">•</span> <strong data-i18n="footer.dateLabel">تاریخ</strong>: ۱۴۰۴-۰۶-۲۰</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+      const cfg = window.AppConfig || { defaultLang: "fa" };
+      const i18n = window.i18n || {};
+      const langLS = "mj.lang";
+      let lang = localStorage.getItem(langLS) || cfg.defaultLang;
+
+      const overlay = {
+        fa: {
+          "bio.biography": "زندگی‌نامه",
+          "bio.activism": "فعالیت مدنی",
+          "bio.legacy": "میراث",
+          "bio.case.title": "وضعیت پرونده",
+          "bio.actions.share": "اشتراک‌گذاری",
+          "bio.actions.back.prisoners": "بازگشت به فهرست زندانیان",
+          "callout.title": "فراخوان: حمایت از سپیده قلیان",
+          "callout.vote": "رأی به حمایت",
+          "callout.counter.label": "آرای ثبت‌شده (این دستگاه):",
+          "callout.open": "نمایش PDF فراخوان",
+          "callout.download": "دانلود",
+          "callout.note": "رأی شما محلی ذخیره می‌شود و در آمار سایت نمایش داده می‌گردد.",
+          "nav.home": "خانه",
+          "nav.martyrs": "شهدا",
+          "nav.prisoners": "زندانیان",
+          "nav.calls": "فراخوان",
+          "nav.about": "درباره",
+          "footer.authorLabel": "نویسنده",
+          "footer.dateLabel": "تاریخ"
+        },
+        fr: {
+          "bio.biography": "Biographie",
+          "bio.activism": "Activisme",
+          "bio.legacy": "Héritage",
+          "bio.case.title": "Statut du dossier",
+          "bio.actions.share": "Partager",
+          "bio.actions.back.prisoners": "Retour à la liste des prisonniers",
+          "callout.title": "APPEL : Soutien à Sepideh Qolian",
+          "callout.vote": "Voter pour le soutien",
+          "callout.counter.label": "Votes enregistrés (cet appareil) :",
+          "callout.open": "Ouvrir l’appel (PDF)",
+          "callout.download": "Télécharger",
+          "callout.note": "Votre vote est stocké localement et apparaît dans les statistiques du site.",
+          "nav.home": "Accueil",
+          "nav.martyrs": "Martyrs",
+          "nav.prisoners": "Prisonniers",
+          "nav.calls": "Appel",
+          "nav.about": "À propos",
+          "footer.authorLabel": "Auteur",
+          "footer.dateLabel": "Date"
+        },
+        en: {
+          "bio.biography": "Biography",
+          "bio.activism": "Activism",
+          "bio.legacy": "Legacy",
+          "bio.case.title": "Case status",
+          "bio.actions.share": "Share",
+          "bio.actions.back.prisoners": "Back to Prisoners",
+          "callout.title": "CALL: Support for Sepideh Qolian",
+          "callout.vote": "Vote for Support",
+          "callout.counter.label": "Votes recorded (this device):",
+          "callout.open": "Open Call PDF",
+          "callout.download": "Download",
+          "callout.note": "Your vote is stored locally and reflected in site stats.",
+          "nav.home": "Home",
+          "nav.martyrs": "Martyrs",
+          "nav.prisoners": "Prisoners",
+          "nav.calls": "Call",
+          "nav.about": "About",
+          "footer.authorLabel": "Author",
+          "footer.dateLabel": "Date"
+        },
+        de: {
+          "bio.biography": "Biografie",
+          "bio.activism": "Aktivismus",
+          "bio.legacy": "Vermächtnis",
+          "bio.case.title": "Verfahrensstand",
+          "bio.actions.share": "Teilen",
+          "bio.actions.back.prisoners": "Zurück zur Liste der Gefangenen",
+          "callout.title": "AUFRUF: Unterstützung für Sepideh Qolian",
+          "callout.vote": "Für Unterstützung stimmen",
+          "callout.counter.label": "Erfasste Stimmen (dieses Gerät):",
+          "callout.open": "Aufruf-PDF öffnen",
+          "callout.download": "Herunterladen",
+          "callout.note": "Ihre Stimme wird lokal gespeichert und in den Seitenstatistiken angezeigt.",
+          "nav.home": "Startseite",
+          "nav.martyrs": "Märtyrer",
+          "nav.prisoners": "Gefangene",
+          "nav.calls": "Aufruf",
+          "nav.about": "Über uns",
+          "footer.authorLabel": "Autor",
+          "footer.dateLabel": "Datum"
+        }
+      };
+      Object.keys(overlay).forEach(k => { i18n[k] = Object.assign({}, i18n[k] || {}, overlay[k]); });
+
+      function t(k) {
+        const d = i18n[lang] || i18n[cfg.defaultLang] || {};
+        return d[k] || k;
+      }
+
+      function renderI18n() {
+        $$("[data-i18n]").forEach(el => el.textContent = t(el.getAttribute("data-i18n")));
+        $$("[data-i18n-placeholder]").forEach(el => el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder"))));
+      }
+
+      const person = {
+        id: "sepideh-qolian",
+        type: "activist",
+        atRisk: false,
+        photo: "/images/sepideh.jpg",
+        petitionPdf: "/files/sepideh-freedom.pdf",
+        name: {
+          fa: "سپیده قلیان",
+          fr: "Sepideh Qolian",
+          en: "Sepideh Qolian",
+          de: "Sepideh Qolian"
+        },
+        meta: {
+          fa: "فعال مدنی و کارگری، آزادشده در ژوئن ۲۰۲۵",
+          fr: "Activiste civique et ouvrière, libérée en juin 2025",
+          en: "Civil and labor activist, released in June 2025",
+          de: "Bürger- und Arbeiteraktivistin, freigelassen im Juni 2025"
+        },
+        infobox: {
+          fa: [
+            { key: "نام", value: "سپیده قلیان" },
+            { key: "تاریخ تولد", value: "۱ مهر ۱۳۷۳ (۲۳ سپتامبر ۱۹۹۴)" },
+            { key: "محل تولد", value: "دزفول، خوزستان، ایران" },
+            { key: "شغل", value: "فعال مدنی و کارگری" },
+            { key: "تاریخ بازداشت", value: "۲۷ آبان ۱۳۹۷ (۱۸ نوامبر ۲۰۱۸)" },
+            { key: "اتهام", value: "اقدام علیه امنیت ملی" },
+            { key: "حکم", value: "۵ سال حبس" },
+            { key: "تاریخ آزادی", value: "خرداد ۱۴۰۴ (ژوئن ۲۰۲۵)" },
+            { key: "آخرین به‌روزرسانی", value: "شهریور ۱۴۰۴ (سپتامبر ۲۰۲۵)" }
+          ],
+          fr: [
+            { key: "Nom", value: "Sepideh Qolian" },
+            { key: "Naissance", value: "23 septembre 1994" },
+            { key: "Lieu de naissance", value: "Dezful, Khouzestan, Iran" },
+            { key: "Profession", value: "Activiste civique et ouvrière" },
+            { key: "Date d’arrestation", value: "18 novembre 2018" },
+            { key: "Chef d’accusation", value: "Action contre la sécurité nationale" },
+            { key: "Condamnation", value: "5 ans de prison" },
+            { key: "Date de libération", value: "Juin 2025" },
+            { key: "Dernière mise à jour", value: "Septembre 2025" }
+          ],
+          en: [
+            { key: "Name", value: "Sepideh Qolian" },
+            { key: "Born", value: "23 September 1994" },
+            { key: "Birthplace", value: "Dezful, Khuzestan, Iran" },
+            { key: "Occupation", value: "Civil and labor activist" },
+            { key: "Date of Arrest", value: "18 November 2018" },
+            { key: "Charge", value: "Acting against national security" },
+            { key: "Sentence", value: "5 years in prison" },
+            { key: "Date of Release", value: "June 2025" },
+            { key: "Last Update", value: "September 2025" }
+          ],
+          de: [
+            { key: "Name", value: "Sepideh Qolian" },
+            { key: "Geboren", value: "23. September 1994" },
+            { key: "Geburtsort", value: "Dezful, Chuzestan, Iran" },
+            { key: "Beruf", value: "Bürger- und Arbeiteraktivistin" },
+            { key: "Datum der Verhaftung", value: "18. November 2018" },
+            { key: "Anklage", value: "Handlungen gegen die nationale Sicherheit" },
+            { key: "Urteil", value: "5 Jahre Haft" },
+            { key: "Datum der Freilassung", value: "Juni 2025" },
+            { key: "Letzte Aktualisierung", value: "September 2025" }
+          ]
+        },
+        content: {
+          fa: {
+            biography: [
+              "سپیده قلیان در ۱ مهر ۱۳۷۳ (۲۳ سپتامبر ۱۹۹۴) در دزفول، خوزستان به دنیا آمد. او به‌عنوان یک فعال مدنی و کارگری، به‌ویژه برای حمایت از کارگران نیشکر هفت‌تپه شناخته شد.",
+              "او با شجاعت از حقوق کارگران، زنان و آزادی بیان دفاع کرد و به نمادی از مقاومت در برابر سرکوب تبدیل شد."
+            ],
+            activism: [
+              "در ۲۷ آبان ۱۳۹۷ (۱۸ نوامبر ۲۰۱۸)، سپیده به دلیل حمایت از اعتراضات کارگران نیشکر هفت‌تپه بازداشت شد. او به اتهام «اقدام علیه امنیت ملی» به ۵ سال زندان محکوم شد.",
+              "در زندان‌های اوین، قرچک و بوشهر، او گزارش‌هایی از شکنجه، اعترافات اجباری و شرایط غیرانسانی منتشر کرد."
+            ],
+            legacy: [
+              "سپیده کتاب «احضار دوالپای رسوایی با پای‌سیب» را منتشر کرد که روایت‌هایی از زندگی و مقاومت زنان زندانی را بازگو می‌کند.",
+              "او در جنبش «زن، زندگی، آزادی» نقش فعالی داشت و پس از آزادی در ژوئن ۲۰۲۵، به حمایت از زندانیان سیاسی ادامه داد. حمایت از سپیده، دفاع از عدالت و آزادی است."
+            ]
+          },
+          fr: {
+            biography: [
+              "Sepideh Qolian est née le 23 septembre 1994 à Dezful, Khouzestan. Activiste civique et ouvrière, elle s’est fait connaître pour son soutien aux travailleurs de Haft Tappeh.",
+              "Avec courage, elle a défendu les droits des travailleurs, des femmes et la liberté d’expression, devenant un symbole de résistance face à la répression."
+            ],
+            activism: [
+              "Le 18 novembre 2018, Sepideh a été arrêtée pour son soutien à la grève des travailleurs de Haft Tappeh. Accusée d’« action contre la sécurité nationale », elle a été condamnée à 5 ans de prison.",
+              "Dans les prisons d’Evin, Qarchak et Bushehr, elle a dénoncé la torture, les confessions forcées et les conditions inhumaines."
+            ],
+            legacy: [
+              "Sepideh a publié « Summoning the Scandalous Duel with Apple Pie », un livre relatant la vie et la résistance des femmes emprisonnées.",
+              "Active dans le mouvement « Femme, Vie, Liberté », elle a continué à soutenir les prisonniers politiques après sa libération en juin 2025. Soutenir Sepideh, c’est défendre la justice et la liberté."
+            ]
+          },
+          en: {
+            biography: [
+              "Sepideh Qolian was born on 23 September 1994 in Dezful, Khuzestan. A civil and labor activist, she became known for supporting the Haft Tappeh workers’ strike.",
+              "With courage, she defended workers’ rights, women’s rights, and freedom of expression, becoming a symbol of resistance against oppression."
+            ],
+            activism: [
+              "On 18 November 2018, Sepideh was arrested for supporting the Haft Tappeh workers’ strike. Charged with ‘acting against national security,’ she was sentenced to 5 years in prison.",
+              "In Evin, Qarchak, and Bushehr prisons, she reported on torture, forced confessions, and inhumane conditions."
+            ],
+            legacy: [
+              "Sepideh published ‘Summoning the Scandalous Duel with Apple Pie,’ recounting the lives and resistance of imprisoned women.",
+              "Active in the ‘Women, Life, Freedom’ movement, she continued advocating for political prisoners after her release in June 2025. Supporting Sepideh is a stand for justice and freedom."
+            ]
+          },
+          de: {
+            biography: [
+              "Sepideh Qolian wurde am 23. September 1994 in Dezful, Chuzestan, geboren. Als Bürger- und Arbeiteraktivistin wurde sie bekannt für ihre Unterstützung des Streiks der Haft Tappeh-Arbeiter.",
+              "Mit Mut verteidigte sie die Rechte der Arbeiter, Frauen und die Meinungsfreiheit und wurde zum Symbol des Widerstands gegen Unterdrückung."
+            ],
+            activism: [
+              "Am 18. November 2018 wurde Sepideh wegen ihrer Unterstützung des Streiks der Haft Tappeh-Arbeiter verhaftet. Angeklagt wegen „Handlungen gegen die nationale Sicherheit“, wurde sie zu 5 Jahren Haft verurteilt.",
+              "In den Gefängnissen Evin, Qarchak und Bushehr berichtete sie über Folter, erzwungene Geständnisse und unmenschliche Bedingungen."
+            ],
+            legacy: [
+              "Sepideh veröffentlichte „Beschwörung des skandalösen Duells mit Apfelkuchen“, ein Buch, das das Leben und den Widerstand inhaftierter Frauen schildert.",
+              "Aktiv in der Bewegung „Frau, Leben, Freiheit“, setzte sie sich nach ihrer Freilassung im Juni 2025 weiter für politische Gefangene ein. Sepideh zu unterstützen bedeutet, für Gerechtigkeit und Freiheit einzustehen."
+            ]
+          }
+        },
+        case: {
+          fa: [
+            ["وضعیت", "آزادشده"],
+            ["نمایه", "فعال مدنی"],
+            ["حوزه", "حقوق کارگران، حقوق زنان"],
+            ["به‌روزرسانی", "آزادی در خرداد ۱۴۰۴"]
+          ],
+          fr: [
+            ["Statut", "Libérée"],
+            ["Profil", "Activiste civique"],
+            ["Domaine", "Droits des travailleurs, droits des femmes"],
+            ["Mise à jour", "Libérée en juin 2025"]
+          ],
+          en: [
+            ["Status", "Released"],
+            ["Profile", "Civil activist"],
+            ["Focus", "Workers’ rights, women’s rights"],
+            ["Update", "Released in June 2025"]
+          ],
+          de: [
+            ["Status", "Freigelassen"],
+            ["Profil", "Bürgeraktivistin"],
+            ["Schwerpunkt", "Arbeitnehmerrechte, Frauenrechte"],
+            ["Update", "Freigelassen im Juni 2025"]
+          ]
+        }
+      };
+
+      function renderAll() {
+        renderI18n();
+        const name = person.name[lang] || person.name[cfg.defaultLang];
+        const meta = person.meta[lang] || person.meta[cfg.defaultLang];
+        const infobox = person.infobox[lang] || person.infobox[cfg.defaultLang];
+        const content = person.content[lang] || person.content[cfg.defaultLang];
+        const caseData = person.case[lang] || person.case[cfg.defaultLang];
+
+        $("#personName").textContent = name;
+        $("#personMeta").textContent = meta;
+
+        const infoboxTable = $("#infoboxTable");
+        infoboxTable.innerHTML = `<table>${infobox.map(item => `<tr><th>${item.key}</th><td>${item.value}</td></tr>`).join("")}</table>`;
+
+        const bioText = $("#bioText");
+        bioText.innerHTML = `
+          <h2 data-i18n="bio.biography">${t("bio.biography")}</h2>
+          ${content.biography.map(p => `<p>${p}</p>`).join("")}
+          <h2 data-i18n="bio.activism">${t("bio.activism")}</h2>
+          ${content.activism.map(p => `<p>${p}</p>`).join("")}
+          <h2 data-i18n="bio.legacy">${t("bio.legacy")}</h2>
+          ${content.legacy.map(p => `<p>${p}</p>`).join("")}
+        `;
+
+        const kv = $("#caseKV");
+        kv.innerHTML = caseData.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+
+        const pdf = person.petitionPdf || location.href;
+        $("#btnOpenPetition").href = pdf;
+        $("#btnDownloadPetition").href = pdf;
+
+        $$(".chip").forEach(c => c.setAttribute("aria-pressed", c.getAttribute("data-lang") === lang ? "true" : "false"));
+      }
+
+      renderAll();
+
+      $("#backBtn")?.addEventListener("click", (e) => {
+        if (history.length > 1) {
+          e.preventDefault();
+          history.back();
+        }
+      });
+
+      $("#shareBtn")?.addEventListener("click", async () => {
+        const url = location.href;
+        const title = person.name[lang] || person.name[cfg.defaultLang];
+        const text = person.meta[lang] || person.meta[cfg.defaultLang] || "";
+        if (navigator.share) {
+          try { await navigator.share({ title, text, url }); } catch (e) {}
+        } else {
+          try { await navigator.clipboard.writeText(url); alert(t("bio.actions.share") + " کپی شد!"); } catch (e) {}
+        }
+      });
+
+      const LS = "stats:sepideh-qolian";
+      const voteCountEl = $("#voteCount");
+      function getVotes() { return +localStorage.getItem(LS) || 0; }
+      function setVotes(n) { localStorage.setItem(LS, n); voteCountEl.textContent = n; }
+      setVotes(getVotes());
+      $("#btnVote")?.addEventListener("click", () => {
+        const n = getVotes() + 1;
+        setVotes(n);
+        const btn = $("#btnVote");
+        btn.textContent = t("callout.vote") + " ✓";
+        btn.disabled = true;
+      });
+
+      const navToggle = $("#navToggle"), navMenu = $("#navMenu");
+      navToggle?.addEventListener("click", () => {
+        const open = navMenu.classList.toggle("is-open");
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      $$(".langbar .chip").forEach(ch => {
+        ch.addEventListener("click", () => {
+          localStorage.setItem(langLS, ch.getAttribute("data-lang"));
+          lang = localStorage.getItem(langLS) || cfg.defaultLang;
+          document.documentElement.setAttribute("lang", lang);
+          document.documentElement.setAttribute("dir", lang === "fa" ? "rtl" : "ltr");
+          renderAll();
+        });
+      });
+
+      window.addEventListener("storage", e => {
+        if (e.key === langLS) {
+          lang = localStorage.getItem(langLS) || cfg.defaultLang;
+          document.documentElement.setAttribute("lang", lang);
+          document.documentElement.setAttribute("dir", lang === "fa" ? "rtl" : "ltr");
+          renderAll();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

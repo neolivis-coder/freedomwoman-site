@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Biography — Ghazaleh Chalabi • Women & Freedom</title>
+  <meta name="description" content="بیوگرافی غزاله چلابی، کوهنورد و فعال زن، زندگی، آزادی، کشته‌شده در اعتراضات ۱۴۰۱." />
+  <meta name="author" content="ربابه" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Biography — Ghazaleh Chalabi" />
+  <meta property="og:description" content="روایتی از شجاعت و فداکاری غزاله چلابی در جنبش زن، زندگی، آزادی." />
+  <meta property="og:image" content="/images/ghazaleh.jpg" />
+  <meta property="og:type" content="profile" />
+
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    :root {
+      --surface: #f8f9fa;
+      --border: #c8ccd1;
+      --primary: #3366cc;
+      --text: #202122;
+      --muted: #54595d;
+    }
+
+    body {
+      font-family: 'Roboto', 'Vazir', sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--surface);
+      margin: 0;
+      direction: ltr; /* برای زبان فرانسه */
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* هدر */
+    .site-header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav__menu {
+      display: flex;
+      gap: 16px;
+    }
+
+    .nav__menu a {
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .nav__toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .langbar__row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      padding: 8px 0;
+      background: #f1f3f5;
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* بیوگرافی */
+    .bio {
+      padding: 24px 0;
+    }
+
+    .bio__header {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .bio__photo {
+      aspect-ratio: 3 / 4;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .bio__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .bio__title {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .backlink {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.95rem;
+      color: var(--primary);
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .bio__meta {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .infobox {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .infobox table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .infobox th, .infobox td {
+      padding: 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left; /* برای زبان فرانسه */
+    }
+
+    .infobox th {
+      background: #eaecf0;
+      font-weight: bold;
+    }
+
+    .bio__content {
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .bio__text {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .bio__text h2 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .bio__text p {
+      margin-bottom: 16px;
+    }
+
+    .bio__side {
+      position: sticky;
+      top: 80px;
+    }
+
+    .bio__side .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .btn--secondary {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .callout {
+      border: 1px solid #94a3b8;
+      background: linear-gradient(0deg, rgba(148,163,184,.12), rgba(148,163,184,.12));
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .callout__title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .callout__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .statline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    .statdot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #2563eb;
+    }
+
+    .small-note {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* نظرات */
+    .comments {
+      margin-top: 24px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .comment__form {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .input, .textarea {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    /* رسپانسیو */
+    @media (max-width: 980px) {
+      .bio__header {
+        grid-template-columns: 1fr;
+      }
+
+      .bio__content {
+        grid-template-columns: 1fr;
+      }
+
+      .bio__side {
+        position: static;
+      }
+
+      .nav__menu {
+        display: none;
+      }
+
+      .nav__menu.is-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border: 1px solid var(--border);
+        padding: 16px;
+      }
+
+      .nav__toggle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .bio__photo {
+        max-width: 200px;
+        margin: 0 auto;
+      }
+
+      .infobox th, .infobox td {
+        display: block;
+        text-align: left; /* برای زبان فرانسه */
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- هدر -->
+  <header class="site-header">
+    <div class="container header__row">
+      <a class="brand" href="/"><span class="brand__logo">☼</span><span class="brand__text">Women & Freedom</span></a>
+      <nav class="nav" aria-label="Main">
+        <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Menu">☰</button>
+        <div class="nav__menu" id="navMenu">
+          <a href="/" data-i18n="nav.home">Home</a>
+          <a href="/martyrs.html" data-i18n="nav.martyrs">Martyrs</a>
+          <a href="/prisoners.html" data-i18n="nav.prisoners">Prisoners</a>
+          <a href="/#call-section" data-i18n="nav.calls">Call</a>
+          <a href="/#about" data-i18n="nav.about">About</a>
+        </div>
+      </nav>
+    </div>
+    <div class="langbar" role="region" aria-label="Language bar">
+      <div class="container langbar__row" role="group" aria-label="Language">
+        <button class="chip" data-lang="fr" aria-pressed="true">Français</button>
+        <button class="chip" data-lang="fa" aria-pressed="false">فارسی</button>
+        <button class="chip" data-lang="en" aria-pressed="false">English</button>
+        <button class="chip" data-lang="de" aria-pressed="false">Deutsch</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container bio">
+    <!-- هدر بیوگرافی -->
+    <section class="bio__header">
+      <div class="bio__photo">
+        <img src="/images/ghazaleh.jpg" alt="Ghazaleh Chalabi">
+      </div>
+      <div>
+        <div class="bio__title">
+          <span id="personName">Ghazaleh Chalabi</span>
+          <a class="backlink" href="/martyrs.html" id="backBtn" data-i18n="bio.actions.back.martyrs">Back to Martyrs</a>
+        </div>
+        <p class="bio__meta" id="personMeta">Mountain climber and activist, killed in the 2022 Women, Life, Freedom protests</p>
+        <div class="infobox" id="infoboxTable"></div>
+      </div>
+    </section>
+
+    <!-- محتوای بیوگرافی -->
+    <section class="bio__content">
+      <div class="bio__text" id="bioText"></div>
+
+      <aside class="bio__side">
+        <div class="card">
+          <h3 data-i18n="bio.actions.title">Actions</h3>
+          <div class="share">
+            <a class="btn" id="shareBtn" data-i18n="bio.actions.share">Share</a>
+            <a class="btn btn--secondary" href="/martyrs.html" data-i18n="bio.actions.back.martyrs">Back to Martyrs</a>
+          </div>
+        </div>
+        <div class="card callout" id="calloutBox" aria-live="polite">
+          <div class="callout__title">🕊️ <span data-i18n="callout.title">Call: Support Ghazaleh Chalabi & Women, Life, Freedom</span></div>
+          <div class="callout__meta">
+            <div class="statline"><span class="statdot"></span><span data-i18n="callout.counter.label">Votes recorded (this device):</span>&nbsp;<strong id="voteCount">0</strong></div>
+            <button class="btn" id="btnVote" type="button" data-i18n="callout.vote">Support</button>
+          </div>
+          <div class="call-actions">
+            <a class="btn" id="btnOpenPetition" target="_blank" rel="noopener" data-i18n="callout.open">Open Call PDF</a>
+            <a class="btn" id="btnDownloadPetition" download data-i18n="callout.download">Download</a>
+          </div>
+          <p class="small-note" data-i18n="callout.note">Your support is stored locally and reflected in site stats.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- نظرات -->
+    <section class="comments">
+      <h2 data-i18n="comments.title">Comments</h2>
+      <form class="comment__form card" id="commentForm" novalidate>
+        <input class="input" id="cName" type="text" placeholder="Name (optional)" data-i18n-placeholder="comments.name">
+        <input class="input" id="cCity" type="text" placeholder="City (optional)" data-i18n-placeholder="comments.city">
+        <textarea class="textarea" id="cText" placeholder="Your message…" data-i18n-placeholder="comments.text" required></textarea>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button class="btn" type="submit" data-i18n="comments.submit">Submit</button>
+          <button class="btn btn--secondary" type="button" id="clearComments" data-i18n="comments.clear">Clear comments (this device)</button>
+        </div>
+        <div class="muted" id="cMsg"></div>
+      </form>
+      <div id="commentsList"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__row">
+      <div><strong data-i18n="footer.authorLabel">Author</strong>: ربابه <span class="sep">•</span> <strong data-i18n="footer.dateLabel">Date</strong>: 2025-08-30</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+      const cfg = window.AppConfig || { defaultLang: "fr" };
+      const i18n = window.i18n || {};
+      const langLS = "mj.lang";
+      let lang = localStorage.getItem(langLS) || cfg.defaultLang;
+
+      // چندزبانه کردن
+      const overlay = {
+        fr: {
+          "bio.biography": "Biographie",
+          "bio.protests": "Protestations de 2022",
+          "bio.legacy": "Héritage",
+          "bio.actions.title": "Actions",
+          "bio.actions.share": "Partager",
+          "bio.actions.back.martyrs": "Retour à la liste des martyrs",
+          "callout.title": "APPEL: Soutien à Ghazaleh Chalabi & Femme, Vie, Liberté",
+          "callout.vote": "Soutenir",
+          "callout.counter.label": "Votes enregistrés (cet appareil) :",
+          "callout.open": "Ouvrir l’appel (PDF)",
+          "callout.download": "Télécharger",
+          "callout.note": "Votre soutien est stocké localement et reflété dans les statistiques.",
+          "comments.title": "Commentaires",
+          "comments.name": "Nom (optionnel)",
+          "comments.city": "Ville (optionnel)",
+          "comments.text": "Votre message…",
+          "comments.submit": "Envoyer",
+          "comments.clear": "Effacer les commentaires (cet appareil)",
+          "nav.home": "Accueil",
+          "nav.martyrs": "Martyrs",
+          "nav.prisoners": "Prisonniers",
+          "nav.calls": "Appel",
+          "nav.about": "À propos",
+          "footer.authorLabel": "Auteur",
+          "footer.dateLabel": "Date"
+        },
+        fa: {
+          "bio.biography": "زندگی‌نامه",
+          "bio.protests": "اعتراضات ۱۴۰۱",
+          "bio.legacy": "میراث",
+          "bio.actions.title": "اقدامات",
+          "bio.actions.share": "اشتراک‌گذاری",
+          "bio.actions.back.martyrs": "بازگشت به فهرست شهدا",
+          "callout.title": "فراخوان: حمایت از غزاله چلابی و جنبش زن، زندگی، آزادی",
+          "callout.vote": "حمایت",
+          "callout.counter.label": "آرای ثبت‌شده (این دستگاه):",
+          "callout.open": "نمایش PDF فراخوان",
+          "callout.download": "دانلود",
+          "callout.note": "رأی/حمایت شما محلی ذخیره می‌شود و در آمار سایت نمایش داده می‌شود.",
+          "comments.title": "نظرات شما",
+          "comments.name": "نام (اختیاری)",
+          "comments.city": "شهر (اختیاری)",
+          "comments.text": "نظر شما…",
+          "comments.submit": "ارسال نظر",
+          "comments.clear": "پاک کردن نظرات (این دستگاه)",
+          "nav.home": "خانه",
+          "nav.martyrs": "شهدا",
+          "nav.prisoners": "زندانیان",
+          "nav.calls": "فراخوان",
+          "nav.about": "درباره",
+          "footer.authorLabel": "نویسنده",
+          "footer.dateLabel": "تاریخ"
+        },
+        en: {
+          "bio.biography": "Biography",
+          "bio.protests": "2022 Protests",
+          "bio.legacy": "Legacy",
+          "bio.actions.title": "Actions",
+          "bio.actions.share": "Share",
+          "bio.actions.back.martyrs": "Back to Martyrs",
+          "callout.title": "CALL: Support Ghazaleh Chalabi & Women, Life, Freedom",
+          "callout.vote": "Support",
+          "callout.counter.label": "Votes recorded (this device):",
+          "callout.open": "Open Call PDF",
+          "callout.download": "Download",
+          "callout.note": "Your support is stored locally and reflected in site stats.",
+          "comments.title": "Comments",
+          "comments.name": "Name (optional)",
+          "comments.city": "City (optional)",
+          "comments.text": "Your message…",
+          "comments.submit": "Submit",
+          "comments.clear": "Clear comments (this device)",
+          "nav.home": "Home",
+          "nav.martyrs": "Martyrs",
+          "nav.prisoners": "Prisoners",
+          "nav.calls": "Call",
+          "nav.about": "About",
+          "footer.authorLabel": "Author",
+          "footer.dateLabel": "Date"
+        },
+        de: {
+          "bio.biography": "Biografie",
+          "bio.protests": "Proteste 2022",
+          "bio.legacy": "Vermächtnis",
+          "bio.actions.title": "Aktionen",
+          "bio.actions.share": "Teilen",
+          "bio.actions.back.martyrs": "Zurück zur Liste der Märtyrer",
+          "callout.title": "AUFRUF: Unterstützung für Ghazaleh Chalabi & Frau, Leben, Freiheit",
+          "callout.vote": "Unterstützen",
+          "callout.counter.label": "Erfasste Stimmen (dieses Gerät):",
+          "callout.open": "Aufruf-PDF öffnen",
+          "callout.download": "Herunterladen",
+          "callout.note": "Ihre Unterstützung wird lokal gespeichert und in den Statistiken angezeigt.",
+          "comments.title": "Kommentare",
+          "comments.name": "Name (optional)",
+          "comments.city": "Stadt (optional)",
+          "comments.text": "Ihre Nachricht…",
+          "comments.submit": "Senden",
+          "comments.clear": "Kommentare löschen (dieses Gerät)",
+          "nav.home": "Startseite",
+          "nav.martyrs": "Märtyrer",
+          "nav.prisoners": "Gefangene",
+          "nav.calls": "Aufruf",
+          "nav.about": "Über uns",
+          "footer.authorLabel": "Autor",
+          "footer.dateLabel": "Datum"
+        }
+      };
+      Object.keys(overlay).forEach(k => { i18n[k] = Object.assign({}, i18n[k] || {}, overlay[k]); });
+
+      function t(k) {
+        const d = i18n[lang] || i18n[cfg.defaultLang] || {};
+        return d[k] || k;
+      }
+
+      function renderI18n() {
+        $$("[data-i18n]").forEach(el => el.textContent = t(el.getAttribute("data-i18n")));
+        $$("[data-i18n-placeholder]").forEach(el => el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder"))));
+      }
+
+      // داده‌های بیوگرافی
+      const person = {
+        id: "ghazaleh-chalabi",
+        type: "martyr",
+        photo: "/images/ghazaleh.jpg",
+        petitionPdf: "/files/ghazaleh-freedom.pdf",
+        name: {
+          fa: "غزاله چلابی",
+          fr: "Ghazaleh Chalabi",
+          en: "Ghazaleh Chalabi",
+          de: "Ghazaleh Chalabi"
+        },
+        meta: {
+          fa: "کوهنورد و فعال جنبش زن، زندگی، آزادی، کشته‌شده در اعتراضات ۱۴۰۱",
+          fr: "Alpiniste et activiste du mouvement Femme, Vie, Liberté, tuée lors des manifestations de 2022",
+          en: "Mountain climber and Women, Life, Freedom activist, killed in the 2022 protests",
+          de: "Bergsteigerin und Aktivistin der Bewegung Frau, Leben, Freiheit, getötet bei den Protesten 2022"
+        },
+        infobox: {
+          fa: [
+            { key: "نام", value: "غزاله چلابی" },
+            { key: "تاریخ تولد", value: "۱۳ مرداد ۱۳۶۸ (۴ اوت ۱۹۸۹)" },
+            { key: "محل تولد", value: "آمل، مازندران، ایران" },
+            { key: "شغل", value: "حسابدار در یک شرکت خصوصی" },
+            { key: "علاقه‌مندی‌ها", value: "کوهنوردی، مطالعه رمان" },
+            { key: "تاریخ شهادت", value: "۳۰ شهریور ۱۴۰۱ (۲۱ سپتامبر ۲۰۲۲)" },
+            { key: "محل شهادت", value: "آمل، مقابل استانداری" },
+            { key: "علت شهادت", value: "اصابت گلوله به سر توسط نیروهای امنیتی" },
+            { key: "آخرین کلمات", value: "نترسید، همه با هم هستیم!" },
+            { key: "آخرین به‌روزرسانی", value: "شهریور ۱۴۰۴ (سپتامبر ۲۰۲۵)" }
+          ],
+          fr: [
+            { key: "Nom", value: "Ghazaleh Chalabi" },
+            { key: "Naissance", value: "4 août 1989" },
+            { key: "Lieu de naissance", value: "Amol, Mazandaran, Iran" },
+            { key: "Profession", value: "Comptable dans une entreprise privée" },
+            { key: "Centres d’intérêt", value: "Alpinisme, lecture de romans" },
+            { key: "Date de décès", value: "21 septembre 2022" },
+            { key: "Lieu de décès", value: "Amol, devant le gouvernorat" },
+            { key: "Cause du décès", value: "Tir dans la tête par les forces de sécurité" },
+            { key: "Derniers mots", value: "N’ayez pas peur, nous sommes tous ensemble !" },
+            { key: "Dernière mise à jour", value: "Septembre 2025" }
+          ],
+          en: [
+            { key: "Name", value: "Ghazaleh Chalabi" },
+            { key: "Born", value: "4 August 1989" },
+            { key: "Birthplace", value: "Amol, Mazandaran, Iran" },
+            { key: "Occupation", value: "Accountant at a private company" },
+            { key: "Interests", value: "Mountaineering, reading novels" },
+            { key: "Date of Death", value: "21 September 2022" },
+            { key: "Place of Death", value: "Amol, outside the governorate" },
+            { key: "Cause of Death", value: "Shot in the head by security forces" },
+            { key: "Last Words", value: "Don’t be afraid, we are all together!" },
+            { key: "Last Update", value: "September 2025" }
+          ],
+          de: [
+            { key: "Name", value: "Ghazaleh Chalabi" },
+            { key: "Geboren", value: "4. August 1989" },
+            { key: "Geburtsort", value: "Amol, Mazandaran, Iran" },
+            { key: "Beruf", value: "Buchhalterin in einem Privatunternehmen" },
+            { key: "Interessen", value: "Bergsteigen, Lesen von Romanen" },
+            { key: "Todestag", value: "21. September 2022" },
+            { key: "Todesort", value: "Amol, vor dem Gouverneursamt" },
+            { key: "Todesursache", value: "Kopfschuss durch Sicherheitskräfte" },
+            { key: "Letzte Worte", value: "Habt keine Angst, wir sind alle zusammen!" },
+            { key: "Letzte Aktualisierung", value: "September 2025" }
+          ]
+        },
+        content: {
+          fa: {
+            biography: [
+              "غزاله چلابی در ۱۳ مرداد ۱۳۶۸ (۴ اوت ۱۹۸۹) در آمل، مازندران متولد شد. او که دانش‌آموخته مدیریت بانکی بود، به‌عنوان حسابدار در یک شرکت خصوصی فعالیت می‌کرد. غزاله به کوهنوردی و مطالعه رمان علاقه داشت و زندگی پرشوری را دنبال می‌کرد.",
+              "او به دلیل فعالیت‌هایش در شبکه‌های اجتماعی شناخته شده بود و پس از مرگ مهسا امینی در شهریور ۱۴۰۱، عمیقاً تحت تأثیر قرار گرفت و به اعتراضات پیوست."
+            ],
+            protests: [
+              "در ۳۰ شهریور ۱۴۰۱ (۲۱ سپتامبر ۲۰۲۲)، غزاله در جریان اعتراضات زن، زندگی، آزادی در آمل حضور داشت. او در حالی که با تلفن همراهش از اعتراضات مقابل استانداری فیلم می‌گرفت، با گلوله مستقیم نیروهای امنیتی به سرش کشته شد.",
+              "آخرین کلمات او، «نترسید، همه با هم هستیم!»، در ویدئویی که در شبکه‌های اجتماعی منتشر شد، به نمادی از شجاعت و همبستگی تبدیل شد. غزاله پس از پنج روز کما، در ۵ مهر ۱۴۰۱ (۲۷ سپتامبر ۲۰۲۲) درگذشت."
+            ],
+            legacy: [
+              "مرگ غزاله خشم عمومی را برانگیخت و مراسم چهلم او در ۱۲ آبان ۱۴۰۱ با اعتراضات گسترده در آمل همراه شد. قبر او در گورستان امامزاده قاسم به محلی برای تجمع و ادای احترام تبدیل شده است.",
+              "غزاله پیش از مرگش دو بار فرم اهدای عضو پر کرده بود، اما مقامات رژیم از اجرای این خواسته جلوگیری کردند. میراث او در جنبش زن، زندگی، آزادی و الهام‌بخشی به مبارزه برای حقوق بشر زنده مانده است."
+            ]
+          },
+          fr: {
+            biography: [
+              "Ghazaleh Chalabi est née le 4 août 1989 à Amol, Mazandaran. Diplômée en gestion bancaire, elle travaillait comme comptable dans une entreprise privée. Passionnée d’alpinisme et de lecture de romans, elle menait une vie pleine de dynamisme.",
+              "Connue pour son activité sur les réseaux sociaux, elle a été profondément affectée par la mort de Mahsa Amini en septembre 2022 et a rejoint les manifestations."
+            ],
+            protests: [
+              "Le 21 septembre 2022, lors des manifestations Femme, Vie, Liberté à Amol, Ghazaleh filmait les protestations devant le gouvernorat avec son téléphone. Elle a été tuée d’une balle dans la tête par les forces de sécurité.",
+              "Ses derniers mots, « N’ayez pas peur, nous sommes tous ensemble ! », capturés dans une vidéo virale, sont devenus un symbole de courage et de solidarité. Après cinq jours de coma, elle est décédée le 27 septembre 2022."
+            ],
+            legacy: [
+              "La mort de Ghazaleh a suscité une indignation publique et son 40e jour de deuil, le 3 novembre 2022, a donné lieu à des manifestations massives à Amol. Son tombeau au cimetière Imamzadeh Ghasem est devenu un lieu de recueillement.",
+              "Ghazaleh avait signé deux fois une carte de don d’organes, mais les autorités ont interdit cette démarche. Son héritage perdure dans le mouvement Femme, Vie, Liberté et inspire la lutte pour les droits humains."
+            ]
+          },
+          en: {
+            biography: [
+              "Ghazaleh Chalabi was born on 4 August 1989 in Amol, Mazandaran. A banking management graduate, she worked as an accountant at a private company. Passionate about mountaineering and reading novels, she led a vibrant life.",
+              "Known for her social media activity, she was deeply affected by Mahsa Amini’s death in September 2022 and joined the protests."
+            ],
+            protests: [
+              "On 21 September 2022, during the Women, Life, Freedom protests in Amol, Ghazaleh was filming the demonstrations outside the governorate with her phone. She was killed by a direct shot to the head by security forces.",
+              "Her last words, ‘Don’t be afraid, we are all together!’, captured in a viral video, became a symbol of courage and solidarity. After five days in a coma, she passed away on 27 September 2022."
+            ],
+            legacy: [
+              "Ghazaleh’s death sparked public outrage, and her 40th-day memorial on 3 November 2022 led to widespread protests in Amol. Her grave at Imamzadeh Ghasem cemetery has become a site for tributes.",
+              "She had signed organ donation cards twice, but the regime blocked this request. Her legacy lives on in the Women, Life, Freedom movement, inspiring the fight for human rights."
+            ]
+          },
+          de: {
+            biography: [
+              "Ghazaleh Chalabi wurde am 4. August 1989 in Amol, Mazandaran, geboren. Als Absolventin des Bankmanagements arbeitete sie als Buchhalterin in einem Privatunternehmen. Sie war leidenschaftliche Bergsteigerin und liebte das Lesen von Romanen.",
+              "Bekannt für ihre Aktivität in sozialen Medien, war sie tief betroffen vom Tod von Mahsa Amini im September 2022 und schloss sich den Protesten an."
+            ],
+            protests: [
+              "Am 21. September 2022, während der Proteste von Frau, Leben, Freiheit in Amol, filmte Ghazaleh die Demonstrationen vor dem Gouverneursamt mit ihrem Handy. Sie wurde durch einen direkten Kopfschuss der Sicherheitskräfte getötet.",
+              "Ihre letzten Worte, „Habt keine Angst, wir sind alle zusammen!“, festgehalten in einem viralen Video, wurden zum Symbol für Mut und Solidarität. Nach fünf Tagen im Koma starb sie am 27. September 2022."
+            ],
+            legacy: [
+              "Ghazalehs Tod löste öffentliche Empörung aus, und ihre 40-Tage-Gedenkfeier am 3. November 2022 führte zu massiven Protesten in Amol. Ihr Grab im Imamzadeh-Ghasem-Friedhof wurde zu einem Ort der Ehrung.",
+              "Sie hatte zweimal eine Organspendekarte unterzeichnet, doch das Regime blockierte diesen Wunsch. Ihr Vermächtnis lebt in der Bewegung Frau, Leben, Freiheit und inspiriert den Kampf für Menschenrechte."
+            ]
+          }
+        }
+      };
+
+      function renderAll() {
+        renderI18n();
+        const name = person.name[lang] || person.name[cfg.defaultLang];
+        const meta = person.meta[lang] || person.meta[cfg.defaultLang];
+        const infobox = person.infobox[lang] || person.infobox[cfg.defaultLang];
+        const content = person.content[lang] || person.content[cfg.defaultLang];
+
+        $("#personName").textContent = name;
+        $("#personMeta").textContent = meta;
+
+        // اینفوباکس
+        const infoboxTable = $("#infoboxTable");
+        infoboxTable.innerHTML = `<table>${infobox.map(item => `<tr><th>${item.key}</th><td>${item.value}</td></tr>`).join("")}</table>`;
+
+        // متن
+        const bioText = $("#bioText");
+        bioText.innerHTML = `
+          <h2 data-i18n="bio.biography">${t("bio.biography")}</h2>
+          ${content.biography.map(p => `<p>${p}</p>`).join("")}
+          <h2 data-i18n="bio.protests">${t("bio.protests")}</h2>
+          ${content.protests.map(p => `<p>${p}</p>`).join("")}
+          <h2 data-i18n="bio.legacy">${t("bio.legacy")}</h2>
+          ${content.legacy.map(p => `<p>${p}</p>`).join("")}
+        `;
+
+        // لینک‌های PDF
+        const pdf = person.petitionPdf || location.href;
+        $("#btnOpenPetition").href = pdf;
+        $("#btnDownloadPetition").href = pdf;
+
+        // وضعیت ظاهری دکمه‌های زبان
+        $$(".chip").forEach(c => c.setAttribute("aria-pressed", c.getAttribute("data-lang") === lang ? "true" : "false"));
+      }
+
+      // رندر اولیه
+      renderAll();
+
+      // دکمه بازگشت
+      $("#backBtn")?.addEventListener("click", (e) => {
+        if (history.length > 1) {
+          e.preventDefault();
+          history.back();
+        }
+      });
+
+      // اشتراک‌گذاری
+      $("#shareBtn")?.addEventListener("click", async () => {
+        const url = location.href;
+        const title = person.name[lang] || person.name[cfg.defaultLang];
+        const text = person.meta[lang] || person.meta[cfg.defaultLang] || "";
+        if (navigator.share) {
+          try { await navigator.share({ title, text, url }); } catch (e) {}
+        } else {
+          try { await navigator.clipboard.writeText(url); alert(t("bio.actions.share") + " copied!"); } catch (e) {}
+        }
+      });
+
+      // شمارشگر آرای فراخوان
+      const LS = "stats:ghazaleh";
+      const voteCountEl = $("#voteCount");
+      function getVotes() { return +localStorage.getItem(LS) || 0; }
+      function setVotes(n) { localStorage.setItem(LS, n); voteCountEl.textContent = n; }
+      setVotes(getVotes());
+      $("#btnVote")?.addEventListener("click", () => {
+        const n = getVotes() + 1;
+        setVotes(n);
+        const btn = $("#btnVote");
+        btn.textContent = t("callout.vote") + " ✓";
+        btn.disabled = true;
+      });
+
+      // نظرات
+      if (window.Comments && typeof window.Comments.create === "function") {
+        const cm = window.Comments.create("comments:ghazaleh-chalabi");
+        cm.mount({
+          listEl: $("#commentsList"),
+          formEl: $("#commentForm"),
+          nameEl: $("#cName"),
+          cityEl: $("#cCity"),
+          textEl: $("#cText"),
+          msgEl: $("#cMsg"),
+          clearEl: $("#clearComments")
+        });
+      }
+
+      // منوی موبایل
+      const navToggle = $("#navToggle"), navMenu = $("#navMenu");
+      navToggle?.addEventListener("click", () => {
+        const open = navMenu.classList.toggle("is-open");
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      // تغییر زبان
+      $$(".langbar .chip").forEach(ch => {
+        ch.addEventListener("click", () => {
+          localStorage.setItem(langLS, ch.getAttribute("data-lang"));
+          lang = localStorage.getItem(langLS) || cfg.defaultLang;
+          renderAll();
+        });
+      });
+
+      window.addEventListener("storage", e => {
+        if (e.key === langLS) {
+          lang = localStorage.getItem(langLS) || cfg.defaultLang;
+          renderAll();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

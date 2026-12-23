@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>بیوگرافی — ستار بهشتی • زنان و آزادی</title>
+  <meta name="description" content="بیوگرافی ستار بهشتی، کارگر و وبلاگ‌نویس، کشته‌شده تحت شکنجه در بازداشتگاه پلیس فتا." />
+  <meta name="author" content="ربابه" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="بیوگرافی — ستار بهشتی" />
+  <meta property="og:description" content="روایتی از زندگی، شهادت و میراث ستار بهشتی، نماد صدای شهروندی و مبارزه برای عدالت." />
+  <meta property="og:image" content="/images/sattar.jpg" />
+  <meta property="og:type" content="profile" />
+
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    :root {
+      --surface: #f8f9fa;
+      --border: #c8ccd1;
+      --primary: #3366cc;
+      --text: #202122;
+      --muted: #54595d;
+    }
+
+    body {
+      font-family: 'Roboto', 'Vazir', sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--surface);
+      margin: 0;
+      direction: rtl;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .site-header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav__menu {
+      display: flex;
+      gap: 16px;
+    }
+
+    .nav__menu a {
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .nav__toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .langbar__row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      padding: 8px 0;
+      background: #f1f3f5;
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .bio {
+      padding: 24px 0;
+    }
+
+    .bio__header {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .bio__photo {
+      aspect-ratio: 3 / 4;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .bio__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .bio__title {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .backlink {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.95rem;
+      color: var(--primary);
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .bio__meta {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .infobox {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .infobox table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .infobox th, .infobox td {
+      padding: 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    .infobox th {
+      background: #eaecf0;
+      font-weight: bold;
+    }
+
+    .bio__content {
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .bio__text {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .bio__text h2 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .bio__text p {
+      margin-bottom: 16px;
+    }
+
+    .bio__side {
+      position: sticky;
+      top: 80px;
+    }
+
+    .bio__side .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .btn--secondary {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .callout {
+      border: 1px solid #94a3b8;
+      background: linear-gradient(0deg, rgba(148,163,184,.12), rgba(148,163,184,.12));
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .callout__title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .callout__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .statline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    .statdot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #2563eb;
+    }
+
+    .small-note {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .comments {
+      margin-top: 24px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .comment__form {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .input, .textarea {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    @media (max-width: 980px) {
+      .bio__header {
+        grid-template-columns: 1fr;
+      }
+
+      .bio__content {
+        grid-template-columns: 1fr;
+      }
+
+      .bio__side {
+        position: static;
+      }
+
+      .nav__menu {
+        display: none;
+      }
+
+      .nav__menu.is-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border: 1px solid var(--border);
+        padding: 16px;
+      }
+
+      .nav__toggle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .bio__photo {
+        max-width: 200px;
+        margin: 0 auto;
+      }
+
+      .infobox th, .infobox td {
+        display: block;
+        text-align: right;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header__row">
+      <a class="brand" href="/"><span class="brand__logo">☼</span><span class="brand__text">زنان و آزادی</span></a>
+      <nav class="nav" aria-label="Main">
+        <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="منو">☰</button>
+        <div class="nav__menu" id="navMenu">
+          <a href="/" data-i18n="nav.home">خانه</a>
+          <a href="/martyrs.html" data-i18n="nav.martyrs">شهدا</a>
+          <a href="/prisoners.html" data-i18n="nav.prisoners">زندانیان</a>
+          <a href="/#call-section" data-i18n="nav.calls">فراخوان</a>
+          <a href="/#about" data-i18n="nav.about">درباره</a>
+        </div>
+      </nav>
+    </div>
+    <div class="langbar" role="region" aria-label="نوار زبان">
+      <div class="container langbar__row" role="group" aria-label="زبان">
+        <button class="chip" data-lang="fa" aria-pressed="true">فارسی</button>
+        <button class="chip" data-lang="fr" aria-pressed="false">Français</button>
+        <button class="chip" data-lang="en" aria-pressed="false">English</button>
+        <button class="chip" data-lang="de" aria-pressed="false">Deutsch</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container bio">
+    <section class="bio__header">
+      <div class="bio__photo">
+        <img src="/images/sattar.jpg" alt="ستار بهشتی">
+      </div>
+      <div>
+        <div class="bio__title">
+          <span id="personName">ستار بهشتی</span>
+          <a class="backlink" href="/martyrs.html" id="backBtn" data-i18n="bio.actions.back.martyrs">بازگشت به فهرست شهدا</a>
+        </div>
+        <p class="bio__meta" id="personMeta">کارگر و وبلاگ‌نویس، کشته‌شده تحت شکنجه در بازداشتگاه پلیس فتا</p>
+        <div class="infobox" id="infoboxTable"></div>
+      </div>
+    </section>
+
+    <section class="bio__content">
+      <div class="bio__text" id="bioText"></div>
+      <aside class="bio__side">
+        <div class="card">
+          <h3 data-i18n="bio.actions.title">اقدامات</h3>
+          <div class="share">
+            <a class="btn" id="shareBtn" data-i18n="bio.actions.share">اشتراک‌گذاری</a>
+            <a class="btn btn--secondary" href="/martyrs.html" data-i18n="bio.actions.back.martyrs">بازگشت به فهرست شهدا</a>
+          </div>
+        </div>
+        <div class="card callout" id="calloutBox" aria-live="polite">
+          <div class="callout__title">🕊️ <span data-i18n="callout.title">فراخوان: عدالت برای ستار بهشتی و آزادی بیان</span></div>
+          <div class="callout__meta">
+            <div class="statline"><span class="statdot"></span><span data-i18n="callout.counter.label">آرای ثبت‌شده (این دستگاه):</span>&nbsp;<strong id="voteCount">0</strong></div>
+            <button class="btn" id="btnVote" type="button" data-i18n="callout.vote">حمایت</button>
+          </div>
+          <div class="call-actions">
+            <a class="btn" id="btnOpenPetition" target="_blank" rel="noopener" data-i18n="callout.open">نمایش PDF فراخوان</a>
+            <a class="btn" id="btnDownloadPetition" download data-i18n="callout.download">دانلود</a>
+          </div>
+          <p class="small-note" data-i18n="callout.note">رأی/حمایت شما محلی ذخیره می‌شود و در آمار سایت نمایش داده می‌شود.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="comments">
+      <h2 data-i18n="comments.title">نظرات شما</h2>
+      <form class="comment__form card" id="commentForm" novalidate>
+        <input class="input" id="cName" type="text" placeholder="نام (اختیاری)" data-i18n-placeholder="comments.name">
+        <input class="input" id="cCity" type="text" placeholder="شهر (اختیاری)" data-i18n-placeholder="comments.city">
+        <textarea class="textarea" id="cText" placeholder="نظر شما…" data-i18n-placeholder="comments.text" required></textarea>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button class="btn" type="submit" data-i18n="comments.submit">ارسال نظر</button>
+          <button class="btn btn--secondary" type="button" id="clearComments" data-i18n="comments.clear">پاک کردن نظرات (این دستگاه)</button>
+        </div>
+        <div class="muted" id="cMsg"></div>
+      </form>
+      <div id="commentsList"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__row">
+      <div><strong data-i18n="footer.authorLabel">نویسنده</strong>: ربابه <span class="sep">•</span> <strong data-i18n="footer.dateLabel">تاریخ</strong>: ۱۴۰۴-۰۶-۲۰</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+      const cfg = window.AppConfig || { defaultLang: "fa" };
+      const i18n = window.i18n || {};
+      const langLS = "mj.lang";
+      let lang = localStorage.getItem(langLS) || cfg.defaultLang;
+
+      const overlay = {
+        fa: {
+          "bio.biography": "زندگی‌نامه",
+          "bio.blogging": "وبلاگ‌نویسی و فعالیت",
+          "bio.legacy": "میراث",
+          "bio.actions.title": "اقدامات",
+          "bio.actions.share": "اشتراک‌گذاری",
+          "bio.actions.back.martyrs": "بازگشت به فهرست شهدا",
+          "callout.title": "فراخوان: عدالت برای ستار بهشتی و آزادی بیان",
+          "callout.vote": "حمایت",
+          "callout.counter.label": "آرای ثبت‌شده (این دستگاه):",
+          "callout.open": "نمایش PDF فراخوان",
+          "callout.download": "دانلود",
+          "callout.note": "رأی/حمایت شما محلی ذخیره می‌شود و در آمار سایت نمایش داده می‌شود.",
+          "comments.title": "نظرات شما",
+          "comments.name": "نام (اختیاری)",
+          "comments.city": "شهر (اختیاری)",
+          "comments.text": "نظر شما…",
+          "comments.submit": "ارسال نظر",
+          "comments.clear": "پاک کردن نظرات (این دستگاه)",
+          "nav.home": "خانه",
+          "nav.martyrs": "شهدا",
+          "nav.prisoners": "زندانیان",
+          "nav.calls": "فراخوان",
+          "nav.about": "درباره",
+          "footer.authorLabel": "نویسنده",
+          "footer.dateLabel": "تاریخ"
+        },
+        fr: {
+          "bio.biography": "Biographie",
+          "bio.blogging": "Blogging et Activisme",
+          "bio.legacy": "Héritage",
+          "bio.actions.title": "Actions",
+          "bio.actions.share": "Partager",
+          "bio.actions.back.martyrs": "Retour à la liste des martyrs",
+          "callout.title": "APPEL : Justice pour Sattar Beheshti et la liberté d’expression",
+          "callout.vote": "Soutenir",
+          "callout.counter.label": "Votes enregistrés (cet appareil) :",
+          "callout.open": "Ouvrir l’appel (PDF)",
+          "callout.download": "Télécharger",
+          "callout.note": "Votre soutien est stocké localement et reflété dans les statistiques.",
+          "comments.title": "Commentaires",
+          "comments.name": "Nom (optionnel)",
+          "comments.city": "Ville (optionnel)",
+          "comments.text": "Votre message…",
+          "comments.submit": "Envoyer",
+          "comments.clear": "Effacer les commentaires (cet appareil)",
+          "nav.home": "Accueil",
+          "nav.martyrs": "Martyrs",
+          "nav.prisoners": "Prisonniers",
+          "nav.calls": "Appel",
+          "nav.about": "À propos",
+          "footer.authorLabel": "Auteur",
+          "footer.dateLabel": "Date"
+        },
+        en: {
+          "bio.biography": "Biography",
+          "bio.blogging": "Blogging and Activism",
+          "bio.legacy": "Legacy",
+          "bio.actions.title": "Actions",
+          "bio.actions.share": "Share",
+          "bio.actions.back.martyrs": "Back to Martyrs",
+          "callout.title": "CALL: Justice for Sattar Beheshti & Freedom of Expression",
+          "callout.vote": "Support",
+          "callout.counter.label": "Votes recorded (this device):",
+          "callout.open": "Open Call PDF",
+          "callout.download": "Download",
+          "callout.note": "Your support is stored locally and reflected in site stats.",
+          "comments.title": "Comments",
+          "comments.name": "Name (optional)",
+          "comments.city": "City (optional)",
+          "comments.text": "Your message…",
+          "comments.submit": "Submit",
+          "comments.clear": "Clear comments (this device)",
+          "nav.home": "Home",
+          "nav.martyrs": "Martyrs",
+          "nav.prisoners": "Prisoners",
+          "nav.calls": "Call",
+          "nav.about": "About",
+          "footer.authorLabel": "Author",
+          "footer.dateLabel": "Date"
+        },
+        de: {
+          "bio.biography": "Biografie",
+          "bio.blogging": "Bloggen und Aktivismus",
+          "bio.legacy": "Vermächtnis",
+          "bio.actions.title": "Aktionen",
+          "bio.actions.share": "Teilen",
+          "bio.actions.back.martyrs": "Zurück zur Liste der Märtyrer",
+          "callout.title": "AUFRUF: Gerechtigkeit für Sattar Beheshti & Meinungsfreiheit",
+          "callout.vote": "Unterstützen",
+          "callout.counter.label": "Erfasste Stimmen (dieses Gerät):",
+          "callout.open": "Aufruf-PDF öffnen",
+          "callout.download": "Herunterladen",
+          "callout.note": "Ihre Unterstützung wird lokal gespeichert und in den Statistiken angezeigt.",
+          "comments.title": "Kommentare",
+          "comments.name": "Name (optional)",
+          "comments.city": "Stadt (optional)",
+          "comments.text": "Ihre Nachricht…",
+          "comments.submit": "Senden",
+          "comments.clear": "Kommentare löschen (dieses Gerät)",
+          "nav.home": "Startseite",
+          "nav.martyrs": "Märtyrer",
+          "nav.prisoners": "Gefangene",
+          "nav.calls": "Aufruf",
+          "nav.about": "Über uns",
+          "footer.authorLabel": "Autor",
+          "footer.dateLabel": "Datum"
+        }
+      };
+      Object.keys(overlay).forEach(k => { i18n[k] = Object.assign({}, i18n[k] || {}, overlay[k]); });
+
+      function t(k) {
+        const d = i18n[lang] || i18n[cfg.defaultLang] || {};
+        return d[k] || k;
+      }
+
+      function renderI18n() {
+        $$("[data-i18n]").forEach(el => el.textContent = t(el.getAttribute("data-i18n")));
+        $$("[data-i18n-placeholder]").forEach(el => el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder"))));
+      }
+
+      const person = {
+        id: "sattar-beheshti",
+        type: "martyr",
+        photo: "/images/sattar.jpg",
+        petitionPdf: "/files/sattar-justice.pdf",
+        name: {
+          fa: "ستار بهشتی",
+          fr: "Sattar Beheshti",
+          en: "Sattar Beheshti",
+          de: "Sattar Beheshti"
+        },
+        meta: {
+          fa: "کارگر و وبلاگ‌نویس، کشته‌شده تحت شکنجه در بازداشتگاه پلیس فتا",
+          fr: "Ouvrier et blogueur, tué sous la torture dans un centre de détention de la police cybernétique",
+          en: "Worker and blogger, killed under torture in cyber police detention",
+          de: "Arbeiter und Blogger, unter Folter in der Haft der Cyberpolizei getötet"
+        },
+        infobox: {
+          fa: [
+            { key: "نام", value: "ستار بهشتی" },
+            { key: "تاریخ تولد", value: "۱ شهریور ۱۳۵۶ (۲۳ اوت ۱۹۷۷)" },
+            { key: "محل تولد", value: "تهران، ایران" },
+            { key: "شغل", value: "کارگر بنایی" },
+            { key: "تاریخ بازداشت", value: "۹ آبان ۱۳۹۱ (۳۰ اکتبر ۲۰۱۲)" },
+            { key: "تاریخ شهادت", value: "۱۳ آبان ۱۳۹۱ (۴ نوامبر ۲۰۱۲)" },
+            { key: "محل شهادت", value: "بازداشتگاه پلیس فتا، تهران، ایران" },
+            { key: "علت شهادت", value: "شکنجه در بازداشت توسط پلیس فتا" },
+            { key: "آخرین به‌روزرسانی", value: "شهریور ۱۴۰۴ (سپتامبر ۲۰۲۵)" }
+          ],
+          fr: [
+            { key: "Nom", value: "Sattar Beheshti" },
+            { key: "Naissance", value: "23 août 1977" },
+            { key: "Lieu de naissance", value: "Téhéran, Iran" },
+            { key: "Profession", value: "Ouvrier maçon" },
+            { key: "Date d’arrestation", value: "30 octobre 2012" },
+            { key: "Date de décès", value: "4 novembre 2012" },
+            { key: "Lieu de décès", value: "Centre de détention de la police cybernétique, Téhéran, Iran" },
+            { key: "Cause du décès", value: "Torture en détention par la police cybernétique" },
+            { key: "Dernière mise à jour", value: "Septembre 2025" }
+          ],
+          en: [
+            { key: "Name", value: "Sattar Beheshti" },
+            { key: "Born", value: "23 August 1977" },
+            { key: "Birthplace", value: "Tehran, Iran" },
+            { key: "Occupation", value: "Construction worker" },
+            { key: "Date of Arrest", value: "30 October 2012" },
+            { key: "Date of Death", value: "4 November 2012" },
+            { key: "Place of Death", value: "Cyber Police Detention Center, Tehran, Iran" },
+            { key: "Cause of Death", value: "Torture in detention by cyber police" },
+            { key: "Last Update", value: "September 2025" }
+          ],
+          de: [
+            { key: "Name", value: "Sattar Beheshti" },
+            { key: "Geboren", value: "23. August 1977" },
+            { key: "Geburtsort", value: "Teheran, Iran" },
+            { key: "Beruf", value: "Bauarbeiter" },
+            { key: "Datum der Verhaftung", value: "30. Oktober 2012" },
+            { key: "Todestag", value: "4. November 2012" },
+            { key: "Todesort", value: "Haftzentrum der Cyberpolizei, Teheran, Iran" },
+            { key: "Todesursache", value: "Folter in Haft durch die Cyberpolizei" },
+            { key: "Letzte Aktualisierung", value: "September 2025" }
+          ]
+        },
+        content: {
+          fa: {
+            biography: [
+              "ستار بهشتی در ۱ شهریور ۱۳۵۶ (۲۳ اوت ۱۹۷۷) در تهران به دنیا آمد. او کارگر بنایی بود و در کنار کار سخت روزانه، به‌عنوان وبلاگ‌نویس فعالیت می‌کرد.",
+              "ستار با نوشته‌های خود در وبلاگش، به مشکلات کارگران، فقر و بی‌عدالتی‌های اجتماعی در ایران می‌پرداخت و خواستار اصلاحات و احترام به کرامت انسانی بود."
+            ],
+            blogging: [
+              "ستار بهشتی به دلیل نوشته‌های انتقادی‌اش در وبلاگ خود، که به مسائل اجتماعی و سیاسی می‌پرداخت، در ۹ آبان ۱۳۹۱ (۳۰ اکتبر ۲۰۱۲) توسط پلیس فتا بازداشت شد.",
+              "او در بازداشتگاه تحت شکنجه‌های شدید جسمی و روانی قرار گرفت و تنها چهار روز پس از بازداشت، در ۱۳ آبان ۱۳۹۱ (۴ نوامبر ۲۰۱۲) جان باخت."
+            ],
+            legacy: [
+              "مرگ ستار بهشتی موجی از اعتراضات داخلی و بین‌المللی را به دنبال داشت. گزارش‌ها نشان داد که او بر اثر شکنجه‌های شدید در بازداشتگاه پلیس فتا کشته شده است.",
+              "خانواده او، به‌ویژه مادرش گوهر عشقی، برای دادخواهی و افشای حقیقت مرگ او مبارزه کردند، اما با فشار و تهدید مقامات مواجه شدند. یاد ستار همچنان نماد مبارزه برای آزادی بیان و عدالت است."
+            ]
+          },
+          fr: {
+            biography: [
+              "Sattar Beheshti est né le 23 août 1977 à Téhéran. Ouvrier maçon, il menait en parallèle une activité de blogueur.",
+              "À travers son blog, Sattar abordait les problèmes des travailleurs, la pauvreté et les injustices sociales en Iran, plaidant pour des réformes et le respect de la dignité humaine."
+            ],
+            blogging: [
+              "Sattar Beheshti a été arrêté le 30 octobre 2012 par la police cybernétique en raison de ses écrits critiques sur des questions sociales et politiques.",
+              "En détention, il a été soumis à de graves tortures physiques et psychologiques et est décédé quatre jours plus tard, le 4 novembre 2012."
+            ],
+            legacy: [
+              "La mort de Sattar Beheshti a provoqué une vague de protestations nationales et internationales. Les rapports ont révélé qu’il est mort des suites de tortures sévères dans le centre de détention de la police cybernétique.",
+              "Sa famille, en particulier sa mère Gohar Eshghi, s’est battue pour obtenir justice et révéler la vérité sur sa mort, mais a été confrontée à des pressions et des menaces des autorités. Son souvenir reste un symbole de la lutte pour la liberté d’expression et la justice."
+            ]
+          },
+          en: {
+            biography: [
+              "Sattar Beheshti was born on 23 August 1977 in Tehran. A construction worker, he also maintained an active presence as a blogger.",
+              "Through his blog, Sattar addressed workers’ issues, poverty, and social injustices in Iran, advocating for reforms and respect for human dignity."
+            ],
+            blogging: [
+              "Sattar Beheshti was arrested on 30 October 2012 by the cyber police due to his critical writings on social and political issues.",
+              "In detention, he endured severe physical and psychological torture and died just four days later, on 4 November 2012."
+            ],
+            legacy: [
+              "Sattar Beheshti’s death sparked widespread domestic and international protests. Reports confirmed he died due to severe torture in the cyber police detention center.",
+              "His family, particularly his mother Gohar Eshghi, fought for justice and to expose the truth about his death, facing pressure and threats from authorities. His memory remains a symbol of the fight for freedom of expression and justice."
+            ]
+          },
+          de: {
+            biography: [
+              "Sattar Beheshti wurde am 23. August 1977 in Teheran geboren. Als Bauarbeiter war er gleichzeitig als Blogger aktiv.",
+              "In seinem Blog thematisierte Sattar die Probleme der Arbeiter, Armut und soziale Ungerechtigkeiten im Iran und forderte Reformen sowie Respekt vor der Menschenwürde."
+            ],
+            blogging: [
+              "Sattar Beheshti wurde am 30. Oktober 2012 wegen seiner kritischen Schriften zu sozialen und politischen Themen von der Cyberpolizei verhaftet.",
+              "In Haft wurde er schweren physischen und psychischen Folterungen ausgesetzt und starb nur vier Tage später am 4. November 2012."
+            ],
+            legacy: [
+              "Der Tod von Sattar Beheshti löste breite Proteste im In- und Ausland aus. Berichte bestätigten, dass er an den Folgen schwerer Folter im Haftzentrum der Cyberpolizei starb.",
+              "Seine Familie, insbesondere seine Mutter Gohar Eshghi, kämpfte für Gerechtigkeit und die Aufklärung seines Todes, wurde jedoch von den Behörden unter Druck gesetzt und bedroht. Sein Andenken bleibt ein Symbol für den Kampf um Meinungsfreiheit und Gerechtigkeit."
+            ]
+          }
+        }
+      };
+
+      function renderAll() {
+        renderI18n();
+        const name = person.name[lang] || person.name[cfg.defaultLang];
+        const meta = person.meta[lang] || person.meta[cfg.defaultLang];
+        const infobox = person.infobox[lang] || person.infobox[cfg.defaultLang];
+        const content = person.content[lang] || person.content[cfg.defaultLang];
+
+        $("#personName").textContent = name;
+        $("#personMeta").textContent = meta;
+
+        const infoboxTable = $("#infoboxTable");
+        infoboxTable.innerHTML = `<table>${infobox.map(item => `<tr><th>${item.key}</th><td>${item.value}</td></tr>`).join("")}</table>`;
+
+        const bioText = $("#bioText");
+        bioText.innerHTML = `
+          <h2 data-i18n="bio.biography">${t("bio.biography")}</h2>
+          ${content.biography.map(p => `<p>${p}</p>`).join("")}
+          <h2 data-i18n="bio.blogging">${t("bio.blogging")}</h2>
+          ${content.blogging.map(p => `<p>${p}</p>`).join("")}
+          <h2 data-i18n="bio.legacy">${t("bio.legacy")}</h2>
+          ${content.legacy.map(p => `<p>${p}</p>`).join("")}
+        `;
+
+        const pdf = person.petitionPdf || location.href;
+        $("#btnOpenPetition").href = pdf;
+        $("#btnDownloadPetition").href = pdf;
+
+        $$(".chip").forEach(c => c.setAttribute("aria-pressed", c.getAttribute("data-lang") === lang ? "true" : "false"));
+      }
+
+      renderAll();
+
+      $("#backBtn")?.addEventListener("click", (e) => {
+        if (history.length > 1) {
+          e.preventDefault();
+          history.back();
+        }
+      });
+
+      $("#shareBtn")?.addEventListener("click", async () => {
+        const url = location.href;
+        const title = person.name[lang] || person.name[cfg.defaultLang];
+        const text = person.meta[lang] || person.meta[cfg.defaultLang] || "";
+        if (navigator.share) {
+          try { await navigator.share({ title, text, url }); } catch (e) {}
+        } else {
+          try { await navigator.clipboard.writeText(url); alert(t("bio.actions.share") + " کپی شد!"); } catch (e) {}
+        }
+      });
+
+      const LS = "stats:sattar-beheshti";
+      const voteCountEl = $("#voteCount");
+      function getVotes() { return +localStorage.getItem(LS) || 0; }
+      function setVotes(n) { localStorage.setItem(LS, n); voteCountEl.textContent = n; }
+      setVotes(getVotes());
+      $("#btnVote")?.addEventListener("click", () => {
+        const n = getVotes() + 1;
+        setVotes(n);
+        const btn = $("#btnVote");
+        btn.textContent = t("callout.vote") + " ✓";
+        btn.disabled = true;
+      });
+
+      if (window.Comments && typeof window.Comments.create === "function") {
+        const cm = window.Comments.create("comments:sattar-beheshti");
+        cm.mount({
+          listEl: $("#commentsList"),
+          formEl: $("#commentForm"),
+          nameEl: $("#cName"),
+          cityEl: $("#cCity"),
+          textEl: $("#cText"),
+          msgEl: $("#cMsg"),
+          clearEl: $("#clearComments")
+        });
+      }
+
+      const navToggle = $("#navToggle"), navMenu = $("#navMenu");
+      navToggle?.addEventListener("click", () => {
+        const open = navMenu.classList.toggle("is-open");
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      $$(".langbar .chip").forEach(ch => {
+        ch.addEventListener("click", () => {
+          localStorage.setItem(langLS, ch.getAttribute("data-lang"));
+          lang = localStorage.getItem(langLS) || cfg.defaultLang;
+          document.documentElement.setAttribute("lang", lang);
+          document.documentElement.setAttribute("dir", lang === "fa" ? "rtl" : "ltr");
+          renderAll();
+        });
+      });
+
+      window.addEventListener("storage", e => {
+        if (e.key === langLS) {
+          lang = localStorage.getItem(langLS) || cfg.defaultLang;
+          document.documentElement.setAttribute("lang", lang);
+          document.documentElement.setAttribute("dir", lang === "fa" ? "rtl" : "ltr");
+          renderAll();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

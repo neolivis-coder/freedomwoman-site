@@ -1,0 +1,19 @@
+{
+ "name": "زن · زندگی · آزادی — Woman · Life · Freedom",
+ "short_name": "زن زندگی آزادی",
+ "start_url": "./fa/index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f7f3ec",
+ "theme_color": "#6e1e2a",
+ "lang": "fa",
+ "dir": "rtl",
+ "icons": [
+  {
+   "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%236e1e2a%22%2F%3E%3Cpath%20d%3D%22M32%2054V34%22%20stroke%3D%22%23f7f3ec%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M32%2035c-8%200-12-5-12-13%200-4%201-8%203-11%203%204%205%205%209%205s6-1%209-5c2%203%203%207%203%2011%200%208-4%2013-12%2013z%22%20fill%3D%22%23f7f3ec%22%2F%3E%3Cpath%20d%3D%22M32%2046c4-4%208-5%2012-4-3%204-7%205-12%204z%22%20fill%3D%22%23f7f3ec%22%20opacity%3D%22.7%22%2F%3E%3C%2Fsvg%3E",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}

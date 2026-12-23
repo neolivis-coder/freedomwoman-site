@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="martyrs.title">Martyres</title>
+  <meta name="description" data-i18n="meta.description" content="Femme & Liberté : Liste des martyrs avec leurs biographies multilingues." />
+  <meta name="author" content="Rababé" />
+  <meta property="og:title" content="Women & Freedom — Martyrs" />
+  <meta property="og:description" content="Liste des martyrs avec leurs biographies, honorant leur mémoire dans plusieurs langues." />
+  <meta property="og:image" content="/images/hero.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    :root {
+      --surface: #fff;
+      --border: #e2e8f0;
+      --muted: #64748b;
+      --ink: #0f172a;
+      --warn: #ef4444;
+      --brand: #4f46e5;
+      --radius: 14px;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    html, body { background: #f8fafc; color: var(--ink); }
+    .container { max-width: 1140px; margin-inline: auto; padding-inline: 16px; }
+    .site-header { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid var(--border); }
+    .header__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; }
+    .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: inherit; font-weight: 800; }
+    .brand__logo { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: #fde68a; }
+    .nav__toggle { display: none; }
+    .nav__menu { display: flex; gap: 12px; }
+    .nav__menu a { padding: 6px 10px; border-radius: 10px; text-decoration: none; color: #0f172a; }
+    .nav__menu a:hover { background: #f1f5f9; }
+    .langbar { border-top: 1px solid var(--border); background: #fff; }
+    .langbar__row { display: flex; gap: 8px; padding: 8px 0; overflow: auto; }
+    .chip { border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 6px 10px; cursor: pointer; white-space: nowrap; min-width: 100px; text-align: center; }
+    .chip[aria-pressed="true"] { background: #eef2ff; border-color: #c7d2fe; }
+    .pagehead { padding: 16px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .card {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+    .card:hover { box-shadow: 0 6px 16px rgba(2, 6, 23, 0.15); }
+    .card a.item-link { position: absolute; inset: 0; z-index: 10; text-decoration: none; }
+    .thumb { aspect-ratio: 3/4; background: #0f172a; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .info { padding: 12px; display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--text); }
+    .title { font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
+    .badge {
+      position: absolute;
+      top: 8px;
+      inset-inline-start: 8px;
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+    }
+    .badge--m { border-color: var(--warn); }
+    .muted { color: var(--muted); }
+    .site-footer { margin: 24px 0 40px; }
+    .footer__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .sep { opacity: 0.5; }
+    @media (max-width: 860px) {
+      .nav__toggle { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+      .nav__menu { position: absolute; top: 56px; inset-inline: 0; background: #fff; border-bottom: 1px solid var(--border); padding: 8px 16px; display: none; flex-direction: column; }
+      .nav__menu.is-open { display: flex; }
+      .grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+      .info { font-size: 0.8rem; }
+      .title { font-size: 0.85rem; }
+      .langbar__row .chip { min-width: 80px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header__row">
+      <a class="brand" href="/"><span class="brand__logo">☼</span><span class="brand__text" data-i18n="nav.brand">Women & Freedom</span></a>
+      <nav class="nav" aria-label="Main">
+        <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Menu">☰</button>
+        <div class="nav__menu" id="navMenu">
+          <a href="/" data-i18n="nav.home">Accueil</a>
+          <a href="/martyrs.html" data-i18n="nav.martyrs">Martyres</a>
+          <a href="/prisoners.html" data-i18n="nav.prisoners">Prisonniers</a>
+          <a href="/#call-section" data-i18n="nav.calls">Appel</a>
+          <a href="/#about" data-i18n="nav.about">À propos</a>
+        </div>
+      </nav>
+    </div>
+    <div class="langbar" role="region" aria-label="Language bar">
+      <div class="container langbar__row" role="group" aria-label="Language">
+        <button class="chip" data-lang="fa" aria-pressed="false" data-i18n="lang.fa">فارسی</button>
+        <button class="chip is-active" data-lang="fr" aria-pressed="true" data-i18n="lang.fr">French</button>
+        <button class="chip" data-lang="en" aria-pressed="false" data-i18n="lang.en">English</button>
+        <button class="chip" data-lang="de" aria-pressed="false" data-i18n="lang.de">Deutsch</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="pagehead">
+      <h1 data-i18n="martyrs.title">Martyres</h1>
+      <p class="muted" data-i18n="martyrs.note">La tulipe indique un·e martyr·e. Cliquez pour la biographie.</p>
+    </section>
+
+    <section>
+      <div id="grid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__row">
+      <div>
+        <strong data-i18n="footer.authorLabel">Auteur</strong>: Rababé
+        <span class="sep">•</span>
+        <strong data-i18n="footer.dateLabel">Année</strong>: 2025
+      </div>
+      <div class="small muted" data-i18n="footer.rights">Ce site est dédié à honorer toutes les femmes du monde.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+      const cfg = window.AppConfig || { defaultLang: "fr" };
+      const i18n = window.i18n || {};
+      const langLS = "mj.lang";
+      let lang = localStorage.getItem(langLS) || cfg.defaultLang;
+
+      // ادغام ترجمه‌ها
+      const I18N_EXTRA = {
+        fr: {
+          meta: { description: "Femme & Liberté : Liste des martyrs avec leurs biographies multilingues." },
+          nav: { brand: "Women & Freedom", home: "Accueil", martyrs: "Martyres", prisoners: "Prisonniers", calls: "Appel", about: "À propos" },
+          martyrs: { title: "Martyres", note: "La tulipe indique un·e martyr·e. Cliquez pour la biographie.", status: "Martyr·e" },
+          footer: { authorLabel: "Auteur", dateLabel: "Année", rights: "Ce site est dédié à honorer toutes les femmes du monde." },
+          info: { birthDate: "Date de naissance", deathDate: "Date de décès", birthPlace: "Lieu de naissance", deathPlace: "Lieu de décès" },
+          lang: { fa: "فارسی", fr: "French", en: "English", de: "Deutsch" }
+        },
+        fa: {
+          meta: { description: "زنان و آزادی: فهرست شهدا با بیوگرافی‌های چندزبانه." },
+          nav: { brand: "زنان و آزادی", home: "خانه", martyrs: "شهدا", prisoners: "زندانیان", calls: "فراخوان", about: "درباره" },
+          martyrs: { title: "شهدا", note: "گل لاله نشان‌دهنده یک شهید است. برای بیوگرافی کلیک کنید.", status: "شهید" },
+          footer: { authorLabel: "نویسنده", dateLabel: "سال", rights: "این سایت به افتخار زنان سراسر جهان اختصاص دارد." },
+          info: { birthDate: "تاریخ تولد", deathDate: "تاریخ شهادت", birthPlace: "محل تولد", deathPlace: "محل شهادت" },
+          lang: { fa: "فارسی", fr: "French", en: "English", de: "Deutsch" }
+        },
+        en: {
+          meta: { description: "Women & Freedom: List of martyrs with their multilingual biographies." },
+          nav: { brand: "Women & Freedom", home: "Home", martyrs: "Martyrs", prisoners: "Prisoners", calls: "Call", about: "About" },
+          martyrs: { title: "Martyrs", note: "The tulip indicates a martyr. Click for the biography.", status: "Martyr" },
+          footer: { authorLabel: "Author", dateLabel: "Year", rights: "This site is dedicated to honoring women worldwide." },
+          info: { birthDate: "Date of Birth", deathDate: "Date of Martyrdom", birthPlace: "Place of Birth", deathPlace: "Place of Martyrdom" },
+          lang: { fa: "فارسی", fr: "French", en: "English", de: "Deutsch" }
+        },
+        de: {
+          meta: { description: "Frauen & Freiheit: Liste der Märtyrer mit ihren mehrsprachigen Biografien." },
+          nav: { brand: "Frauen & Freiheit", home: "Startseite", martyrs: "Märtyrer", prisoners: "Gefangene", calls: "Aufruf", about: "Über" },
+          footer: { authorLabel: "Autor", dateLabel: "Jahr", rights: "Diese Seite ist dem Gedenken an Frauen weltweit gewidmet." },
+          martyrs: { title: "Märtyrer", note: "Die Tulpe kennzeichnet einen Märtyrer. Klicken Sie für die Biografie.", status: "Märtyrer" },
+          info: { birthDate: "Geburtsdatum", deathDate: "Datum des Martyriums", birthPlace: "Geburtsort", deathPlace: "Ort des Martyriums" },
+          lang: { fa: "فارسی", fr: "French", en: "English", de: "Deutsch" }
+        }
+      };
+      Object.keys(I18N_EXTRA).forEach(k => { i18n[k] = Object.assign({}, i18n[k] || {}, I18N_EXTRA[k]); });
+
+      function t(k) {
+        const d = i18n[lang] || i18n[cfg.defaultLang] || {};
+        return k.split('.').reduce((o, p) => o && o[p], d) || k;
+      }
+
+      function renderI18n() {
+        $$("[data-i18n]").forEach(el => el.textContent = t(el.getAttribute("data-i18n")));
+      }
+
+      function setDirection() {
+        document.documentElement.setAttribute("lang", lang);
+        document.documentElement.setAttribute("dir", lang === "fa" ? "rtl" : "ltr");
+        document.documentElement.classList.toggle("rtl", lang === "fa");
+      }
+
+      // داده‌های شهدا
+      const MARTYRS = [
+        {id:"mahsa", names:{fa:"مهسا امینی", fr:"Mahsa Amini", en:"Mahsa Amini", de:"Mahsa Amini"}, img:"/images/mahsa.jpg", file:"/biography-mahsa.html", birthDate:"1999-09-22", deathDate:"2022-09-16", birthPlace:"Saqqez", deathPlace:"Tehran"},
+        {id:"kian", names:{fa:"کیان پیرفلک", fr:"Kian Pirfalak", en:"Kian Pirfalak", de:"Kian Pirfalak"}, img:"/images/kian.jpg", file:"/biography-kian.html", birthDate:"2013-02-10", deathDate:"2022-11-16", birthPlace:"Izeh", deathPlace:"Izeh"},
+        {id:"nika", names:{fa:"نیکا شاکرمی", fr:"Nika Shakarami", en:"Nika Shakarami", de:"Nika Shakarami"}, img:"/images/nika.jpg", file:"/biography-nika.html", birthDate:"2005-10-02", deathDate:"2022-09-20", birthPlace:"Tehran", deathPlace:"Tehran"},
+        {id:"sarina", names:{fa:"سارینا اسماعیل‌زاده", fr:"Sarina Esmailzadeh", en:"Sarina Esmailzadeh", de:"Sarina Esmailzadeh"}, img:"/images/sarina.jpg", file:"/biography-sarina.html", birthDate:"2006-04-15", deathDate:"2022-09-23", birthPlace:"Karaj", deathPlace:"Karaj"},
+        {id:"hadis", names:{fa:"حدیث نجفی", fr:"Hadis Najafi", en:"Hadis Najafi", de:"Hadis Najafi"}, img:"/images/hadis.jpg", file:"/biography-hadis.html", birthDate:"2000-03-12", deathDate:"2022-09-21", birthPlace:"Karaj", deathPlace:"Karaj"},
+        {id:"asra", names:{fa:"اسرا پناهی", fr:"Asra Panahi", en:"Asra Panahi", de:"Asra Panahi"}, img:"/images/asra.jpg", file:"/biography-asra.html", birthDate:"2007-06-05", deathDate:"2022-10-13", birthPlace:"Ardabil", deathPlace:"Ardabil"},
+        {id:"sattar", names:{fa:"ستار", fr:"Sattar", en:"Sattar", de:"Sattar"}, img:"/images/sattar.jpg", file:"/biography-sattar.html", birthDate:"N/A", deathDate:"2022-12-10", birthPlace:"N/A", deathPlace:"Tehran"},
+        {id:"mohammad", names:{fa:"محمد حسینی", fr:"Mohammad Hosseini", en:"Mohammad Hosseini", de:"Mohammad Hosseini"}, img:"/images/mohammad.jpg", file:"/biography-mohammad.html", birthDate:"N/A", deathDate:"2023-01-07", birthPlace:"Tehran", deathPlace:"Tehran"},
+        {id:"majidreza", names:{fa:"مجیدرضا رهنورد", fr:"Majidreza Rahnavard", en:"Majidreza Rahnavard", de:"Majidreza Rahnavard"}, img:"/images/majidreza.jpg", file:"/biography-majidreza.html", birthDate:"N/A", deathDate:"2022-12-12", birthPlace:"Mashhad", deathPlace:"Mashhad"},
+        {id:"milad", names:{fa:"میلاد زهره‌وند", fr:"Milad Zahrevand", en:"Milad Zahrevand", de:"Milad Zahrevand"}, img:"/images/milad.jpg", file:"/biography-milad.html", birthDate:"N/A", deathDate:"2022-10-26", birthPlace:"Hamedan", deathPlace:"Hamedan"},
+        {id:"ghazaleh", names:{fa:"غزاله چلابی", fr:"Ghazaleh Chalabi", en:"Ghazaleh Chalabi", de:"Ghazaleh Chalabi"}, img:"/images/ghazaleh.jpg", file:"/biography-ghazaleh.html", birthDate:"1989-09-10", deathDate:"2022-10-03", birthPlace:"Amol", deathPlace:"Amol"}
+      ];
+
+      // کارت‌ساز
+      function mkCard(p, lang) {
+        const title = p.names[lang] || p.names.fa || Object.values(p.names)[0];
+        const el = document.createElement("article"); el.className = "card";
+        el.innerHTML = `
+          <a class="item-link" href="${p.file}" aria-label="${title}"></a>
+          <div class="thumb"><img src="${p.img}" alt="${title}" loading="lazy" onerror="this.src='/images/placeholder.jpg'"></div>
+          <div class="info">
+            <div class="title">${title}</div>
+            <div><strong>${t('info.birthDate')}:</strong> ${p.birthDate || 'N/A'}</div>
+            <div><strong>${t('info.deathDate')}:</strong> ${p.deathDate || 'N/A'}</div>
+            <div><strong>${t('info.birthPlace')}:</strong> ${p.birthPlace || 'N/A'}</div>
+            <div><strong>${t('info.deathPlace')}:</strong> ${p.deathPlace || 'N/A'}</div>
+          </div>`;
+        const badge = document.createElement("span"); badge.className = "badge badge--m";
+        badge.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16"><path fill="var(--warn)" d="M12 22c4-2 6-5.5 6-10V7c-1.5 1-3 .8-4.5-.5C12 4 12 2 12 2s0 2-1.5 4.5C9 7.8 7.5 8 6 7v5c0 4.5 2 8 6 10z"/></svg>
+          <span class="status" data-i18n="martyrs.status">${t("martyrs.status")}</span>`;
+        el.appendChild(badge);
+        return el;
+      }
+
+      function render(lang) {
+        setDirection();
+        const g = $("#grid"); g.innerHTML = "";
+        MARTYRS.forEach(p => g.appendChild(mkCard(p, lang)));
+        renderI18n();
+      }
+
+      // منوی موبایل
+      const navToggle = $("#navToggle"), navMenu = $("#navMenu");
+      navToggle?.addEventListener("click", () => {
+        const o = navMenu.classList.toggle("is-open");
+        navToggle.setAttribute("aria-expanded", o ? "true" : "false");
+      });
+
+      // تغییر زبان
+      $$(".langbar .chip").forEach(ch => {
+        ch.addEventListener("click", () => {
+          lang = ch.getAttribute("data-lang");
+          localStorage.setItem(langLS, lang);
+          $$(".chip").forEach(c => {
+            c.classList.toggle("is-active", c.getAttribute("data-lang") === lang);
+            c.setAttribute("aria-pressed", c.getAttribute("data-lang") === lang ? "true" : "false");
+          });
+          render(lang);
+          window.dispatchEvent(new CustomEvent("lang:change", { detail: { lang } }));
+        });
+      });
+
+      window.addEventListener("storage", e => {
+        if (e.key === langLS) {
+          lang = localStorage.getItem(langLS) || cfg.defaultLang;
+          render(lang);
+        }
+      });
+
+      // هدایت به صفحات بیوگرافی
+      $$(".card").forEach(card => {
+        card.addEventListener("click", () => {
+          const link = card.querySelector(".item-link");
+          if (link) {
+            window.location.href = link.getAttribute("href");
+          }
+        });
+      });
+
+      render(lang);
+    })();
+  </script>
+</body>
+</html>

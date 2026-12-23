@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Biography — Mohammad Mehdi Karami • Women & Freedom</title>
+  <meta name="description" content="بیوگرافی محمدمهدی کرمی، قهرمان کاراته و فعال جنبش زن، زندگی، آزادی، اعدام‌شده در ۱۴۰۱." />
+  <meta name="author" content="ربابه" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Biography — Mohammad Mehdi Karami" />
+  <meta property="og:description" content="روایتی از شجاعت و فداکاری محمدمهدی کرمی در جنبش زن، زندگی، آزادی." />
+  <meta property="og:image" content="/images/karami.jpg" />
+  <meta property="og:type" content="profile" />
+
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    :root {
+      --surface: #f8f9fa;
+      --border: #c8ccd1;
+      --primary: #3366cc;
+      --text: #202122;
+      --muted: #54595d;
+    }
+
+    body {
+      font-family: 'Roboto', 'Vazir', sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--surface);
+      margin: 0;
+      direction: ltr; /* برای زبان فرانسه */
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* هدر */
+    .site-header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav__menu {
+      display: flex;
+      gap: 16px;
+    }
+
+    .nav__menu a {
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .nav__toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .langbar__row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      padding: 8px 0;
+      background: #f1f3f5;
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* بیوگرافی */
+    .bio {
+      padding: 24px 0;
+    }
+
+    .bio__header {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .bio__photo {
+      aspect-ratio: 3 / 4;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .bio__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .bio__title {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .backlink {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.95rem;
+      color: var(--primary);
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .bio__meta {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .infobox {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .infobox table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .infobox th, .infobox td {
+      padding: 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left; /* برای زبان فرانسه */
+    }
+
+    .infobox th {
+      background: #eaecf0;
+      font-weight: bold;
+    }
+
+    .bio__content {
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .bio__text {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .bio__text h2 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .bio__text p {
+      margin-bottom: 16px;
+    }
+
+    .bio__side {
+      position: sticky;
+      top: 80px;
+    }
+
+    .bio__side .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .btn--secondary {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .callout {
+      border: 1px solid #94a3b8;
+      background: linear-gradient(0deg, rgba(148,163,184,.12), rgba(148,163,184,.12));
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .callout__title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .callout__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .statline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    .statdot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #2563eb;
+    }
+
+    .small-note {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* نظرات */
+    .comments {
+      margin-top: 24px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .comment__form {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .input, .textarea {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    /* رسپانسیو */
+    @media (max-width: 980px) {
+      .bio__header {
+        grid-template-columns: 1fr;
+      }
+
+      .bio__content {
+        grid-template-columns: 1fr;
+      }
+
+      .bio__side {
+        position: static;
+      }
+
+      .nav__menu {
+        display: none;
+      }
+
+      .nav__menu.is-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border: 1px solid var(--border);
+        padding: 16px;
+      }
+
+      .nav__toggle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .bio__photo {
+        max-width: 200px;
+        margin: 0 auto;
+      }
+
+      .infobox th, .infobox td {
+        display: block;
+        text-align: left; /* برای زبان فرانسه */
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- هدر -->
+  <header class="site-header">
+    <div class="container header__row">
+      <a class="brand" href="/"><span class="brand__logo">☼</span><span class="brand__text">Women & Freedom</span></a>
+      <nav class="nav" aria-label="Main">
+        <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Menu">☰</button>
+        <div class="nav__menu" id="navMenu">
+          <a href="/" data-i18n="nav.home">Home</a>
+          <a href="/martyrs.html" data-i18n="nav.martyrs">Martyrs</a>
+          <a href="/prisoners.html" data-i18n="nav.prisoners">Prisoners</a>
+          <a href="/#call-section" data-i18n="nav.calls">Call</a>
+          <a href="/#about" data-i18n="nav.about">About</a>
+        </div>
+      </nav>
+    </div>
+    <div class="langbar" role="region" aria-label="Language bar">
+      <div class="container langbar__row" role="group" aria-label="Language">
+        <button class="chip" data-lang="fr" aria-pressed="true">Français</button>
+        <button class="chip" data-lang="fa" aria-pressed="false">فارسی</button>
+        <button class="chip" data-lang="en" aria-pressed="false">English</button>
+        <button class="chip" data-lang="de" aria-pressed="false">Deutsch</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container bio">
+    <!-- هدر بیوگرافی -->
+    <section class="bio__header">
+      <div class="bio__photo">
+        <img src="/images/karami.jpg" alt="Mohammad Mehdi Karami">
+      </div>
+      <div>
+        <div class="bio__title">
+          <span id="personName">Mohammad Mehdi Karami</span>
+          <a class="backlink" href="/martyrs.html" id="backBtn" data-i18n="bio.actions.back.martyrs">Back to Martyrs</a>
+        </div>
+        <p class="bio__meta" id="personMeta">Karate champion and Women, Life, Freedom activist, executed in 2023</p>
+        <div class="infobox" id="infoboxTable"></div>
+      </div>
+    </section>
+
+    <!-- محتوای بیوگرافی -->
+    <section class="bio__content">
+      <div class="bio__text" id="bioText"></div>
+
+      <aside class="bio__side">
+        <div class="card">
+          <h3 data-i18n="bio.actions.title">Actions</h3>
+          <div class="share">
+            <a class="btn" id="shareBtn" data-i18n="bio.actions.share">Share</a>
+            <a class="btn btn--secondary" href="/martyrs.html" data-i18n="bio.actions.back.martyrs">Back to Martyrs</a>
+          </div>
+        </div>
+        <div class="card callout" id="calloutBox" aria-live="polite">
+          <div class="callout__title">🕊️ <span data-i18n="callout.title">Call: Support Mohammad Mehdi Karami & Women, Life, Freedom</span></div>
+          <div class="callout__meta">
+            <div class="statline"><span class="statdot"></span><span data-i18n="callout.counter.label">Votes recorded (this device):</span>&nbsp;<strong id="voteCount">0</strong></div>
+            <button class="btn" id="btnVote" type="button" data-i18n="callout.vote">Support</button>
+          </div>
+          <div class="call-actions">
+            <a class="btn" id="btnOpenPetition" target="_blank" rel="noopener" data-i18n="callout.open">Open Call PDF</a>
+            <a class="btn" id="btnDownloadPetition" download data-i18n="callout.download">Download</a>
+          </div>
+          <p class="small-note" data-i18n="callout.note">Your support is stored locally and reflected in site stats.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- نظرات -->
+    <section class="comments">
+      <h2 data-i18n="comments.title">Comments</h2>
+      <form class="comment__form card" id="commentForm" novalidate>
+        <input class="input" id="cName" type="text" placeholder="Name (optional)" data-i18n-placeholder="comments.name">
+        <input class="input" id="cCity" type="text" placeholder="City (optional)" data-i18n-placeholder="comments.city">
+        <textarea class="textarea" id="cText" placeholder="Your message…" data-i18n-placeholder="comments.text" required></textarea>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button class="btn" type="submit" data-i18n="comments.submit">Submit</button>
+          <button class="btn btn--secondary" type="button" id="clearComments" data-i18n="comments.clear">Clear comments (this device)</button>
+        </div>
+        <div class="muted" id="cMsg"></div>
+      </form>
+      <div id="commentsList"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__row">
+      <div><strong data-i18n="footer.authorLabel">Author</strong>: ربابه <span class="sep">•</span> <strong data-i18n="footer.dateLabel">Date</strong>: 2025-08-30</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+      const cfg = window.AppConfig || { defaultLang: "fr" };
+      const i18n = window.i18n || {};
+      const langLS = "mj.lang";
+      let lang = localStorage.getItem(langLS) || cfg.defaultLang;
+
+      // چندزبانه کردن
+      const overlay = {
+        fr: {
+          "bio.biography": "Biographie",
+          "bio.protests": "Protestations de 2022",
+          "bio.legacy": "Héritage",
+          "bio.actions.title": "Actions",
+          "bio.actions.share": "Partager",
+          "bio.actions.back.martyrs": "Retour à la liste des martyrs",
+          "callout.title": "APPEL: Soutien à Mohammad Mehdi Karami & Femme, Vie, Liberté",
+          "callout.vote": "Soutenir",
+          "callout.counter.label": "Votes enregistrés (cet appareil) :",
+          "callout.open": "Ouvrir l’appel (PDF)",
+          "callout.download": "Télécharger",
+          "callout.note": "Votre soutien est stocké localement et reflété dans les statistiques.",
+          "comments.title": "Commentaires",
+          "comments.name": "Nom (optionnel)",
+          "comments.city": "Ville (optionnel)",
+          "comments.text": "Votre message…",
+          "comments.submit": "Envoyer",
+          "comments.clear": "Effacer les commentaires (cet appareil)",
+          "nav.home": "Accueil",
+          "nav.martyrs": "Martyrs",
+          "nav.prisoners": "Prisonniers",
+          "nav.calls": "Appel",
+          "nav.about": "À propos",
+          "footer.authorLabel": "Auteur",
+          "footer.dateLabel": "Date"
+        },
+        fa: {
+          "bio.biography": "زندگی‌نامه",
+          "bio.protests": "اعتراضات ۱۴۰۱",
+          "bio.legacy": "میراث",
+          "bio.actions.title": "اقدامات",
+          "bio.actions.share": "اشتراک‌گذاری",
+          "bio.actions.back.martyrs": "بازگشت به فهرست شهدا",
+          "callout.title": "فراخوان: حمایت از محمدمهدی کرمی و جنبش زن، زندگی، آزادی",
+          "callout.vote": "حمایت",
+          "callout.counter.label": "آرای ثبت‌شده (این دستگاه):",
+          "callout.open": "نمایش PDF فراخوان",
+          "callout.download": "دانلود",
+          "callout.note": "رأی/حمایت شما محلی ذخیره می‌شود و در آمار سایت نمایش داده می‌شود.",
+          "comments.title": "نظرات شما",
+          "comments.name": "نام (اختیاری)",
+          "comments.city": "شهر (اختیاری)",
+          "comments.text": "نظر شما…",
+          "comments.submit": "ارسال نظر",
+          "comments.clear": "پاک کردن نظرات (این دستگاه)",
+          "nav.home": "خانه",
+          "nav.martyrs": "شهدا",
+          "nav.prisoners": "زندانیان",
+          "nav.calls": "فراخوان",
+          "nav.about": "درباره",
+          "footer.authorLabel": "نویسنده",
+          "footer.dateLabel": "تاریخ"
+        },
+        en: {
+          "bio.biography": "Biography",
+          "bio.protests": "2022 Protests",
+          "bio.legacy": "Legacy",
+          "bio.actions.title": "Actions",
+          "bio.actions.share": "Share",
+          "bio.actions.back.martyrs": "Back to Martyrs",
+          "callout.title": "CALL: Support Mohammad Mehdi Karami & Women, Life, Freedom",
+          "callout.vote": "Support",
+          "callout.counter.label": "Votes recorded (this device):",
+          "callout.open": "Open Call PDF",
+          "callout.download": "Download",
+          "callout.note": "Your support is stored locally and reflected in site stats.",
+          "comments.title": "Comments",
+          "comments.name": "Name (optional)",
+          "comments.city": "City (optional)",
+          "comments.text": "Your message…",
+          "comments.submit": "Submit",
+          "comments.clear": "Clear comments (this device)",
+          "nav.home": "Home",
+          "nav.martyrs": "Martyrs",
+          "nav.prisoners": "Prisoners",
+          "nav.calls": "Call",
+          "nav.about": "About",
+          "footer.authorLabel": "Author",
+          "footer.dateLabel": "Date"
+        },
+        de: {
+          "bio.biography": "Biografie",
+          "bio.protests": "Proteste 2022",
+          "bio.legacy": "Vermächtnis",
+          "bio.actions.title": "Aktionen",
+          "bio.actions.share": "Teilen",
+          "bio.actions.back.martyrs": "Zurück zur Liste der Märtyrer",
+          "callout.title": "AUFRUF: Unterstützung für Mohammad Mehdi Karami & Frau, Leben, Freiheit",
+          "callout.vote": "Unterstützen",
+          "callout.counter.label": "Erfasste Stimmen (dieses Gerät):",
+          "callout.open": "Aufruf-PDF öffnen",
+          "callout.download": "Herunterladen",
+          "callout.note": "Ihre Unterstützung wird lokal gespeichert und in den Statistiken angezeigt.",
+          "comments.title": "Kommentare",
+          "comments.name": "Name (optional)",
+          "comments.city": "Stadt (optional)",
+          "comments.text": "Ihre Nachricht…",
+          "comments.submit": "Senden",
+          "comments.clear": "Kommentare löschen (dieses Gerät)",
+          "nav.home": "Startseite",
+          "nav.martyrs": "Märtyrer",
+          "nav.prisoners": "Gefangene",
+          "nav.calls": "Aufruf",
+          "nav.about": "Über uns",
+          "footer.authorLabel": "Autor",
+          "footer.dateLabel": "Datum"
+        }
+      };
+      Object.keys(overlay).forEach(k => { i18n[k] = Object.assign({}, i18n[k] || {}, overlay[k]); });
+
+      function t(k) {
+        const d = i18n[lang] || i18n[cfg.defaultLang] || {};
+        return d[k] || k;
+      }
+
+      function renderI18n() {
+        $$("[data-i18n]").forEach(el => el.textContent = t(el.getAttribute("data-i18n")));
+        $$("[data-i18n-placeholder]").forEach(el => el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder"))));
+      }
+
+      // داده‌های بیوگرافی
+      const person = {
+        id: "mohammad-mehdi-karami",
+        type: "martyr",
+        photo: "/images/karami.jpg",
+        petitionPdf: "/files/karami-freedom.pdf",
+        name: {
+          fa: "محمدمهدی کرمی",
+          fr: "Mohammad Mehdi Karami",
+          en: "Mohammad Mehdi Karami",
+          de: "Mohammad Mehdi Karami"
+        },
+        meta: {
+          fa: "قهرمان کاراته و فعال جنبش زن، زندگی، آزادی، اعدام‌شده در ۱۴۰۱",
+          fr: "Champion de karaté et activiste du mouvement Femme, Vie, Liberté, exécuté en 2023",
+          en: "Karate champion and Women, Life, Freedom activist, executed in 2023",
+          de: "Karate-Meister und Aktivist der Bewegung Frau, Leben, Freiheit, hingerichtet 2023"
+        },
+        infobox: {
+          fa: [
+            { key: "نام", value: "محمدمهدی کرمی" },
+            { key: "تاریخ تولد", value: "۱۰ آبان ۱۳۸۰ (۱ نوامبر ۲۰۰۱)" },
+            { key: "محل تولد", value: "بیجار، کردستان، ایران" },
+            { key: "شغل", value: "ورزشکار کاراته، قهرمان استانی و کشوری" },
+            { key: "قومیت", value: "کرد یارسان" },
+            { key: "تاریخ اعدام", value: "۱۷ دی ۱۴۰۱ (۷ ژانویه ۲۰۲۳)" },
+            { key: "محل اعدام", value: "زندان رجایی‌شهر، کرج" },
+            { key: "اتهام", value: "فساد فی‌الارض (قتل عضو بسیج)" },
+            { key: "آخرین به‌روزرسانی", value: "شهریور ۱۴۰۴ (سپتامبر ۲۰۲۵)" }
+          ],
+          fr: [
+            { key: "Nom", value: "Mohammad Mehdi Karami" },
+            { key: "Naissance", value: "1er novembre 2001" },
+            { key: "Lieu de naissance", value: "Bijar, Kurdistan, Iran" },
+            { key: "Profession", value: "Athlète de karaté, champion provincial et national" },
+            { key: "Ethnicité", value: "Kurde Yarsan" },
+            { key: "Date d’exécution", value: "7 janvier 2023" },
+            { key: "Lieu d’exécution", value: "Prison de Rajai-Shahr, Karaj" },
+            { key: "Chef d’accusation", value: "Corruption sur Terre (meurtre d’un membre des Bassidj)" },
+            { key: "Dernière mise à jour", value: "Septembre 2025" }
+          ],
+          en: [
+            { key: "Name", value: "Mohammad Mehdi Karami" },
+            { key: "Born", value: "1 November 2001" },
+            { key: "Birthplace", value: "Bijar, Kurdistan, Iran" },
+            { key: "Occupation", value: "Karate athlete, provincial and national champion" },
+            { key: "Ethnicity", value: "Kurdish Yarsan" },
+            { key: "Date of Execution", value: "7 January 2023" },
+            { key: "Place of Execution", value: "Rajai-Shahr Prison, Karaj" },
+            { key: "Charge", value: "Corruption on Earth (killing a Basij member)" },
+            { key: "Last Update", value: "September 2025" }
+          ],
+          de: [
+            { key: "Name", value: "Mohammad Mehdi Karami" },
+            { key: "Geboren", value: "1. November 2001" },
+            { key: "Geburtsort", value: "Bijar, Kurdistan, Iran" },
+            { key: "Beruf", value: "Karate-Athlet, Provinz- und Landesmeister" },
+            { key: "Ethnizität", value: "Kurdisch Yarsan" },
+            { key: "Datum der Hinrichtung", value: "7. Januar 2023" },
+            { key: "Ort der Hinrichtung", value: "Rajai-Shahr-Gefängnis, Karaj" },
+            { key: "Anklage", value: "Korruption auf Erden (Tötung eines Basij-Mitglieds)" },
+            { key: "Letzte Aktualisierung", value: "September 2025" }
+          ]
+        },
+        content: {
+          fa: {
+            biography: [
+              "محمدمهدی کرمی در ۱۰ آبان ۱۳۸۰ (۱ نوامبر ۲۰۰۱) در بیجار، کردستان متولد شد. او یک ورزشکار برجسته کاراته بود که چندین مدال قهرمانی استانی و کشوری کسب کرده بود. محمدمهدی از کودکی با حمایت پدرش، مشهاله کرمی، که دست‌فروش بود، به ورزش روی آورد و در تیم ملی کاراته رتبه چهارم را کسب کرد.",
+              "او در روستای کوتان سفلی در بیجار بزرگ شد و بعداً به همراه خانواده‌اش به نظرآباد، کرج نقل مکان کرد. محمدمهدی به دلیل روحیه مقاوم و تعهدش به عدالت اجتماعی شناخته می‌شد."
+            ],
+            protests: [
+              "محمدمهدی کرمی در ۱۲ آبان ۱۴۰۱ (۳ نوامبر ۲۰۲۲) در مراسم چهلم حدیث نجفی، یکی از شهدای جنبش زن، زندگی، آزادی، در کرج شرکت کرد. او به اتهام دست‌داشتن در قتل روح‌الله عجمیان، عضو نیروی بسیج، دستگیر شد.",
+              "محمدمهدی و هم‌پرونده‌اش، سیدمحمد حسینی، به «فساد فی‌الارض» متهم شدند. او در دادگاه انقلاب البرز، بدون دسترسی به وکیل انتخابی و با اعترافات اجباری تحت شکنجه، محکوم به اعدام شد. محمدمهدی سه روز پیش از اعدامش دست به اعتصاب غذای خشک زد تا به وکیل دسترسی پیدا کند."
+            ],
+            legacy: [
+              "محمدمهدی کرمی و سیدمحمد حسینی در ۱۷ دی ۱۴۰۱ (۷ ژانویه ۲۰۲۳) در زندان رجایی‌شهر کرج اعدام شدند. اعدام او موجی از خشم عمومی و اعتراضات بین‌المللی را برانگیخت، از جمله واکنش‌هایی از سازمان ملل و چهره‌های سرشناس جهانی.",
+              "پدرش، مشهاله کرمی، پس از اعدام او به دلیل فعالیت‌هایش برای عدالت‌خواهی بازداشت شد و در سال ۱۴۰۳ به شش سال زندان محکوم شد. میراث محمدمهدی در جنبش زن، زندگی، آزادی و مبارزه برای حقوق بشر زنده مانده است."
+            ]
+          },
+          fr: {
+            biography: [
+              "Mohammad Mehdi Karami est né le 1er novembre 2001 à Bijar, Kurdistan. Athlète de karaté exceptionnel, il a remporté plusieurs médailles de championnats provinciaux et nationaux. Soutenu par son père, Mashallah Karami, vendeur ambulant, il a atteint le quatrième rang dans l’équipe nationale de karaté.",
+              "Élevé dans le village de Kotan Sofla à Bijar, il a ensuite déménagé avec sa famille à Nazarabad, Karaj. Mohammad Mehdi était connu pour son esprit résilient et son engagement envers la justice sociale."
+            ],
+            protests: [
+              "Le 3 novembre 2022, Mohammad Mehdi Karami a participé à la cérémonie du 40e jour de deuil de Hadis Najafi, une martyre du mouvement Femme, Vie, Liberté, à Karaj. Il a été arrêté pour son prétendu rôle dans la mort de Ruhollah Ajamian, membre des Bassidj.",
+              "Accusé de « corruption sur Terre », il a été jugé par le tribunal révolutionnaire d’Alborz sans accès à un avocat de son choix et sous des aveux forcés obtenus par la torture. Trois jours avant son exécution, il a entamé une grève de la faim sèche pour demander l’accès à un avocat."
+            ],
+            legacy: [
+              "Mohammad Mehdi Karami et Seyed Mohammad Hosseini ont été exécutés le 7 janvier 2023 dans la prison de Rajai-Shahr à Karaj. Son exécution a provoqué une indignation publique et des protestations internationales, y compris des réactions de l’ONU et de personnalités mondiales.",
+              "Son père, Mashallah Karami, a été arrêté pour avoir cherché justice et condamné à six ans de prison en 2024. L’héritage de Mohammad Mehdi perdure dans le mouvement Femme, Vie, Liberté et la lutte pour les droits humains."
+            ]
+          },
+          en: {
+            biography: [
+              "Mohammad Mehdi Karami was born on 1 November 2001 in Bijar, Kurdistan. An accomplished karate athlete, he won several provincial and national championship medals. Supported by his father, Mashallah Karami, a street vendor, he achieved the fourth rank in Iran’s national karate team.",
+              "Raised in Kotan Sofla village in Bijar, he later moved with his family to Nazarabad, Karaj. Mohammad Mehdi was known for his resilient spirit and commitment to social justice."
+            ],
+            protests: [
+              "On 3 November 2022, Mohammad Mehdi Karami attended the 40th-day memorial ceremony for Hadis Najafi, a martyr of the Women, Life, Freedom movement, in Karaj. He was arrested for his alleged involvement in the death of Ruhollah Ajamian, a Basij member.",
+              "Charged with ‘corruption on Earth,’ he was tried in Alborz Revolutionary Court without access to a chosen lawyer and under forced confessions obtained through torture. Three days before his execution, he began a dry hunger strike to demand access to a lawyer."
+            ],
+            legacy: [
+              "Mohammad Mehdi Karami and Seyed Mohammad Hosseini were executed on 7 January 2023 in Rajai-Shahr Prison, Karaj. His execution sparked widespread public outrage and international protests, including responses from the UN and global figures.",
+              "His father, Mashallah Karami, was arrested for seeking justice and sentenced to six years in prison in 2024. Mohammad Mehdi’s legacy lives on in the Women, Life, Freedom movement and the fight for human rights."
+            ]
+          },
+          de: {
+            biography: [
+              "Mohammad Mehdi Karami wurde am 1. November 2001 in Bijar, Kurdistan, geboren. Als herausragender Karate-Athlet gewann er mehrere Medaillen bei Provinz- und Landesmeisterschaften. Unterstützt von seinem Vater, Mashallah Karami, einem Straßenverkäufer, erreichte er den vierten Rang in Irans nationaler Karate-Mannschaft.",
+              "Aufgewachsen im Dorf Kotan Sofla in Bijar, zog er später mit seiner Familie nach Nazarabad, Karaj. Mohammad Mehdi war bekannt für seinen widerstandsfähigen Geist und sein Engagement für soziale Gerechtigkeit."
+            ],
+            protests: [
+              "Am 3. November 2022 nahm Mohammad Mehdi Karami an der 40-Tage-Gedenkfeier für Hadis Najafi, eine Märtyrerin der Bewegung Frau, Leben, Freiheit, in Karaj teil. Er wurde wegen seiner mutmaßlichen Beteiligung am Tod von Ruhollah Ajamian, einem Basij-Mitglied, verhaftet.",
+              "Angeklagt wegen „Korruption auf Erden“, wurde er vor dem Revolutionsgericht Alborz ohne Zugang zu einem Anwalt seiner Wahl und unter erzwungenen Geständnissen durch Folter verurteilt. Drei Tage vor seiner Hinrichtung trat er in einen trockenen Hungerstreik, um Zugang zu einem Anwalt zu fordern."
+            ],
+            legacy: [
+              "Mohammad Mehdi Karami und Seyed Mohammad Hosseini wurden am 7. Januar 2023 im Rajai-Shahr-Gefängnis in Karaj hingerichtet. Seine Hinrichtung löste breite öffentliche Empörung und internationale Proteste aus, einschließlich Reaktionen der UNO und weltweiter Persönlichkeiten.",
+              "Sein Vater, Mashallah Karami, wurde für seine Suche nach Gerechtigkeit verhaftet und 2024 zu sechs Jahren Haft verurteilt. Mohammad Mehdis Vermächtnis lebt in der Bewegung Frau, Leben, Freiheit und im Kampf für Menschenrechte weiter."
+            ]
+          }
+        }
+      };
+
+      function renderAll() {
+        renderI18n();
+        const name = person.name[lang] || person.name[cfg.defaultLang];
+        const meta = person.meta[lang] || person.meta[cfg.defaultLang];
+        const infobox = person.infobox[lang] || person.infobox[cfg.defaultLang];
+        const content = person.content[lang] || person.content[cfg.defaultLang];
+
+        $("#personName").textContent = name;
+        $("#personMeta").textContent = meta;
+
+        // اینفوباکس
+        const infoboxTable = $("#infoboxTable");
+        infoboxTable.innerHTML = `<table>${infobox.map(item => `<tr><th>${item.key}</th><td>${item.value}</td></tr>`).join("")}</table>`;
+
+        // متن
+        const bioText = $("#bioText");
+        bioText.innerHTML = `
+          <h2 data-i18n="bio.biography">${t("bio.biography")}</h2>
+          ${content.biography.map(p => `<p>${p}</p>`).join("")}
+          <h2 data-i18n="bio.protests">${t("bio.protests")}</h2>
+          ${content.protests.map(p => `<p>${p}</p>`).join("")}
+          <h2 data-i18n="bio.legacy">${t("bio.legacy")}</h2>
+          ${content.legacy.map(p => `<p>${p}</p>`).join("")}
+        `;
+
+        // لینک‌های PDF
+        const pdf = person.petitionPdf || location.href;
+        $("#btnOpenPetition").href = pdf;
+        $("#btnDownloadPetition").href = pdf;
+
+        // وضعیت ظاهری دکمه‌های زبان
+        $$(".chip").forEach(c => c.setAttribute("aria-pressed", c.getAttribute("data-lang") === lang ? "true" : "false"));
+      }
+
+      // رندر اولیه
+      renderAll();
+
+      // دکمه بازگشت
+      $("#backBtn")?.addEventListener("click", (e) => {
+        if (history.length > 1) {
+          e.preventDefault();
+          history.back();
+        }
+      });
+
+      // اشتراک‌گذاری
+      $("#shareBtn")?.addEventListener("click", async () => {
+        const url = location.href;
+        const title = person.name[lang] || person.name[cfg.defaultLang];
+        const text = person.meta[lang] || person.meta[cfg.defaultLang] || "";
+        if (navigator.share) {
+          try { await navigator.share({ title, text, url }); } catch (e) {}
+        } else {
+          try { await navigator.clipboard.writeText(url); alert(t("bio.actions.share") + " copied!"); } catch (e) {}
+        }
+      });
+
+      // شمارشگر آرای فراخوان
+      const LS = "stats:mohammad-mehdi-karami";
+      const voteCountEl = $("#voteCount");
+      function getVotes() { return +localStorage.getItem(LS) || 0; }
+      function setVotes(n) { localStorage.setItem(LS, n); voteCountEl.textContent = n; }
+      setVotes(getVotes());
+      $("#btnVote")?.addEventListener("click", () => {
+        const n = getVotes() + 1;
+        setVotes(n);
+        const btn = $("#btnVote");
+        btn.textContent = t("callout.vote") + " ✓";
+        btn.disabled = true;
+      });
+
+      // نظرات
+      if (window.Comments && typeof window.Comments.create === "function") {
+        const cm = window.Comments.create("comments:mohammad-mehdi-karami");
+        cm.mount({
+          listEl: $("#commentsList"),
+          formEl: $("#commentForm"),
+          nameEl: $("#cName"),
+          cityEl: $("#cCity"),
+          textEl: $("#cText"),
+          msgEl: $("#cMsg"),
+          clearEl: $("#clearComments")
+        });
+      }
+
+      // منوی موبایل
+      const navToggle = $("#navToggle"), navMenu = $("#navMenu");
+      navToggle?.addEventListener("click", () => {
+        const open = navMenu.classList.toggle("is-open");
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      // تغییر زبان
+      $$(".langbar .chip").forEach(ch => {
+        ch.addEventListener("click", () => {
+          localStorage.setItem(langLS, ch.getAttribute("data-lang"));
+          lang = localStorage.getItem(langLS) || cfg.defaultLang;
+          renderAll();
+        });
+      });
+
+      window.addEventListener("storage", e => {
+        if (e.key === langLS) {
+          lang = localStorage.getItem(langLS) || cfg.defaultLang;
+          renderAll();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

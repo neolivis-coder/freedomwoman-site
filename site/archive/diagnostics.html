@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Diagnostics — تصاویر</title>
+  <style>
+    body{font-family: sans-serif; background:#0d0f14; color:#eee; margin:0; padding:24px}
+    h1{margin-top:0}
+    .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(240px,1fr)); gap:12px}
+    .card{border:1px solid #555; border-radius:10px; overflow:hidden; background:#1a1f2a}
+    .card header{padding:8px 10px; font-size:14px; background:#111; border-bottom:1px solid #333}
+    .card .ph{aspect-ratio:16/10; background:#000; display:flex; align-items:center; justify-content:center}
+    .card img{width:100%; height:100%; object-fit:cover}
+    .ok header{background:#103a1f; border-bottom-color:#1e6d3c}
+    .fail header{background:#3a1010; border-bottom-color:#6d1e1e}
+  </style>
+</head>
+<body>
+  <h1>Diagnostics — چک مسیر و وجود تصاویر</h1>
+  <p>اگر کارتی قرمز شد یعنی آن مسیر تصویر پیدا نشده. نام پوشه/فایل و حروف کوچک/بزرگ را دقیق اصلاح کن.</p>
+  <div id="wrap" class="grid"></div>
+
+  <script>
+    const LIST = [
+      'images/slider1.jpg',
+      'images/slider2.jpg',
+      'images/slider3.jpg',
+      'images/mahsa.jpg','images/kian.jpg','images/nika.jpg','images/sarina.jpg',
+      'images/hadis.jpg','images/asra.jpg','images/sattar.jpg','images/mohammad.jpg',
+      'images/majidreza.jpg','images/milad.jpg','images/ghazaleh.jpg',
+      'images/sharifeh.jpg','images/warisheh.jpg','images/behrooz.jpg',
+      'images/fallback.jpg','images/logo.jpg','images/favicon.jpg',
+    ];
+
+    const wrap = document.getElementById('wrap');
+    LIST.forEach(src=>{
+      const card = document.createElement('div');
+      card.className = 'card';
+      const head = document.createElement('header');
+      head.textContent = src;
+      const ph = document.createElement('div');
+      ph.className = 'ph';
+      const img = document.createElement('img');
+      img.alt = src;
+      img.onload = ()=> { card.classList.add('ok'); head.textContent = 'OK — ' + src; };
+      img.onerror = ()=> { card.classList.add('fail'); head.textContent = 'MISSING — ' + src; console.error('[MISSING]', src); };
+      img.src = src + '?cb=' + Date.now(); // دور زدن کش
+      ph.appendChild(img);
+      card.appendChild(head);
+      card.appendChild(ph);
+      wrap.appendChild(card);
+    });
+  </script>
+</body>
+</html>

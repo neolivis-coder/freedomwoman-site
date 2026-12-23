@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="meta.title">Women & Freedom — Accueil</title>
+  <meta name="description" data-i18n="meta.description" content="Femme & Liberté : Hommage aux martyrs, soutien aux prisonniers, participation civique." />
+  <meta name="author" content="Rababé" />
+  <meta property="og:title" content="Women & Freedom" />
+  <meta property="og:description" content="Une plateforme pour honorer les martyrs, soutenir les prisonniers et inviter à la solidarité civique." />
+  <meta property="og:image" content="/images/hero.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header__row">
+      <a class="brand" href="/"><span class="brand__logo">☼</span><span class="brand__text" data-i18n="nav.brand">Women & Freedom</span></a>
+      <nav class="nav" aria-label="Main">
+        <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Menu">☰</button>
+        <div class="nav__menu" id="navMenu">
+          <a href="/" data-i18n="nav.home">Accueil</a>
+          <a href="/martyrs.html" data-i18n="nav.martyrs">Martyres</a>
+          <a href="/prisoners.html" data-i18n="nav.prisoners">Prisonniers</a>
+          <a href="#call-section" data-i18n="nav.calls">Appel</a>
+          <a href="#about" data-i18n="nav.about">À propos</a>
+        </div>
+      </nav>
+    </div>
+    <div class="langbar" role="region" aria-label="Language bar">
+      <div class="container langbar__row" role="group" aria-label="Language">
+        <button class="chip" data-lang="fa" aria-pressed="false" data-i18n="lang.fa">فارسی</button>
+        <button class="chip is-active" data-lang="fr" aria-pressed="true" data-i18n="lang.fr">French</button>
+        <button class="chip" data-lang="en" aria-pressed="false" data-i18n="lang.en">English</button>
+        <button class="chip" data-lang="de" aria-pressed="false" data-i18n="lang.de">Deutsch</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero__inner">
+      <h1 data-i18n="hero.title">Femmes & Liberté — Un récit de dignité et de solidarité</h1>
+      <p class="lead" data-i18n="hero.lead">Hommage aux martyrs, soutien aux prisonniers, participation civique.</p>
+      <div class="hero__cta">
+        <a href="#martyrs" class="btn btn--primary" data-i18n="hero.cta.martyrs">Voir les martyrs</a>
+        <a href="#prisoners" class="btn" data-i18n="hero.cta.prisoners">Voir les prisonniers</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="slider-section" aria-label="Galerie d’images">
+    <div class="container">
+      <div class="slider" id="heroSlider" aria-roledescription="carousel">
+        <div class="slider__viewport">
+          <div class="slider__track" id="sliderTrack"></div>
+        </div>
+        <div class="slider__controls">
+          <button class="icon-btn" id="prevBtn" aria-label="Previous slide">‹</button>
+          <div class="slider__dots" id="sliderDots" role="tablist"></div>
+          <button class="icon-btn" id="nextBtn" aria-label="Next slide">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Statistiques">
+    <div class="container">
+      <div class="stats__grid">
+        <div class="card stat">
+          <div class="stat__num" id="statVisits">0</div>
+          <div class="muted stat__label" data-i18n="stats.visits">Visites (cet appareil)</div>
+        </div>
+        <div class="card stat">
+          <div class="stat__num" id="statVotes">0</div>
+          <div class="muted stat__label" data-i18n="stats.votes">Votes contre l'exécution (cet appareil)</div>
+        </div>
+        <div class="card stat">
+          <div class="stat__num"><span id="statMartyrs">0</span> / <span id="statPrisoners">0</span></div>
+          <div class="muted stat__label" data-i18n="stats.counts">Nombre de martyrs / prisonniers</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="martyrs" class="section">
+    <div class="container">
+      <div class="section__header">
+        <h2 data-i18n="martyrs.title">Martyres</h2>
+        <a class="btn" href="/martyrs.html" data-i18n="martyrs.all">Tout voir</a>
+      </div>
+      <p class="muted" data-i18n="martyrs.note">La tulipe indique un·e martyr·e. Cliquez pour la biographie.</p>
+      <div id="martyrsGrid" class="grid"></div>
+    </div>
+  </section>
+
+  <section id="prisoners" class="section">
+    <div class="container">
+      <div class="section__header">
+        <h2 data-i18n="prisoners.title">Prisonniers</h2>
+        <a class="btn" href="/prisoners.html" data-i18n="prisoners.all">Tout voir</a>
+      </div>
+      <p class="muted" data-i18n="prisoners.note">La cage/colombe indique l’emprisonnement. En risque d’exécution, un encart d’appel est actif.</p>
+      <div id="prisonersGrid" class="grid"></div>
+    </div>
+  </section>
+
+  <section id="call-section" class="call section">
+    <div class="container">
+      <div class="call__card card">
+        <div class="call__meta">
+          <button class="call__date" id="voteNoExec" data-i18n="call.title">APPEL: Non à l’exécution</button>
+          <div class="call__actions">
+            <a class="btn" id="openPdf" href="/files/call.pdf" target="_blank" rel="noopener" data-i18n="call.open">Ouvrir le PDF</a>
+            <a class="btn btn--primary" id="downloadPdf" href="/files/call.pdf" download data-i18n="call.download">Télécharger</a>
+          </div>
+        </div>
+        <div class="call__viewer">
+          <embed id="pdfObject" type="application/pdf" src="/files/call.pdf#view=FitH" aria-label="Call PDF" />
+        </div>
+      </div>
+      <div class="comments card">
+        <div class="comments__head">
+          <h3 data-i18n="comments.title">Vos commentaires</h3>
+          <button class="btn" id="clearComments" data-i18n="comments.clear">Effacer (cet appareil)</button>
+        </div>
+        <div class="comments__list" id="commentsList"></div>
+        <form class="comment__form" id="commentForm" novalidate>
+          <input class="input" id="cName" type="text" placeholder="Nom (optionnel)" data-i18n-placeholder="comments.name" aria-label="Name" />
+          <input class="input" id="cCity" type="text" placeholder="Ville (optionnel)" data-i18n-placeholder="comments.city" aria-label="City" />
+          <textarea class="textarea" id="cText" placeholder="Votre message…" data-i18n-placeholder="comments.text" required aria-label="Comment"></textarea>
+          <div class="form__actions">
+            <button class="btn btn--primary" type="submit" data-i18n="comments.submit">Envoyer</button>
+            <span class="muted" id="cMsg"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="video-gallery" aria-label="ویدیوهای مرتبط">
+    <div class="container">
+      <div class="section__header">
+        <h2 data-i18n="videos.title">ویدیوهای مرتبط</h2>
+      </div>
+      <div class="video-grid">
+        <div class="video-card" data-video-id="1122396045">
+          <div class="video-thumb">
+            <img src="/images/video1-thumb.jpg" alt="Thumbnail for Video 1" loading="lazy" />
+            <div class="play-icon">▶</div>
+          </div>
+          <h3 data-i18n="videos.video1">ویدیو ۱</h3>
+        </div>
+        <div class="video-card" data-video-id="1122396057">
+          <div class="video-thumb">
+            <img src="/images/video2-thumb.jpg" alt="Thumbnail for Video 2" loading="lazy" />
+            <div class="play-icon">▶</div>
+          </div>
+          <h3 data-i18n="videos.video2">ویدیو ۲</h3>
+        </div>
+        <div class="video-card" data-video-id="1122396432">
+          <div class="video-thumb">
+            <img src="/images/video3-thumb.jpg" alt="Thumbnail for Video 3" loading="lazy" />
+            <div class="play-icon">▶</div>
+          </div>
+          <h3 data-i18n="videos.video3">ویدیو ۳</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="video-modal" id="videoModal" aria-hidden="true">
+    <div class="video-modal__content">
+      <button class="video-modal__close" id="closeModal" aria-label="Close video player">✕</button>
+      <iframe id="videoPlayer" src="" width="100%" height="100%" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <section id="about" class="about section">
+    <div class="container">
+      <div class="section__header">
+        <h2 data-i18n="about.title">But du projet</h2>
+      </div>
+      <div class="prose">
+        <p data-i18n="about.p1">Ce projet vise à honorer les martyrs et soutenir les prisonniers, en mettant en lumière leurs histoires et leurs luttes.</p>
+        <p data-i18n="about.p2">Nous croyons en la dignité, la liberté et la solidarité, en amplifiant les voix de ceux qui se battent pour la justice.</p>
+        <p data-i18n="about.p3">À travers ce site, nous offrons une plateforme pour partager des récits, des appels à l’action et des témoignages.</p>
+        <p data-i18n="about.p4">Les données sont mises à jour régulièrement pour refléter les informations les plus récentes sur les martyrs et les prisonniers.</p>
+        <p data-i18n="about.p5">Rejoignez-nous pour faire entendre votre voix en laissant un commentaire ou en partageant ce site.</p>
+        <p data-i18n="about.p6">Ce site est dédié à toutes les femmes du monde, symboles de courage et de résilience.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer__row">
+      <div>
+        <strong data-i18n="footer.authorLabel">Auteur</strong>: Rababé
+        <span class="sep">•</span>
+        <strong data-i18n="footer.dateLabel">Année</strong>: 2025
+      </div>
+      <div class="small muted" data-i18n="footer.rights">Ce site est dédié à honorer toutes les femmes du monde.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+      const cfg = window.AppConfig || { defaultLang: "fr" };
+      const i18n = window.i18n || {};
+      const langLS = "mj.lang";
+      let lang = localStorage.getItem(langLS) || cfg.defaultLang;
+
+      // Translations
+      const I18N_EXTRA = {
+        fr: {
+          meta: { title: "Women & Freedom — Accueil", description: "Femme & Liberté : Hommage aux martyrs, soutien aux prisonniers, participation civique." },
+          nav: { brand: "Women & Freedom", home: "Accueil", martyrs: "Martyres", prisoners: "Prisonniers", calls: "Appel", about: "À propos" },
+          hero: { title: "Femmes & Liberté — Un récit de dignité et de solidarité", lead: "Hommage aux martyrs, soutien aux prisonniers, participation civique.", cta: { martyrs: "Voir les martyrs", prisoners: "Voir les prisonniers" } },
+          stats: { visits: "Visites (cet appareil)", votes: "Votes contre l'exécution (cet appareil)", counts: "Nombre de martyrs / prisonniers" },
+          martyrs: { title: "Martyres", all: "Tout voir", note: "La tulipe indique un·e martyr·e. Cliquez pour la biographie.", status: "Martyr·e" },
+          prisoners: { title: "Prisonniers", all: "Tout voir", note: "La cage/colombe indique l’emprisonnement. En risque d’exécution, un encart d’appel est actif.", status: { detained: "Détenu·e", released: "Libéré·e" }, riskLabel: "Risque d’exécution" },
+          call: { title: "APPEL: Non à l’exécution", open: "Ouvrir le PDF", download: "Télécharger" },
+          comments: { title: "Vos commentaires", clear: "Effacer (cet appareil)", name: "Nom (optionnel)", city: "Ville (optionnel)", text: "Votre message…", submit: "Envoyer", error: "Veuillez entrer un message.", success: "Commentaire ajouté !" },
+          about: {
+            title: "But du projet",
+            p1: "Ce projet vise à honorer les martyrs et soutenir les prisonniers, en mettant en lumière leurs histoires et leurs luttes.",
+            p2: "Nous croyons en la dignité, la liberté et la solidarité, en amplifiant les voix de ceux qui se battent pour la justice.",
+            p3: "À travers ce site, nous offrons une plateforme pour partager des récits, des appels à l’action et des témoignages.",
+            p4: "Les données sont mises à jour régulièrement pour refléter les informations les plus récentes sur les martyrs et les prisonniers.",
+            p5: "Rejoignez-nous pour faire entendre votre voix en laissant un commentaire ou en partageant ce site.",
+            p6: "Ce site est dédié à toutes les femmes du monde, symboles de courage et de résilience."
+          },
+          footer: { authorLabel: "Auteur", dateLabel: "Année", rights: "Ce site est dédié à honorer toutes les femmes du monde." },
+          info: { birthDate: "Date de naissance", deathDate: "Date de décès", birthPlace: "Lieu de naissance", deathPlace: "Lieu de décès" },
+          videos: { title: "Vidéos associées", video1: "Vidéo 1", video2: "Vidéo 2", video3: "Vidéo 3" }
+        },
+        fa: {
+          meta: { title: "زنان و آزادی — خانه", description: "زنان و آزادی: گرامیداشت شهدا، حمایت از زندانیان، و دعوت به مشارکت مدنی با پشتیبانی چهارزبانه." },
+          nav: { brand: "زنان و آزادی", home: "خانه", martyrs: "شهدا", prisoners: "زندانیان", calls: "فراخوان", about: "درباره" },
+          hero: { title: "زنان و آزادی — روایتی از شأن و همبستگی", lead: "گرامیداشت شهدا، حمایت از زندانیان، مشارکت مدنی.", cta: { martyrs: "مشاهده شهدا", prisoners: "مشاهده زندانیان" } },
+          stats: { visits: "بازدید (این دستگاه)", votes: "رأی عدم اعدام (این دستگاه)", counts: "تعداد شهدا / زندانیان" },
+          martyrs: { title: "شهدا", all: "مشاهده همه", note: "گل لاله نشان‌دهنده یک شهید است. برای بیوگرافی کلیک کنید.", status: "شهید" },
+          prisoners: { title: "زندانیان", all: "مشاهده همه", note: "قفس/کبوتر نشان‌دهنده حبس است. در صورت خطر اعدام، فراخوان فعال است.", status: { detained: "حبس/زندان", released: "آزادشده" }, riskLabel: "در شُرف اعدام" },
+          call: { title: "فراخوان: نه به اعدام", open: "باز کردن PDF", download: "دانلود" },
+          comments: { title: "نظرات شما", clear: "پاک کردن (این دستگاه)", name: "نام (اختیاری)", city: "شهر (اختیاری)", text: "پیام شما…", submit: "ارسال", error: "لطفاً پیام خود را وارد کنید.", success: "نظر شما ثبت شد!" },
+          about: {
+            title: "هدف پروژه",
+            p1: "این پروژه با هدف گرامیداشت شهدا و حمایت از زندانیان، داستان‌ها و مبارزات آن‌ها را برجسته می‌کند.",
+            p2: "ما به شأن، آزادی و همبستگی باور داریم و صدای کسانی که برای عدالت مبارزه می‌کنند را تقویت می‌کنیم.",
+            p3: "از طریق این سایت، بستری برای به اشتراک گذاشتن روایت‌ها، فراخوان‌ها و شهادت‌ها فراهم می‌کنیم.",
+            p4: "داده‌ها به طور منظم به‌روزرسانی می‌شوند تا اطلاعات جدیدترین درباره شهدا و زندانیان را منعکس کنند。",
+            p5: "با گذاشتن نظر یا اشتراک‌گذاری این سایت، به ما بپیوندید تا صدایتان شنیده شود.",
+            p6: "این سایت به تمام زنان جهان، نمادهای شجاعت و استقامت، تقدیم شده است."
+          },
+          footer: { authorLabel: "نویسنده", dateLabel: "سال", rights: "این سایت به افتخار زنان سراسر جهان اختصاص دارد." },
+          info: { birthDate: "تاریخ تولد", deathDate: "تاریخ شهادت", birthPlace: "محل تولد", deathPlace: "محل شهادت" },
+          videos: { title: "ویدیوهای مرتبط", video1: "ویدیو ۱", video2: "ویدیو ۲", video3: "ویدیو ۳" }
+        },
+        en: {
+          meta: { title: "Women & Freedom — Home", description: "Women & Freedom: Honoring martyrs, supporting prisoners, and inviting civic participation with multilingual support." },
+          nav: { brand: "Women & Freedom", home: "Home", martyrs: "Martyrs", prisoners: "Prisoners", calls: "Call", about: "About" },
+          hero: { title: "Women & Freedom — A Story of Dignity and Solidarity", lead: "Honoring martyrs, supporting prisoners, civic participation.", cta: { martyrs: "View Martyrs", prisoners: "View Prisoners" } },
+          stats: { visits: "Visits (this device)", votes: "Votes against execution (this device)", counts: "Number of martyrs / prisoners" },
+          martyrs: { title: "Martyrs", all: "View All", note: "The tulip indicates a martyr. Click for the biography.", status: "Martyr" },
+          prisoners: { title: "Prisoners", all: "View All", note: "The cage/dove indicates imprisonment. For those at risk of execution, a call is active.", status: { detained: "Detained", released: "Released" }, riskLabel: "At risk of execution" },
+          call: { title: "CALL: No to execution", open: "Open PDF", download: "Download" },
+          comments: { title: "Your Comments", clear: "Clear (this device)", name: "Name (optional)", city: "City (optional)", text: "Your message…", submit: "Submit", error: "Please enter a message.", success: "Comment added!" },
+          about: {
+            title: "Project Purpose",
+            p1: "This project aims to honor martyrs and support prisoners, highlighting their stories and struggles.",
+            p2: "We believe in dignity, freedom, and solidarity, amplifying the voices of those fighting for justice.",
+            p3: "Through this site, we provide a platform to share stories, calls to action, and testimonies.",
+            p4: "Data is regularly updated to reflect the latest information about martyrs and prisoners.",
+            p5: "Join us to make your voice heard by leaving a comment or sharing this site.",
+            p6: "This site is dedicated to all women worldwide, symbols of courage and resilience."
+          },
+          footer: { authorLabel: "Author", dateLabel: "Year", rights: "This site is dedicated to honoring women worldwide." },
+          info: { birthDate: "Date of Birth", deathDate: "Date of Martyrdom", birthPlace: "Place of Birth", deathPlace: "Place of Martyrdom" },
+          videos: { title: "Related Videos", video1: "Video 1", video2: "Video 2", video3: "Video 3" }
+        },
+        de: {
+          meta: { title: "Frauen & Freiheit — Startseite", description: "Frauen & Freiheit: Ehrung der Märtyrer, Unterstützung der Gefangenen und Einladung zum zivilen Engagement mit mehrsprachiger Unterstützung." },
+          nav: { brand: "Frauen & Freiheit", home: "Startseite", martyrs: "Märtyrer", prisoners: "Gefangene", calls: "Aufruf", about: "Über" },
+          hero: { title: "Frauen & Freiheit — Eine Geschichte von Würde und Solidarität", lead: "Ehrung der Märtyrer, Unterstützung der Gefangenen, ziviles Engagement.", cta: { martyrs: "Märtyrer ansehen", prisoners: "Gefangene ansehen" } },
+          stats: { visits: "Besuche (dieses Gerät)", votes: "Stimmen gegen Hinrichtung (dieses Gerät)", counts: "Anzahl der Märtyrer / Gefangenen" },
+          martyrs: { title: "Märtyrer", all: "Alle ansehen", note: "Die Tulpe kennzeichnet einen Märtyrer. Klicken Sie für die Biografie.", status: "Märtyrer" },
+          prisoners: { title: "Gefangene", all: "Alle ansehen", note: "Der Käfig/Taube kennzeichnet die Inhaftierung. Für die von Hinrichtung Bedrohten ist ein Aufruf aktiv.", status: { detained: "Inhaftiert", released: "Freigelassen" }, riskLabel: "Hinrichtungsgefahr" },
+          call: { title: "AUFRUF: Nein zur Hinrichtung", open: "PDF öffnen", download: "Herunterladen" },
+          comments: { title: "Ihre Kommentare", clear: "Löschen (dieses Gerät)", name: "Name (optional)", city: "Stadt (optional)", text: "Ihre Nachricht…", submit: "Senden", error: "Bitte geben Sie eine Nachricht ein.", success: "Kommentar hinzugefügt!" },
+          about: {
+            title: "Ziel des Projekts",
+            p1: "Dieses Projekt zielt darauf ab, Märtyrer zu ehren und Gefangene zu unterstützen, indem es ihre Geschichten und Kämpfe hervorhebt.",
+            p2: "Wir glauben an Würde, Freiheit und Solidarität und verstärken die Stimmen derer, die für Gerechtigkeit kämpfen.",
+            p3: "Durch diese Seite bieten wir eine Plattform, um Geschichten, Aufrufe zum Handeln und Zeugnisse zu teilen.",
+            p4: "Die Daten werden regelmäßig aktualisiert, um die neuesten Informationen über Märtyrer und Gefangene widerzuspiegeln.",
+            p5: "Schließen Sie sich uns an, um Ihre Stimme durch einen Kommentar oder das Teilen dieser Seite hörbar zu machen.",
+            p6: "Diese Seite ist allen Frauen weltweit gewidmet, Symbolen für Mut und Widerstandsfähigkeit."
+          },
+          footer: { authorLabel: "Autor", dateLabel: "Jahr", rights: "Diese Seite ist dem Gedenken an Frauen weltweit gewidmet." },
+          info: { birthDate: "Geburtsdatum", deathDate: "Datum des Martyriums", birthPlace: "Geburtsort", deathPlace: "Ort des Martyriums" },
+          videos: { title: "Verwandte Videos", video1: "Video 1", video2: "Video 2", video3: "Video 3" }
+        }
+      };
+      Object.keys(I18N_EXTRA).forEach(k => { i18n[k] = Object.assign({}, i18n[k] || {}, I18N_EXTRA[k]); });
+
+      function t(k) {
+        const d = i18n[lang] || i18n[cfg.defaultLang] || {};
+        return k.split('.').reduce((o, p) => o && o[p], d) || k;
+      }
+
+      function renderI18n() {
+        $$("[data-i18n]").forEach(el => {
+          if (el) el.textContent = t(el.getAttribute("data-i18n"));
+        });
+        $$("[data-i18n-placeholder]").forEach(el => {
+          if (el) el.placeholder = t(el.getAttribute("data-i18n-placeholder"));
+        });
+      }
+
+      function setDirection() {
+        document.documentElement.setAttribute("lang", lang);
+        document.documentElement.setAttribute("dir", lang === "fa" ? "rtl" : "ltr");
+        document.documentElement.classList.toggle("rtl", lang === "fa");
+      }
+
+      // Language Switch
+      $$(".chip[data-lang]").forEach(btn => {
+        if (btn) {
+          btn.addEventListener("click", () => {
+            lang = btn.getAttribute("data-lang");
+            localStorage.setItem(langLS, lang);
+            $$(".chip[data-lang]").forEach(b => {
+              if (b) {
+                b.classList.toggle("is-active", b.getAttribute("data-lang") === lang);
+                b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+              }
+            });
+            setDirection();
+            renderI18n();
+          });
+        }
+      });
+      setDirection();
+      renderI18n();
+
+      // Navigation Toggle
+      const navToggle = $("#navToggle");
+      if (navToggle) {
+        navToggle.addEventListener("click", () => {
+          const menu = $("#navMenu");
+          if (menu) {
+            const isOpen = menu.classList.toggle("is-open");
+            navToggle.setAttribute("aria-expanded", isOpen);
+          }
+        });
+      }
+
+      // Slider
+      const sliderImgs = [
+        "/images/slider1.jpg",
+        "/images/slider2.jpg",
+        "/images/slider3.jpg",
+        "/images/slider4.jpg"
+      ];
+      const track = $("#sliderTrack");
+      const dots = $("#sliderDots");
+      let idx = 0, timer = null;
+
+      function addSlide(src) {
+        if (!track) return;
+        const slide = document.createElement("div");
+        slide.className = "slider__slide";
+        slide.setAttribute("role", "tabpanel");
+        slide.setAttribute("aria-label", `Slide ${$$(".slider__slide", track).length + 1}`);
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `Slide ${$$(".slider__slide", track).length + 1}`;
+        img.loading = "lazy";
+        img.onerror = () => {
+          slide.remove();
+          rebuildDots();
+          if ($$(".slider__slide", track).length === 0) { stop(); }
+        };
+        slide.appendChild(img);
+        track.appendChild(slide);
+      }
+
+      function rebuildDots() {
+        if (!dots) return;
+        dots.innerHTML = "";
+        $$(".slider__slide", track).forEach((_, i) => {
+          const d = document.createElement("button");
+          d.className = "dot";
+          d.setAttribute("role", "tab");
+          d.setAttribute("aria-label", `Slide ${i + 1}`);
+          d.setAttribute("aria-selected", i === 0 ? "true" : "false");
+          d.classList.toggle("is-active", i === 0);
+          d.addEventListener("click", () => go(i));
+          dots.appendChild(d);
+        });
+      }
+
+      function go(n) {
+        const slides = $$(".slider__slide", track);
+        if (!slides.length) return;
+        idx = (n + slides.length) % slides.length;
+        track.style.transform = `translateX(-${idx * 100}%)`;
+        $$(".dot", dots).forEach((d, i) => {
+          if (d) {
+            d.classList.toggle("is-active", i === idx);
+            d.setAttribute("aria-selected", i === idx ? "true" : "false");
+          }
+        });
+      }
+
+      function start() {
+        if (timer) return;
+        timer = setInterval(() => go(idx + 1), 5000);
+      }
+
+      function stop() {
+        if (timer) { clearInterval(timer); timer = null; }
+      }
+
+      if (track && dots) {
+        sliderImgs.forEach(addSlide);
+        setTimeout(() => {
+          if ($$(".slider__slide", track).length) {
+            go(0);
+            start();
+          }
+        }, 100);
+      }
+
+      const prevBtn = $("#prevBtn");
+      const nextBtn = $("#nextBtn");
+      const heroSlider = $("#heroSlider");
+      if (prevBtn) prevBtn.addEventListener("click", () => { stop(); go(idx - 1); start(); });
+      if (nextBtn) nextBtn.addEventListener("click", () => { stop(); go(idx + 1); start(); });
+      if (heroSlider) {
+        heroSlider.addEventListener("mouseenter", stop);
+        heroSlider.addEventListener("mouseleave", start);
+      }
+
+      // Stats
+      const LS_VIS = "stats:visits:index", LS_VOTE = "stats:votes:index";
+      const statVisits = $("#statVisits");
+      const statVotes = $("#statVotes");
+      const statMartyrs = $("#statMartyrs");
+      const statPrisoners = $("#statPrisoners");
+      const voteNoExec = $("#voteNoExec");
+
+      if (statVisits) {
+        const visits = (parseInt(localStorage.getItem(LS_VIS) || "0", 10)) + 1;
+        localStorage.setItem(LS_VIS, visits);
+        statVisits.textContent = visits;
+      }
+      if (statVotes) {
+        const votes = parseInt(localStorage.getItem(LS_VOTE) || "0", 10);
+        statVotes.textContent = votes;
+      }
+      if (voteNoExec) {
+        voteNoExec.addEventListener("click", () => {
+          if (statVotes) {
+            const v = parseInt(localStorage.getItem(LS_VOTE) || "0", 10) + 1;
+            localStorage.setItem(LS_VOTE, v);
+            statVotes.textContent = v;
+          }
+        });
+      }
+
+      // Martyrs and Prisoners
+      const NAMES = {
+        martyrs: [
+          {id:"mahsa", names:{fa:"مهسا امینی", fr:"Mahsa Amini", en:"Mahsa Amini", de:"Mahsa Amini"}, img:"/images/mahsa.jpg", file:"/biography-mahsa.html", birthDate:"1999-09-22", deathDate:"2022-09-16", birthPlace:"Saqqez", deathPlace:"Tehran"},
+          {id:"kian", names:{fa:"کیان پیرفلک", fr:"Kian Pirfalak", en:"Kian Pirfalak", de:"Kian Pirfalak"}, img:"/images/kian.jpg", file:"/biography-kian.html", birthDate:"2013-02-10", deathDate:"2022-11-16", birthPlace:"Izeh", deathPlace:"Izeh"},
+          {id:"nika", names:{fa:"نیکا شاکرمی", fr:"Nika Shakarami", en:"Nika Shakarami", de:"Nika Shakarami"}, img:"/images/nika.jpg", file:"/biography-nika.html", birthDate:"2005-10-02", deathDate:"2022-09-20", birthPlace:"Tehran", deathPlace:"Tehran"}
+        ],
+        prisoners: [
+          {id:"narges", names:{fa:"نرگس محمدی", fr:"Narges Mohammadi", en:"Narges Mohammadi", de:"Narges Mohammadi"}, img:"/images/narges.jpg", file:"/biography-narges.html", status:"detained", risk:false, birthDate:"1972-04-21", birthPlace:"Zanjan"},
+          {id:"toomaj", names:{fa:"توماج صالحی", fr:"Toomaj Salehi", en:"Toomaj Salehi", de:"Toomaj Salehi"}, img:"/images/toomaj.jpg", file:"/biography-toomaj.html", status:"detained", risk:true, birthDate:"1990-08-03", birthPlace:"Isfahan"},
+          {id:"nasrin", names:{fa:"نسرین ستوده", fr:"Nasrin Sotoudeh", en:"Nasrin Sotoudeh", de:"Nasrin Sotoudeh"}, img:"/images/nasrin.jpg", file:"/biography-nasrin.html", status:"released", risk:false, birthDate:"1963-05-30", birthPlace:"Tehran"}
+        ]
+      };
+
+      function renderCard(item, type) {
+        const card = document.createElement("div");
+        card.className = "card";
+        const thumb = document.createElement("div");
+        thumb.className = "thumb";
+        const img = document.createElement("img");
+        img.src = item.img;
+        img.alt = item.names[lang] || item.names[cfg.defaultLang];
+        img.loading = "lazy";
+        thumb.appendChild(img);
+        const badge = document.createElement("div");
+        badge.className = `badge badge--${type === "martyrs" ? "m" : item.status}`;
+        badge.textContent = type === "martyrs" ? t("martyrs.status") : t(`prisoners.status.${item.status}`);
+        const info = document.createElement("div");
+        info.className = "info";
+        const title = document.createElement("div");
+        title.className = "title";
+        title.textContent = item.names[lang] || item.names[cfg.defaultLang];
+        info.appendChild(title);
+        if (item.birthDate) {
+          const birth = document.createElement("div");
+          birth.textContent = `${t("info.birthDate")}: ${item.birthDate}`;
+          info.appendChild(birth);
+        }
+        if (item.birthPlace) {
+          const place = document.createElement("div");
+          place.textContent = `${t("info.birthPlace")}: ${item.birthPlace}`;
+          info.appendChild(place);
+        }
+        if (type === "martyrs" && item.deathDate) {
+          const death = document.createElement("div");
+          death.textContent = `${t("info.deathDate")}: ${item.deathDate}`;
+          info.appendChild(death);
+        }
+        if (type === "martyrs" && item.deathPlace) {
+          const place = document.createElement("div");
+          place.textContent = `${t("info.deathPlace")}: ${item.deathPlace}`;
+          info.appendChild(place);
+        }
+        if (type === "prisoners" && item.risk) {
+          const risk = document.createElement("div");
+          risk.className = "risk";
+          risk.textContent = t("prisoners.riskLabel");
+          card.appendChild(risk);
+        }
+        const link = document.createElement("a");
+        link.className = "item-link";
+        link.href = item.file;
+        card.appendChild(thumb);
+        card.appendChild(badge);
+        card.appendChild(info);
+        card.appendChild(link);
+        return card;
+      }
+
+      const martyrsGrid = $("#martyrsGrid");
+      const prisonersGrid = $("#prisonersGrid");
+      if (martyrsGrid) NAMES.martyrs.forEach(m => martyrsGrid.appendChild(renderCard(m, "martyrs")));
+      if (prisonersGrid) NAMES.prisoners.forEach(p => prisonersGrid.appendChild(renderCard(p, "prisoners")));
+      if (statMartyrs) statMartyrs.textContent = NAMES.martyrs.length;
+      if (statPrisoners) statPrisoners.textContent = NAMES.prisoners.length;
+
+      // Comments
+      const LS_COMMENTS = "comments:index";
+      function renderComments() {
+        const commentsList = $("#commentsList");
+        if (!commentsList) return;
+        const comments = JSON.parse(localStorage.getItem(LS_COMMENTS) || "[]");
+        commentsList.innerHTML = "";
+        comments.forEach(c => {
+          const comment = document.createElement("div");
+          comment.className = "comment";
+          const meta = document.createElement("div");
+          meta.className = "comment__meta";
+          meta.textContent = `${c.name || "Anonyme"} (${c.city || "Inconnu"}) — ${new Date(c.date).toLocaleDateString(lang)}`;
+          const body = document.createElement("div");
+          body.className = "comment__body";
+          body.textContent = c.text;
+          comment.appendChild(meta);
+          comment.appendChild(body);
+          commentsList.appendChild(comment);
+        });
+      }
+
+      const commentForm = $("#commentForm");
+      if (commentForm) {
+        commentForm.addEventListener("submit", e => {
+          e.preventDefault();
+          const cText = $("#cText");
+          const cMsg = $("#cMsg");
+          if (!cText || !cMsg) return;
+          const text = cText.value.trim();
+          if (!text) {
+            cMsg.textContent = t("comments.error");
+            return;
+          }
+          const comments = JSON.parse(localStorage.getItem(LS_COMMENTS) || "[]");
+          comments.push({
+            name: $("#cName")?.value.trim() || "",
+            city: $("#cCity")?.value.trim() || "",
+            text,
+            date: new Date().toISOString()
+          });
+          localStorage.setItem(LS_COMMENTS, JSON.stringify(comments));
+          cMsg.textContent = t("comments.success");
+          commentForm.reset();
+          renderComments();
+        });
+      }
+
+      const clearComments = $("#clearComments");
+      if (clearComments) {
+        clearComments.addEventListener("click", () => {
+          localStorage.removeItem(LS_COMMENTS);
+          renderComments();
+        });
+      }
+
+      renderComments();
+
+      // Video Modal
+      const videoModal = $("#videoModal");
+      const videoPlayer = $("#videoPlayer");
+      const closeModal = $("#closeModal");
+      const videoSection = $(".video-gallery");
+
+      if (videoSection) {
+        console.log("Video section found in DOM"); // Debug log
+      } else {
+        console.error("Video section not found in DOM");
+      }
+
+      if (videoModal && videoPlayer && closeModal) {
+        $$(".video-card").forEach((card, index) => {
+          if (card) {
+            console.log(`Video card ${index + 1} found`); // Debug log
+            card.addEventListener("click", () => {
+              const videoId = card.getAttribute("data-video-id");
+              if (videoId) {
+                console.log(`Opening video: ${videoId}`); // Debug log
+                videoPlayer.src = `https://player.vimeo.com/video/${videoId}`;
+                videoModal.classList.add("is-active");
+                videoModal.setAttribute("aria-hidden", "false");
+                document.body.style.overflow = "hidden"; // Prevent scrolling
+              }
+            });
+          }
+        });
+
+        closeModal.addEventListener("click", () => {
+          console.log("Closing video modal"); // Debug log
+          videoModal.classList.remove("is-active");
+          videoModal.setAttribute("aria-hidden", "true");
+          videoPlayer.src = ""; // Reset player
+          document.body.style.overflow = ""; // Restore scrolling
+        });
+
+        videoModal.addEventListener("click", e => {
+          if (e.target === videoModal) {
+            console.log("Closing video modal (backdrop click)"); // Debug log
+            videoModal.classList.remove("is-active");
+            videoModal.setAttribute("aria-hidden", "true");
+            videoPlayer.src = "";
+            document.body.style.overflow = "";
+          }
+        });
+      } else {
+        console.error("Video modal elements not found"); // Debug log
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>بیوگرافی — اسرا پناهی • زنان و آزادی</title>
+  <meta name="description" content="بیوگرافی کامل اسرا پناهی، دانش‌آموز و شناگر اردبیلی، و روایت شهادت او در اعتراضات مهسا امینی." />
+  <meta name="author" content="ربابه" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="بیوگرافی — اسرا پناهی" />
+  <meta property="og:description" content="زندگی، فعالیت‌ها و شهادت اسرا پناهی، نمادی از مقاومت و آزادی." />
+  <meta property="og:image" content="/images/asra.jpg" />
+  <meta property="og:type" content="article" />
+
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    :root {
+      --surface: #f8f9fa;
+      --border: #c8ccd1;
+      --primary: #3366cc;
+      --text: #202122;
+      --muted: #54595d;
+    }
+
+    body {
+      font-family: 'Roboto', 'Vazir', sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--surface);
+      margin: 0;
+      direction: rtl;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* هدر */
+    .site-header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav__menu {
+      display: flex;
+      gap: 16px;
+    }
+
+    .nav__menu a {
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .nav__toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .langbar__row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      padding: 8px 0;
+      background: #f1f3f5;
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* بیوگرافی */
+    .bio {
+      padding: 24px 0;
+    }
+
+    .bio__header {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .bio__photo {
+      aspect-ratio: 3 / 4;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .bio__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .bio__title {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .backlink {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.95rem;
+      color: var(--primary);
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .bio__meta {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .infobox {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .infobox table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .infobox th, .infobox td {
+      padding: 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    .infobox th {
+      background: #eaecf0;
+      font-weight: bold;
+    }
+
+    .bio__content {
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .bio__text {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .bio__text h2 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .bio__text p {
+      margin-bottom: 16px;
+    }
+
+    .bio__side {
+      position: sticky;
+      top: 80px;
+    }
+
+    .bio__side .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .btn--secondary {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    /* نظرات */
+    .comments {
+      margin-top: 24px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .comment__form {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .input, .textarea {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .comment {
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .comment__meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* رسپانسیو */
+    @media (max-width: 980px) {
+      .bio__header {
+        grid-template-columns: 1fr;
+      }
+
+      .bio__content {
+        grid-template-columns: 1fr;
+      }
+
+      .bio__side {
+        position: static;
+      }
+
+      .nav__menu {
+        display: none;
+      }
+
+      .nav__menu.is-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border: 1px solid var(--border);
+        padding: 16px;
+      }
+
+      .nav__toggle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .bio__photo {
+        max-width: 200px;
+        margin: 0 auto;
+      }
+
+      .infobox th, .infobox td {
+        display: block;
+        text-align: right;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- هدر -->
+  <header class="site-header">
+    <div class="container header__row">
+      <a class="brand" href="/"><span class="brand__logo">☼</span><span class="brand__text">زنان و آزادی</span></a>
+      <nav class="nav" aria-label="Main">
+        <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="منو">☰</button>
+        <div class="nav__menu" id="navMenu">
+          <a href="/" data-i18n="nav.home">خانه</a>
+          <a href="/martyrs.html" data-i18n="nav.martyrs">شهدا</a>
+          <a href="/prisoners.html" data-i18n="nav.prisoners">زندانیان</a>
+          <a href="/#call-section" data-i18n="nav.calls">فراخوان</a>
+          <a href="/#about" data-i18n="nav.about">درباره</a>
+        </div>
+      </nav>
+    </div>
+    <div class="langbar" role="region" aria-label="نوار زبان">
+      <div class="container langbar__row" role="group" aria-label="زبان">
+        <button class="chip" data-lang="fa" aria-pressed="true">فارسی</button>
+        <button class="chip" data-lang="en" aria-pressed="false">English</button>
+        <button class="chip" data-lang="fr" aria-pressed="false">Français</button>
+        <button class="chip" data-lang="de" aria-pressed="false">Deutsch</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container bio">
+    <!-- هدر بیوگرافی -->
+    <section class="bio__header">
+      <div class="bio__photo">
+        <img src="/images/asra.jpg" alt="اسرا پناهی">
+      </div>
+      <div>
+        <div class="bio__title">
+          <span id="personName">اسرا پناهی</span>
+          <!-- دکمه بازگشت: هم لینک فهرست، هم history.back -->
+          <a class="backlink" href="/martyrs.html" id="backBtn">بازگشت</a>
+        </div>
+        <p class="bio__meta" id="personMeta">دانش‌آموز و شناگر اردبیلی، نماد مقاومت در اعتراضات مهسا امینی</p>
+        <div class="infobox">
+          <table id="infoboxTable"><!-- پر می‌شود با JS --></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- محتوای بیوگرافی -->
+    <section class="bio__content">
+      <div class="bio__text" id="bioText"><!-- پر می‌شود با JS --></div>
+
+      <aside class="bio__side">
+        <div class="card">
+          <h3 data-i18n="bio.actions.title">اقدامات</h3>
+          <div class="share">
+            <a class="btn" id="shareBtn" data-i18n="bio.actions.share">اشتراک‌گذاری</a>
+            <a class="btn btn--secondary" href="/martyrs.html" data-i18n="bio.actions.back">بازگشت به فهرست شهدا</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- نظرات -->
+    <section class="comments">
+      <h2 data-i18n="comments.title">نظرات شما</h2>
+      <form class="comment__form card" id="commentForm" novalidate>
+        <input class="input" id="cName" type="text" placeholder="نام (اختیاری)" data-i18n-placeholder="comments.name">
+        <input class="input" id="cCity" type="text" placeholder="شهر (اختیاری)" data-i18n-placeholder="comments.city">
+        <textarea class="textarea" id="cText" placeholder="نظر شما…" data-i18n-placeholder="comments.text" required></textarea>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button class="btn" type="submit" data-i18n="comments.submit">ارسال نظر</button>
+          <button class="btn btn--secondary" type="button" id="clearComments" data-i18n="comments.clear">پاک کردن نظرات</button>
+        </div>
+        <div class="muted" id="cMsg"></div>
+      </form>
+      <div id="commentsList"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__row">
+      <div><strong data-i18n="footer.authorLabel">نویسنده</strong>: ربابه <span class="sep">•</span> <strong data-i18n="footer.dateLabel">تاریخ</strong>: ۱۴۰۴/۰۶/۲۰</div>
+      <!-- متن اضافی حذف شد -->
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+      const cfg = window.AppConfig || { defaultLang: "fa" };
+      const i18n = window.i18n || {};
+      const langLS = "mj.lang";
+      let lang = localStorage.getItem(langLS) || cfg.defaultLang;
+
+      // چندزبانه کردن (+ کلیدهای بخش‌ها)
+      const overlay = {
+        fa: {
+          "badge.martyr": "شهید",
+          "bio.actions.title": "اقدامات",
+          "bio.actions.share": "اشتراک‌گذاری",
+          "bio.actions.back": "بازگشت به فهرست شهدا",
+          "bio.note": "نظرات شما به‌صورت محلی روی این دستگاه ذخیره و نمایش داده می‌شود.",
+          "bio.biography": "زندگی‌نامه",
+          "bio.protest": "اعتراضات و شهادت",
+          "bio.legacy": "سرنوشت و میراث",
+          "comments.title": "نظرات شما",
+          "comments.name": "نام (اختیاری)",
+          "comments.city": "شهر (اختیاری)",
+          "comments.text": "نظر شما…",
+          "comments.submit": "ارسال نظر",
+          "comments.clear": "پاک کردن نظرات (این دستگاه)",
+          "nav.home": "خانه",
+          "nav.martyrs": "شهدا",
+          "nav.prisoners": "زندانیان",
+          "nav.calls": "فراخوان",
+          "nav.about": "درباره",
+          "footer.authorLabel": "نویسنده",
+          "footer.dateLabel": "تاریخ",
+          "footer.rights": ""
+        },
+        en: {
+          "badge.martyr": "Martyr",
+          "bio.actions.title": "Actions",
+          "bio.actions.share": "Share",
+          "bio.actions.back": "Back to Martyrs",
+          "bio.note": "Comments are stored locally on this device.",
+          "bio.biography": "Biography",
+          "bio.protest": "Protests & Death",
+          "bio.legacy": "Legacy",
+          "comments.title": "Comments",
+          "comments.name": "Name (optional)",
+          "comments.city": "City (optional)",
+          "comments.text": "Your message…",
+          "comments.submit": "Submit",
+          "comments.clear": "Clear comments (this device)",
+          "nav.home": "Home",
+          "nav.martyrs": "Martyrs",
+          "nav.prisoners": "Prisoners",
+          "nav.calls": "Call",
+          "nav.about": "About",
+          "footer.authorLabel": "Author",
+          "footer.dateLabel": "Date",
+          "footer.rights": ""
+        },
+        fr: {
+          "badge.martyr": "Martyr",
+          "bio.actions.title": "Actions",
+          "bio.actions.share": "Partager",
+          "bio.actions.back": "Retour à la liste",
+          "bio.note": "Vos commentaires sont stockés localement sur cet appareil.",
+          "bio.biography": "Biographie",
+          "bio.protest": "Manifestations et décès",
+          "bio.legacy": "Héritage",
+          "comments.title": "Commentaires",
+          "comments.name": "Nom (optionnel)",
+          "comments.city": "Ville (optionnel)",
+          "comments.text": "Votre message…",
+          "comments.submit": "Envoyer",
+          "comments.clear": "Effacer les commentaires (cet appareil)",
+          "nav.home": "Accueil",
+          "nav.martyrs": "Martyrs",
+          "nav.prisoners": "Prisonniers",
+          "nav.calls": "Appel",
+          "nav.about": "À propos",
+          "footer.authorLabel": "Auteur",
+          "footer.dateLabel": "Date",
+          "footer.rights": ""
+        },
+        de: {
+          "badge.martyr": "Märtyrer*in",
+          "bio.actions.title": "Aktionen",
+          "bio.actions.share": "Teilen",
+          "bio.actions.back": "Zurück zur Liste",
+          "bio.note": "Kommentare werden lokal auf diesem Gerät gespeichert.",
+          "bio.biography": "Biografie",
+          "bio.protest": "Proteste & Tod",
+          "bio.legacy": "Vermächtnis",
+          "comments.title": "Kommentare",
+          "comments.name": "Name (optional)",
+          "comments.city": "Stadt (optional)",
+          "comments.text": "Ihre Nachricht…",
+          "comments.submit": "Senden",
+          "comments.clear": "Kommentare löschen (dieses Gerät)",
+          "nav.home": "Startseite",
+          "nav.martyrs": "Märtyrer",
+          "nav.prisoners": "Gefangene",
+          "nav.calls": "Aufruf",
+          "nav.about": "Über uns",
+          "footer.authorLabel": "Autor",
+          "footer.dateLabel": "Datum",
+          "footer.rights": ""
+        }
+      };
+      Object.keys(overlay).forEach(k => { i18n[k] = Object.assign({}, i18n[k] || {}, overlay[k]); });
+
+      function t(k) {
+        const d = i18n[lang] || i18n[cfg.defaultLang] || {};
+        return d[k] || k;
+      }
+
+      function renderI18n() {
+        $$("[data-i18n]").forEach(el => el.textContent = t(el.getAttribute("data-i18n")));
+        $$("[data-i18n-placeholder]").forEach(el => el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder"))));
+      }
+
+      // داده‌های بیوگرافی (همان داده‌های خودت)
+      const person = {
+        id: "asra-panahi",
+        photo: "/images/asra.jpg",
+        name: { fa: "اسرا پناهی", en: "Asra Panahi", fr: "Asra Panahi", de: "Asra Panahi" },
+        meta: {
+          fa: "دانش‌آموز و شناگر اردبیلی، نماد مقاومت در اعتراضات مهسا امینی",
+          en: "Ardabil student and swimmer, symbol of resistance in Mahsa Amini protests",
+          fr: "Étudiante et nageuse d’Ardabil, symbole de la résistance lors des manifestations de Mahsa Amini",
+          de: "Schülerin und Schwimmerin aus Ardabil, Symbol des Widerstands bei den Mahsa-Amini-Protesten"
+        },
+        infobox: {
+          fa: [
+            { key: "نام", value: "اسراء پناهی" },
+            { key: "تاریخ تولد", value: "۱۴ اسفند ۱۳۸۵ (۵ مارس ۲۰۰۷)" },
+            { key: "محل تولد", value: "اردبیل، ایران" },
+            { key: "قومیت", value: "آذری" },
+            { key: "شغل", value: "دانش‌آموز، شناگر" },
+            { key: "تاریخ شهادت", value: "۲۰ مهر ۱۴۰۱ (۱۲ اکتبر ۲۰۲۲)" },
+            { key: "محل شهادت", value: "بیمارستان فاطمی، اردبیل" },
+            { key: "علت شهادت", value: "جراحات ناشی از ضرب و شتم در اعتراضات" },
+            { key: "محل دفن", value: "قطعه ۹۸، ردیف ۲، قبرستان علی‌آباد، اردبیل" }
+          ],
+          en: [
+            { key: "Name", value: "Asra Panahi" },
+            { key: "Born", value: "5 March 2007" },
+            { key: "Birthplace", value: "Ardabil, Iran" },
+            { key: "Ethnicity", value: "Azeri" },
+            { key: "Occupation", value: "Student, Swimmer" },
+            { key: "Death", value: "12 October 2022" },
+            { key: "Place of Death", value: "Fatemi Hospital, Ardabil" },
+            { key: "Cause of Death", value: "Injuries from beating during protests" },
+            { key: "Burial", value: "Plot 98, Row 2, Aliabad Cemetery, Ardabil" }
+          ],
+          fr: [
+            { key: "Nom", value: "Asra Panahi" },
+            { key: "Naissance", value: "5 mars 2007" },
+            { key: "Lieu de naissance", value: "Ardabil, Iran" },
+            { key: "Ethnicité", value: "Azeri" },
+            { key: "Profession", value: "Étudiante, Nageuse" },
+            { key: "Décès", value: "12 octobre 2022" },
+            { key: "Lieu de décès", value: "Hôpital Fatemi, Ardabil" },
+            { key: "Cause du décès", value: "Blessures dues à des coups lors des manifestations" },
+            { key: "Sépulture", value: "Parcelle 98, Rangée 2, Cimetière Aliabad, Ardabil" }
+          ],
+          de: [
+            { key: "Name", value: "Asra Panahi" },
+            { key: "Geboren", value: "5. März 2007" },
+            { key: "Geburtsort", value: "Ardabil, Iran" },
+            { key: "Ethnizität", value: "Aseri" },
+            { key: "Beruf", value: "Schülerin, Schwimmerin" },
+            { key: "Tod", value: "12. Oktober 2022" },
+            { key: "Todesort", value: "Fatemi-Krankenhaus, Ardabil" },
+            { key: "Todesursache", value: "Verletzungen durch Schläge während der Proteste" },
+            { key: "Begräbnis", value: "Parzelle 98, Reihe 2, Aliabad-Friedhof, Ardabil" }
+          ]
+        },
+        content: {
+          fa: {
+            biography: [
+              "اسرا پناهی در ۱۴ اسفند ۱۳۸۵ (۵ مارس ۲۰۰۷) در شهر اردبیل، ایران، در خانواده‌ای آذری‌زبان به دنیا آمد. او دانش‌آموز دبیرستان شاهد (یا سبلان، طبق برخی منابع) بود و در کنار تحصیل، به شنا علاقه داشت. اسرا در مسابقات شنا آزاد دختران آذربایجان (کاپ آذربایجان ۲۰۱۷) در رده سنی ۱۱-۱۲ سال، در رشته‌های ۵۰ و ۱۰۰ متر آزاد و همچنین تیمی ۴×۵۰ متر، مقام سوم (مدال برنز) را کسب کرد.",
+              "پس از طلاق والدینش در سال ۱۳۹۷، اسرا و برادرش نزد پدربزرگ خود زندگی می‌کردند. پدرش، احمد پناهی، در سال ۱۳۹۸ به اتهام قتل عمد بازداشت شد و در ۲۱ شهریور ۱۴۰۱ در زندان اردبیل اعدام شد. این اتفاقات زندگی اسرا را تحت تأثیر قرار داد، اما او همچنان به تحصیل و فعالیت‌های ورزشی خود ادامه داد."
+            ],
+            protest: [
+              "در ۲۰ مهر ۱۴۰۱ (۱۲ اکتبر ۲۰۲۲)، در جریان اعتراضات سراسری مهسا امینی، دانش‌آموزان دبیرستان شاهد اردبیل از سوی مدیران مدرسه به شرکت در مراسمی حکومتی (اجرای سرود «سلام فرمانده») تشویق شدند. اسرا و گروهی از دانش‌آموزان از شرکت در این مراسم امتناع کردند و شعارهای اعتراضی مانند «زن، زندگی، آزادی» سر دادند. به گزارش شاهدان عینی، نیروهای امنیتی لباس‌شخصی به مدرسه حمله کردند و دانش‌آموزان را مورد ضرب و شتم قرار دادند. اسرا بر اثر جراحات شدید (خونریزی داخلی) به بیمارستان فاطمی اردبیل منتقل شد و همان روز درگذشت.",
+              "روایت‌های حکومتی ادعا کردند که اسرا دانش‌آموز مدرسه شاهد نبود، دچار بیماری قلبی مادرزادی بود یا خودکشی کرده است. اما این ادعاها توسط نزدیکان اسرا، شاهدان عینی، و شخصیت‌هایی مانند علی دایی رد شده و منابع معتبر تأیید کردند که مرگ او ناشی از ضرب و شتم بوده است."
+            ],
+            legacy: [
+              "اسرا پناهی به نمادی از شجاعت و مقاومت نسل جوان ایران تبدیل شد. یاد او در دل مردم اردبیل و سراسر ایران، انگیزه‌ای برای پیگیری عدالت، شفافیت، و دفاع از حقوق کودکان و زنان شد. او در قبرستان علی‌آباد اردبیل، قطعه ۹۸، ردیف ۲ به خاک سپرده شد. تصاویر و یادبودهای اسرا در شبکه‌های اجتماعی و رسانه‌ها، همدلی جهانی را برانگیخت و داستان او به زبان‌های مختلف منتشر شد."
+            ]
+          },
+          en: {
+            biography: [
+              "Asra Panahi was born on 5 March 2007 in Ardabil, Iran, into an Azeri family. She was a student at Shahed (or Sablan, per some sources) High School and had a passion for swimming. In the 2017 Azerbaijan Girls’ Freestyle Swimming Competition (Azerbaijan Cup), she won third place (bronze) in the 50m and 100m freestyle events and the 4×50m team event in the 11–12 age group.",
+              "After her parents’ divorce in 2018, Asra and her brother lived with their grandfather. Her father, Ahmad Panahi, was arrested in 2019 for murder and executed in Ardabil Prison on 21 September 2021. Despite these challenges, Asra continued her education and sports activities."
+            ],
+            protest: [
+              "On 12 October 2022, during the Mahsa Amini protests, students at Shahed High School in Ardabil were encouraged by school authorities to participate in a pro-government event (singing ‘Salam Farmandeh’). Asra and other students refused and chanted protest slogans such as ‘Woman, Life, Freedom.’ According to eyewitnesses, plainclothes security forces attacked the school, beating the students. Asra suffered severe injuries (internal bleeding) and was taken to Fatemi Hospital in Ardabil, where she passed away that day.",
+              "Government sources claimed Asra was not a student at Shahed, had a congenital heart condition, or died by suicide. These claims were refuted by her relatives, eyewitnesses, and figures like Ali Daei, with credible sources confirming her death resulted from the beating."
+            ],
+            legacy: [
+              "Asra Panahi became a symbol of courage and resistance for Iran’s youth. Her memory inspires the pursuit of justice, transparency, and the defense of children’s and women’s rights in Ardabil and beyond. She was laid to rest in Aliabad Cemetery, Ardabil, Plot 98, Row 2. Her images and tributes in social media and news outlets sparked global empathy, with her story shared in multiple languages."
+            ]
+          },
+          fr: {
+            biography: [
+              "Asra Panahi est née le 5 mars 2007 à Ardabil, Iran, dans une famille azérie. Elle était élève au lycée Shahed (ou Sablan, selon certaines sources) et passionnée de natation. Lors de la compétition de natation libre féminine d’Azerbaïdjan 2017 (Coupe d’Azerbaïdjan), elle a remporté la troisième place (bronze) dans les épreuves de 50 m et 100 m nage libre et l’épreuve par équipe 4×50 m dans la catégorie des 11-12 ans.",
+              "Après le divorce de ses parents en 2018, Asra et son frère ont vécu avec leur grand-père. Son père, Ahmad Panahi, a été arrêté en 2019 pour meurtre et exécuté dans la prison d’Ardabil le 21 septembre 2021. Malgré ces épreuves, Asra a poursuivi ses études et ses activités sportives."
+            ],
+            protest: [
+              "Le 12 octobre 2022, lors des manifestations de Mahsa Amini, les élèves du lycée Shahed d’Ardabil ont été encouragées par les autorités scolaires à participer à un événement pro-gouvernemental (chant ‘Salam Farmandeh’). Asra et d’autres élèves ont refusé et ont scandé des slogans de protestation comme « Femme, Vie, Liberté ». Selon des témoins oculaires, des forces de sécurité en civil ont attaqué l’école, battant les élèves. Asra a subi de graves blessures (hémorragie interne) et a été transportée à l’hôpital Fatemi d’Ardabil, où elle est décédée le même jour.",
+              "Les sources gouvernementales ont affirmé qu’Asra n’était pas élève à Shahed, qu’elle souffrait d’une maladie cardiaque congénitale ou qu’elle s’était suicidée. Ces affirmations ont été démenties par ses proches, des témoins oculaires et des personnalités comme Ali Daei, des sources fiables confirmant que son décès résultait des coups reçus."
+            ],
+            legacy: [
+              "Asra Panahi est devenue un symbole de courage et de résistance pour la jeunesse iranienne. Sa mémoire inspire la quête de justice, de transparence et la défense des droits des enfants et des femmes à Ardabil et au-delà. Elle repose au cimetière Aliabad d’Ardabil, parcelle 98, rangée 2. Ses images et hommages sur les réseaux sociaux et dans les médias ont suscité une empathie mondiale, son histoire étant partagée en plusieurs langues."
+            ]
+          },
+          de: {
+            biography: [
+              "Asra Panahi wurde am 5. März 2007 in Ardabil, Iran, in eine aserische Familie geboren. Sie war Schülerin der Shahed-Oberschule (oder Sablan, laut einigen Quellen) und begeisterte Schwimmerin. Beim Freistil-Schwimmwettbewerb der Mädchen von Aserbaidschan 2017 (Aserbaidschan-Cup) gewann sie in der Altersgruppe 11–12 Jahre Bronze in den Disziplinen 50 m und 100 m Freistil sowie im 4×50-m-Teamwettbewerb.",
+              "Nach der Scheidung ihrer Eltern im Jahr 2018 lebten Asra und ihr Bruder bei ihrem Großvater. Ihr Vater, Ahmad Panahi, wurde 2019 wegen Mordes verhaftet und am 21. September 2021 im Gefängnis von Ardabil hingerichtet. Trotz dieser Herausforderungen setzte Asra ihre Ausbildung und sportlichen Aktivitäten fort."
+            ],
+            protest: [
+              "Am 12. Oktober 2022, während der Mahsa-Amini-Proteste, wurden die Schülerinnen der Shahed-Oberschule in Ardabil von den Schulbehörden aufgefordert, an einer regierungsfreundlichen Veranstaltung (Singen von „Salam Farmandeh“) teilzunehmen. Asra und andere Schülerinnen weigerten sich und riefen Protestparolen wie „Frau, Leben, Freiheit“. Augenzeugen zufolge griffen Sicherheitskräfte in Zivil die Schule an und schlugen die Schülerinnen. Asra erlitt schwere Verletzungen (innere Blutungen) und wurde ins Fatemi-Krankenhaus in Ardabil gebracht, wo sie noch am selben Tag starb.",
+              "Regierungsquellen behaupteten, Asra sei keine Schülerin der Shahed-Schule gewesen, habe an einer angeborenen Herzkrankheit gelitten oder sich selbst getötet. Diese Behauptungen wurden von ihren Verwandten, Augenzeugen und Persönlichkeiten wie Ali Daei widerlegt, wobei glaubwürdige Quellen bestätigten, dass ihr Tod auf die Schläge zurückzuführen war."
+            ],
+            legacy: [
+              "Asra Panahi wurde zu einem Symbol für Mut und Widerstand der iranischen Jugend. Ihr Andenken inspiriert die Suche nach Gerechtigkeit, Transparenz und die Verteidigung der Rechte von Kindern und Frauen in Ardabil und darüber hinaus. Sie wurde auf dem Aliabad-Friedhof in Ardabil, Parzelle 98, Reihe 2, beigesetzt. Ihre Bilder und Ehrungen in sozialen Medien und Nachrichtenmedien lösten weltweite Empathie aus, und ihre Geschichte wurde in mehreren Sprachen verbreitet."
+            ]
+          }
+        }
+      };
+
+      function renderAll() {
+        renderI18n();
+        const name = person.name[lang] || person.name[cfg.defaultLang];
+        const meta = person.meta[lang] || person.meta[cfg.defaultLang];
+        const infobox = person.infobox[lang] || person.infobox[cfg.defaultLang];
+        const content = person.content[lang] || person.content[cfg.defaultLang];
+
+        $("#personName").textContent = name;
+        $("#personMeta").textContent = meta;
+
+        // اینفو‌باکس
+        const infoboxTable = $("#infoboxTable");
+        infoboxTable.innerHTML = infobox.map(item => `<tr><th>${item.key}</th><td>${item.value}</td></tr>`).join("");
+
+        // متن
+        const bioText = $("#bioText");
+        bioText.innerHTML = `
+          <h2 data-i18n="bio.biography">${t("bio.biography")}</h2>
+          ${content.biography.map(p => `<p>${p}</p>`).join("")}
+          <h2 data-i18n="bio.protest">${t("bio.protest")}</h2>
+          ${content.protest.map(p => `<p>${p}</p>`).join("")}
+          <h2 data-i18n="bio.legacy">${t("bio.legacy")}</h2>
+          ${content.legacy.map(p => `<p>${p}</p>`).join("")}
+        `;
+
+        // وضعیت ظاهری دکمه‌های زبان
+        $$(".chip").forEach(c => c.setAttribute("aria-pressed", c.getAttribute("data-lang") === lang ? "true" : "false"));
+      }
+
+      // رندر اولیه
+      renderAll();
+
+      // دکمه بازگشت: اگر کاربر سابقه دارد، history.back؛ وگرنه لینک فهرست
+      $("#backBtn")?.addEventListener("click", (e) => {
+        if (history.length > 1) {
+          e.preventDefault();
+          history.back();
+        }
+      });
+
+      // اشتراک‌گذاری
+      $("#shareBtn")?.addEventListener("click", async () => {
+        const url = location.href;
+        const title = person.name[lang] || person.name[cfg.defaultLang];
+        const text = person.meta[lang] || person.meta[cfg.defaultLang] || "";
+        if (navigator.share) {
+          try { await navigator.share({ title, text, url }); } catch (e) {}
+        } else {
+          try { await navigator.clipboard.writeText(url); alert("لینک کپی شد!"); } catch (e) {}
+        }
+      });
+
+      // نظرات (در صورتی که ماژول Comments لود شده باشد)
+      if (window.Comments && typeof window.Comments.create === "function") {
+        const cm = window.Comments.create("comments:asra-panahi");
+        cm.mount({
+          listEl: $("#commentsList"),
+          formEl: $("#commentForm"),
+          nameEl: $("#cName"),
+          cityEl: $("#cCity"),
+          textEl: $("#cText"),
+          msgEl: $("#cMsg"),
+          clearEl: $("#clearComments")
+        });
+      }
+
+      // منوی موبایل
+      const navToggle = $("#navToggle"), navMenu = $("#navMenu");
+      navToggle?.addEventListener("click", () => {
+        const open = navMenu.classList.toggle("is-open");
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      // تغییر زبان
+      $$(".langbar .chip").forEach(ch => {
+        ch.addEventListener("click", () => {
+          localStorage.setItem(langLS, ch.getAttribute("data-lang"));
+          lang = localStorage.getItem(langLS) || cfg.defaultLang;
+          renderAll();
+        });
+      });
+
+      window.addEventListener("storage", e => {
+        if (e.key === langLS) {
+          lang = localStorage.getItem(langLS) || cfg.defaultLang;
+          renderAll();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>بیوگرافی — حدیث نجفی • زنان و آزادی</title>
+  <meta name="description" content="بیوگرافی حدیث نجفی، فعال جنبش زن، زندگی، آزادی، کشته‌شده در اعتراضات ۱۴۰۱." />
+  <meta name="author" content="ربابه" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="بیوگرافی — حدیث نجفی" />
+  <meta property="og:description" content="روایتی از شجاعت و فداکاری حدیث نجفی در جنبش زن، زندگی، آزادی." />
+  <meta property="og:image" content="/images/hadis.jpg" />
+  <meta property="og:type" content="profile" />
+
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    :root {
+      --surface: #f8f9fa;
+      --border: #c8ccd1;
+      --primary: #3366cc;
+      --text: #202122;
+      --muted: #54595d;
+    }
+
+    body {
+      font-family: 'Roboto', 'Vazir', sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--surface);
+      margin: 0;
+      direction: rtl; /* برای زبان فارسی */
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* هدر */
+    .site-header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav__menu {
+      display: flex;
+      gap: 16px;
+    }
+
+    .nav__menu a {
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .nav__toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .langbar__row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      padding: 8px 0;
+      background: #f1f3f5;
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* بیوگرافی */
+    .bio {
+      padding: 24px 0;
+    }
+
+    .bio__header {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .bio__photo {
+      aspect-ratio: 3 / 4;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .bio__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .bio__title {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .backlink {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.95rem;
+      color: var(--primary);
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .bio__meta {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .infobox {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .infobox table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .infobox th, .infobox td {
+      padding: 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: right; /* برای زبان فارسی */
+    }
+
+    .infobox th {
+      background: #eaecf0;
+      font-weight: bold;
+    }
+
+    .bio__content {
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .bio__text {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .bio__text h2 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .bio__text p {
+      margin-bottom: 16px;
+    }
+
+    .bio__side {
+      position: sticky;
+      top: 80px;
+    }
+
+    .bio__side .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .btn--secondary {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .callout {
+      border: 1px solid #94a3b8;
+      background: linear-gradient(0deg, rgba(148,163,184,.12), rgba(148,163,184,.12));
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .callout__title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .callout__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .statline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    .statdot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #2563eb;
+    }
+
+    .small-note {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* نظرات */
+    .comments {
+      margin-top: 24px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .comment__form {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .input, .textarea {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    /* رسپانسیو */
+    @media (max-width: 980px) {
+      .bio__header {
+        grid-template-columns: 1fr;
+      }
+
+      .bio__content {
+        grid-template-columns: 1fr;
+      }
+
+      .bio__side {
+        position: static;
+      }
+
+      .nav__menu {
+        display: none;
+      }
+
+      .nav__menu.is-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border: 1px solid var(--border);
+        padding: 16px;
+      }
+
+      .nav__toggle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .bio__photo {
+        max-width: 200px;
+        margin: 0 auto;
+      }
+
+      .infobox th, .infobox td {
+        display: block;
+        text-align: right; /* برای زبان فارسی */
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- هدر -->
+  <header class="site-header">
+    <div class="container header__row">
+      <a class="brand" href="/"><span class="brand__logo">☼</span><span class="brand__text">زنان و آزادی</span></a>
+      <nav class="nav" aria-label="Main">
+        <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="منو">☰</button>
+        <div class="nav__menu" id="navMenu">
+          <a href="/" data-i18n="nav.home">خانه</a>
+          <a href="/martyrs.html" data-i18n="nav.martyrs">شهدا</a>
+          <a href="/prisoners.html" data-i18n="nav.prisoners">زندانیان</a>
+          <a href="/#call-section" data-i18n="nav.calls">فراخوان</a>
+          <a href="/#about" data-i18n="nav.about">درباره</a>
+        </div>
+      </nav>
+    </div>
+    <div class="langbar" role="region" aria-label="نوار زبان">
+      <div class="container langbar__row" role="group" aria-label="زبان">
+        <button class="chip" data-lang="fa" aria-pressed="true">فارسی</button>
+        <button class="chip" data-lang="fr" aria-pressed="false">Français</button>
+        <button class="chip" data-lang="en" aria-pressed="false">English</button>
+        <button class="chip" data-lang="de" aria-pressed="false">Deutsch</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container bio">
+    <!-- هدر بیوگرافی -->
+    <section class="bio__header">
+      <div class="bio__photo">
+        <img src="/images/hadis.jpg" alt="حدیث نجفی">
+      </div>
+      <div>
+        <div class="bio__title">
+          <span id="personName">حدیث نجفی</span>
+          <a class="backlink" href="/martyrs.html" id="backBtn" data-i18n="bio.actions.back.martyrs">بازگشت به فهرست شهدا</a>
+        </div>
+        <p class="bio__meta" id="personMeta">فعال جنبش زن، زندگی، آزادی، کشته‌شده در اعتراضات ۱۴۰۱</p>
+        <div class="infobox" id="infoboxTable"></div>
+      </div>
+    </section>
+
+    <!-- محتوای بیوگرافی -->
+    <section class="bio__content">
+      <div class="bio__text" id="bioText"></div>
+
+      <aside class="bio__side">
+        <div class="card">
+          <h3 data-i18n="bio.actions.title">اقدامات</h3>
+          <div class="share">
+            <a class="btn" id="shareBtn" data-i18n="bio.actions.share">اشتراک‌گذاری</a>
+            <a class="btn btn--secondary" href="/martyrs.html" data-i18n="bio.actions.back.martyrs">بازگشت به فهرست شهدا</a>
+          </div>
+        </div>
+        <div class="card callout" id="calloutBox" aria-live="polite">
+          <div class="callout__title">🕊️ <span data-i18n="callout.title">فراخوان: حمایت از حدیث نجفی و جنبش زن، زندگی، آزادی</span></div>
+          <div class="callout__meta">
+            <div class="statline"><span class="statdot"></span><span data-i18n="callout.counter.label">آرای ثبت‌شده (این دستگاه):</span>&nbsp;<strong id="voteCount">0</strong></div>
+            <button class="btn" id="btnVote" type="button" data-i18n="callout.vote">حمایت</button>
+          </div>
+          <div class="call-actions">
+            <a class="btn" id="btnOpenPetition" target="_blank" rel="noopener" data-i18n="callout.open">نمایش PDF فراخوان</a>
+            <a class="btn" id="btnDownloadPetition" download data-i18n="callout.download">دانلود</a>
+          </div>
+          <p class="small-note" data-i18n="callout.note">رأی/حمایت شما محلی ذخیره می‌شود و در آمار سایت نمایش داده می‌شود.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- نظرات -->
+    <section class="comments">
+      <h2 data-i18n="comments.title">نظرات شما</h2>
+      <form class="comment__form card" id="commentForm" novalidate>
+        <input class="input" id="cName" type="text" placeholder="نام (اختیاری)" data-i18n-placeholder="comments.name">
+        <input class="input" id="cCity" type="text" placeholder="شهر (اختیاری)" data-i18n-placeholder="comments.city">
+        <textarea class="textarea" id="cText" placeholder="نظر شما…" data-i18n-placeholder="comments.text" required></textarea>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button class="btn" type="submit" data-i18n="comments.submit">ارسال نظر</button>
+          <button class="btn btn--secondary" type="button" id="clearComments" data-i18n="comments.clear">پاک کردن نظرات (این دستگاه)</button>
+        </div>
+        <div class="muted" id="cMsg"></div>
+      </form>
+      <div id="commentsList"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__row">
+      <div><strong data-i18n="footer.authorLabel">نویسنده</strong>: ربابه <span class="sep">•</span> <strong data-i18n="footer.dateLabel">تاریخ</strong>: ۱۴۰۴-۰۶-۰۸</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+      const cfg = window.AppConfig || { defaultLang: "fa" };
+      const i18n = window.i18n || {};
+      const langLS = "mj.lang";
+      let lang = localStorage.getItem(langLS) || cfg.defaultLang;
+
+      // چندزبانه کردن
+      const overlay = {
+        fa: {
+          "bio.biography": "زندگی‌نامه",
+          "bio.protests": "اعتراضات ۱۴۰۱",
+          "bio.legacy": "میراث",
+          "bio.actions.title": "اقدامات",
+          "bio.actions.share": "اشتراک‌گذاری",
+          "bio.actions.back.martyrs": "بازگشت به فهرست شهدا",
+          "callout.title": "فراخوان: حمایت از حدیث نجفی و جنبش زن، زندگی، آزادی",
+          "callout.vote": "حمایت",
+          "callout.counter.label": "آرای ثبت‌شده (این دستگاه):",
+          "callout.open": "نمایش PDF فراخوان",
+          "callout.download": "دانلود",
+          "callout.note": "رأی/حمایت شما محلی ذخیره می‌شود و در آمار سایت نمایش داده می‌شود.",
+          "comments.title": "نظرات شما",
+          "comments.name": "نام (اختیاری)",
+          "comments.city": "شهر (اختیاری)",
+          "comments.text": "نظر شما…",
+          "comments.submit": "ارسال نظر",
+          "comments.clear": "پاک کردن نظرات (این دستگاه)",
+          "nav.home": "خانه",
+          "nav.martyrs": "شهدا",
+          "nav.prisoners": "زندانیان",
+          "nav.calls": "فراخوان",
+          "nav.about": "درباره",
+          "footer.authorLabel": "نویسنده",
+          "footer.dateLabel": "تاریخ"
+        },
+        fr: {
+          "bio.biography": "Biographie",
+          "bio.protests": "Protestations de 2022",
+          "bio.legacy": "Héritage",
+          "bio.actions.title": "Actions",
+          "bio.actions.share": "Partager",
+          "bio.actions.back.martyrs": "Retour à la liste des martyrs",
+          "callout.title": "APPEL: Soutien à Hadis Najafi & Femme, Vie, Liberté",
+          "callout.vote": "Soutenir",
+          "callout.counter.label": "Votes enregistrés (cet appareil) :",
+          "callout.open": "Ouvrir l’appel (PDF)",
+          "callout.download": "Télécharger",
+          "callout.note": "Votre soutien est stocké localement et reflété dans les statistiques.",
+          "comments.title": "Commentaires",
+          "comments.name": "Nom (optionnel)",
+          "comments.city": "Ville (optionnel)",
+          "comments.text": "Votre message…",
+          "comments.submit": "Envoyer",
+          "comments.clear": "Effacer les commentaires (cet appareil)",
+          "nav.home": "Accueil",
+          "nav.martyrs": "Martyrs",
+          "nav.prisoners": "Prisonniers",
+          "nav.calls": "Appel",
+          "nav.about": "À propos",
+          "footer.authorLabel": "Auteur",
+          "footer.dateLabel": "Date"
+        },
+        en: {
+          "bio.biography": "Biography",
+          "bio.protests": "2022 Protests",
+          "bio.legacy": "Legacy",
+          "bio.actions.title": "Actions",
+          "bio.actions.share": "Share",
+          "bio.actions.back.martyrs": "Back to Martyrs",
+          "callout.title": "CALL: Support Hadis Najafi & Women, Life, Freedom",
+          "callout.vote": "Support",
+          "callout.counter.label": "Votes recorded (this device):",
+          "callout.open": "Open Call PDF",
+          "callout.download": "Download",
+          "callout.note": "Your support is stored locally and reflected in site stats.",
+          "comments.title": "Comments",
+          "comments.name": "Name (optional)",
+          "comments.city": "City (optional)",
+          "comments.text": "Your message…",
+          "comments.submit": "Submit",
+          "comments.clear": "Clear comments (this device)",
+          "nav.home": "Home",
+          "nav.martyrs": "Martyrs",
+          "nav.prisoners": "Prisoners",
+          "nav.calls": "Call",
+          "nav.about": "About",
+          "footer.authorLabel": "Author",
+          "footer.dateLabel": "Date"
+        },
+        de: {
+          "bio.biography": "Biografie",
+          "bio.protests": "Proteste 2022",
+          "bio.legacy": "Vermächtnis",
+          "bio.actions.title": "Aktionen",
+          "bio.actions.share": "Teilen",
+          "bio.actions.back.martyrs": "Zurück zur Liste der Märtyrer",
+          "callout.title": "AUFRUF: Unterstützung für Hadis Najafi & Frau, Leben, Freiheit",
+          "callout.vote": "Unterstützen",
+          "callout.counter.label": "Erfasste Stimmen (dieses Gerät):",
+          "callout.open": "Aufruf-PDF öffnen",
+          "callout.download": "Herunterladen",
+          "callout.note": "Ihre Unterstützung wird lokal gespeichert und in den Statistiken angezeigt.",
+          "comments.title": "Kommentare",
+          "comments.name": "Name (optional)",
+          "comments.city": "Stadt (optional)",
+          "comments.text": "Ihre Nachricht…",
+          "comments.submit": "Senden",
+          "comments.clear": "Kommentare löschen (dieses Gerät)",
+          "nav.home": "Startseite",
+          "nav.martyrs": "Märtyrer",
+          "nav.prisoners": "Gefangene",
+          "nav.calls": "Aufruf",
+          "nav.about": "Über uns",
+          "footer.authorLabel": "Autor",
+          "footer.dateLabel": "Datum"
+        }
+      };
+      Object.keys(overlay).forEach(k => { i18n[k] = Object.assign({}, i18n[k] || {}, overlay[k]); });
+
+      function t(k) {
+        const d = i18n[lang] || i18n[cfg.defaultLang] || {};
+        return d[k] || k;
+      }
+
+      function renderI18n() {
+        $$("[data-i18n]").forEach(el => el.textContent = t(el.getAttribute("data-i18n")));
+        $$("[data-i18n-placeholder]").forEach(el => el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder"))));
+      }
+
+      // داده‌های بیوگرافی
+      const person = {
+        id: "hadis-najafi",
+        type: "martyr",
+        photo: "/images/hadis.jpg",
+        petitionPdf: "/files/hadis-freedom.pdf",
+        name: {
+          fa: "حدیث نجفی",
+          fr: "Hadis Najafi",
+          en: "Hadis Najafi",
+          de: "Hadis Najafi"
+        },
+        meta: {
+          fa: "فعال جنبش زن، زندگی، آزادی، کشته‌شده در اعتراضات ۱۴۰۱",
+          fr: "Activiste du mouvement Femme, Vie, Liberté, tuée lors des manifestations de 2022",
+          en: "Women, Life, Freedom activist, killed in the 2022 protests",
+          de: "Aktivistin der Bewegung Frau, Leben, Freiheit, getötet bei den Protesten 2022"
+        },
+        infobox: {
+          fa: [
+            { key: "نام", value: "حدیث نجفی" },
+            { key: "تاریخ تولد", value: "۱۵ دی ۱۳۷۸ (۵ ژانویه ۲۰۰۰)" },
+            { key: "محل تولد", value: "کرج، ایران" },
+            { key: "شغل", value: "صندوقدار رستوران" },
+            { key: "قومیت", value: "آذربایجانی" },
+            { key: "تاریخ شهادت", value: "۳۰ شهریور ۱۴۰۱ (۲۱ سپتامبر ۲۰۲۲)" },
+            { key: "محل شهادت", value: "بلوار ارم، مهرشهر، کرج" },
+            { key: "علت شهادت", value: "اصابت حداقل شش گلوله به صورت، گردن و سینه" },
+            { key: "آخرین به‌روزرسانی", value: "شهریور ۱۴۰۴ (سپتامبر ۲۰۲۵)" }
+          ],
+          fr: [
+            { key: "Nom", value: "Hadis Najafi" },
+            { key: "Naissance", value: "5 janvier 2000" },
+            { key: "Lieu de naissance", value: "Karaj, Iran" },
+            { key: "Profession", value: "Caissière de restaurant" },
+            { key: "Ethnicité", value: "Azerbaïdjanaise" },
+            { key: "Date de décès", value: "21 septembre 2022" },
+            { key: "Lieu de décès", value: "Boulevard Eram, Mehrshahr, Karaj" },
+            { key: "Cause du décès", value: "Au moins six balles dans le visage, le cou et la poitrine" },
+            { key: "Dernière mise à jour", value: "Septembre 2025" }
+          ],
+          en: [
+            { key: "Name", value: "Hadis Najafi" },
+            { key: "Born", value: "5 January 2000" },
+            { key: "Birthplace", value: "Karaj, Iran" },
+            { key: "Occupation", value: "Restaurant cashier" },
+            { key: "Ethnicity", value: "Azerbaijani" },
+            { key: "Date of Death", value: "21 September 2022" },
+            { key: "Place of Death", value: "Eram Boulevard, Mehrshahr, Karaj" },
+            { key: "Cause of Death", value: "At least six gunshots to the face, neck, and chest" },
+            { key: "Last Update", value: "September 2025" }
+          ],
+          de: [
+            { key: "Name", value: "Hadis Najafi" },
+            { key: "Geboren", value: "5. Januar 2000" },
+            { key: "Geburtsort", value: "Karaj, Iran" },
+            { key: "Beruf", value: "Restaurantkassiererin" },
+            { key: "Ethnizität", value: "Aserbaidschanisch" },
+            { key: "Todestag", value: "21. September 2022" },
+            { key: "Todesort", value: "Eram-Boulevard, Mehrshahr, Karaj" },
+            { key: "Todesursache", value: "Mindestens sechs Schüsse in Gesicht, Hals und Brust" },
+            { key: "Letzte Aktualisierung", value: "September 2025" }
+          ]
+        },
+        content: {
+          fa: {
+            biography: [
+              "حدیث نجفی در ۱۵ دی ۱۳۷۸ (۵ ژانویه ۲۰۰۰) در کرج متولد شد. او چهارمین فرزند از پنج فرزند یک خانواده آذربایجانی بود، با سه خواهر بزرگ‌تر و یک برادر کوچک‌تر. حدیث دیپلم طراحی مد داشت و به‌عنوان صندوقدار در رستورانی در مهرشهر کرج کار می‌کرد.",
+              "او به دلیل حضور پررنگ در تیک‌تاک و اینستاگرام، با ویدئوهای رقص و لب‌خوانی، شهرت داشت و دنبال‌کنندگان زیادی جذب کرده بود. حدیث با روحیه شاد و انرژی مثبتش شناخته می‌شد."
+            ],
+            protests: [
+              "در ۳۰ شهریور ۱۴۰۱ (۲۱ سپتامبر ۲۰۲۲)، حدیث به اعتراضات سراسری پس از مرگ مهسا امینی به دلیل نقض قانون حجاب پیوست. حدود ساعت ۸ شب در بلوار ارم مهرشهر، توسط نیروهای امنیتی با حداقل شش گلوله به صورت، گردن و سینه کشته شد.",
+              "شاهدان عینی گزارش دادند که او زنده به بیمارستان قائم منتقل شد، اما از درمان محروم ماند و جان باخت. پیکر او در ۱ مهر ۱۴۰۱ به‌صورت مخفیانه در بهشت سکینه دفن شد و خانواده‌اش از برگزاری مراسم عمومی منع شدند."
+            ],
+            legacy: [
+              "مرگ حدیث موج گسترده‌ای از خشم عمومی و همبستگی ایجاد کرد. گواهی فوت او، که توسط عفو بین‌الملل و بی‌بی‌سی فارسی تأیید شد، استفاده از تجهیزات نظامی را به‌عنوان علت مرگ ذکر کرد. خانواده‌اش تحت فشار قرار گرفتند تا مرگ او را به حمله قلبی یا ترس از گلوله نسبت دهند.",
+              "خواهرش، شیرین نجفی، داستان او را منتشر کرد و حدیث به نمادی از مقاومت در برابر سیاست‌های سرکوبگرانه رژیم تبدیل شد. حساب‌های او در شبکه‌های اجتماعی به یادبود جنبش زن، زندگی، آزادی تبدیل شدند."
+            ]
+          },
+          fr: {
+            biography: [
+              "Hadis Najafi est née le 5 janvier 2000 à Karaj, dans une famille d’origine azerbaïdjanaise. Quatrième de cinq enfants, avec trois sœurs aînées et un frère cadet, elle était diplômée en design de mode et travaillait comme caissière dans un restaurant à Mehrshahr, Karaj.",
+              "Connue pour sa présence dynamique sur TikTok et Instagram, elle partageait des vidéos de danse et de lip-sync, attirant un grand nombre de followers. Hadis était reconnue pour son esprit joyeux et son énergie positive."
+            ],
+            protests: [
+              "Le 21 septembre 2022, Hadis a rejoint les manifestations nationales déclenchées par la mort de Mahsa Amini pour violation de la loi sur le hijab. Vers 20 heures, sur le boulevard Eram à Mehrshahr, elle a été tuée par les forces de sécurité, touchée par au moins six balles au visage, au cou et à la poitrine.",
+              "Des témoins ont rapporté qu’elle était encore vivante lorsqu’elle a été transportée à l’hôpital Ghaem, mais elle n’a pas reçu de soins et est décédée. Son corps a été secrètement enterré au cimetière Behesht-e-Sakineh le 23 septembre 2022, sous la pression des autorités qui ont interdit un enterrement public."
+            ],
+            legacy: [
+              "La mort de Hadis a suscité une vague d’indignation publique et de solidarité. Son certificat de décès, vérifié par Amnesty International et BBC Persian, cite l’utilisation d’équipements militaires comme cause de décès. Sa famille a été intimidée pour attribuer sa mort à une crise cardiaque ou à la peur des balles.",
+              "Sa sœur, Shiirin Najafi, a partagé son histoire, faisant de Hadis un symbole de résistance contre les politiques oppressives du régime. Ses comptes sur les réseaux sociaux sont devenus des mémoriaux pour le mouvement Femme, Vie, Liberté."
+            ]
+          },
+          en: {
+            biography: [
+              "Hadis Najafi was born on 5 January 2000 in Karaj, to an Azerbaijani family. The fourth of five children, with three older sisters and a younger brother, she held a fashion design diploma and worked as a cashier at a restaurant in Mehrshahr, Karaj.",
+              "Known for her vibrant presence on TikTok and Instagram, she shared dance and lip-sync videos, gaining a large following. Hadis was recognized for her cheerful spirit and positive energy."
+            ],
+            protests: [
+              "On 21 September 2022, Hadis joined the nationwide protests following Mahsa Amini’s death over a hijab law violation. Around 8 p.m. on Eram Boulevard in Mehrshahr, she was killed by security forces, sustaining at least six gunshots to her face, neck, and chest.",
+              "Eyewitnesses reported she was alive when taken to Ghaem Hospital but was denied treatment and died. Her body was secretly buried at Behesht-e-Sakineh cemetery on 23 September 2022, with her family barred from holding a public funeral."
+            ],
+            legacy: [
+              "Hadis’s death sparked widespread public outrage and solidarity. Her death certificate, verified by Amnesty International and BBC Persian, cited military equipment as the cause of death. Her family was pressured to attribute her death to a heart attack or fear of bullets.",
+              "Her sister, Shiirin Najafi, shared her story, making Hadis a symbol of resistance against the regime’s oppressive policies. Her social media accounts became memorials for the Women, Life, Freedom movement."
+            ]
+          },
+          de: {
+            biography: [
+              "Hadis Najafi wurde am 5. Januar 2000 in Karaj in einer aserbaidschanischen Familie geboren. Als viertes von fünf Kindern, mit drei älteren Schwestern und einem jüngeren Bruder, hatte sie ein Diplom in Modedesign und arbeitete als Kassiererin in einem Restaurant in Mehrshahr, Karaj.",
+              "Bekannt für ihre lebhafte Präsenz auf TikTok und Instagram, teilte sie Tanz- und Lip-Sync-Videos, die viele Follower anzogen. Hadis war für ihren fröhlichen Geist und ihre positive Energie bekannt."
+            ],
+            protests: [
+              "Am 21. September 2022 schloss sich Hadis den landesweiten Protesten an, die durch den Tod von Mahsa Amini wegen eines Verstoßes gegen das Kopftuchgesetz ausgelöst wurden. Gegen 20 Uhr auf dem Eram-Boulevard in Mehrshahr wurde sie von Sicherheitskräften getötet, mit mindestens sechs Schüssen in Gesicht, Hals und Brust.",
+              "Augenzeugen berichteten, dass sie lebend ins Ghaem-Krankenhaus gebracht wurde, aber keine Behandlung erhielt und starb. Ihr Körper wurde am 23. September 2022 heimlich auf dem Behesht-e-Sakineh-Friedhof beigesetzt, wobei ihrer Familie ein öffentliches Begräbnis verboten wurde."
+            ],
+            legacy: [
+              "Hadis’ Tod löste breite öffentliche Empörung und Solidarität aus. Ihr Totenschein, verifiziert von Amnesty International und BBC Persian, nannte militärische Ausrüstung als Todesursache. Ihre Familie wurde unter Druck gesetzt, ihren Tod einer Herzattacke oder Angst vor Kugeln zuzuschreiben.",
+              "Ihre Schwester, Shiirin Najafi, verbreitete ihre Geschichte, wodurch Hadis zum Symbol des Widerstands gegen die repressiven Politiken des Regimes wurde. Ihre Social-Media-Konten wurden zu Gedenkstätten für die Bewegung Frau, Leben, Freiheit."
+            ]
+          }
+        }
+      };
+
+      function renderAll() {
+        renderI18n();
+        const name = person.name[lang] || person.name[cfg.defaultLang];
+        const meta = person.meta[lang] || person.meta[cfg.defaultLang];
+        const infobox = person.infobox[lang] || person.infobox[cfg.defaultLang];
+        const content = person.content[lang] || person.content[cfg.defaultLang];
+
+        $("#personName").textContent = name;
+        $("#personMeta").textContent = meta;
+
+        // اینفوباکس
+        const infoboxTable = $("#infoboxTable");
+        infoboxTable.innerHTML = `<table>${infobox.map(item => `<tr><th>${item.key}</th><td>${item.value}</td></tr>`).join("")}</table>`;
+
+        // متن
+        const bioText = $("#bioText");
+        bioText.innerHTML = `
+          <h2 data-i18n="bio.biography">${t("bio.biography")}</h2>
+          ${content.biography.map(p => `<p>${p}</p>`).join("")}
+          <h2 data-i18n="bio.protests">${t("bio.protests")}</h2>
+          ${content.protests.map(p => `<p>${p}</p>`).join("")}
+          <h2 data-i18n="bio.legacy">${t("bio.legacy")}</h2>
+          ${content.legacy.map(p => `<p>${p}</p>`).join("")}
+        `;
+
+        // لینک‌های PDF
+        const pdf = person.petitionPdf || location.href;
+        $("#btnOpenPetition").href = pdf;
+        $("#btnDownloadPetition").href = pdf;
+
+        // وضعیت ظاهری دکمه‌های زبان
+        $$(".chip").forEach(c => c.setAttribute("aria-pressed", c.getAttribute("data-lang") === lang ? "true" : "false"));
+      }
+
+      // رندر اولیه
+      renderAll();
+
+      // دکمه بازگشت
+      $("#backBtn")?.addEventListener("click", (e) => {
+        if (history.length > 1) {
+          e.preventDefault();
+          history.back();
+        }
+      });
+
+      // اشتراک‌گذاری
+      $("#shareBtn")?.addEventListener("click", async () => {
+        const url = location.href;
+        const title = person.name[lang] || person.name[cfg.defaultLang];
+        const text = person.meta[lang] || person.meta[cfg.defaultLang] || "";
+        if (navigator.share) {
+          try { await navigator.share({ title, text, url }); } catch (e) {}
+        } else {
+          try { await navigator.clipboard.writeText(url); alert(t("bio.actions.share") + " کپی شد!"); } catch (e) {}
+        }
+      });
+
+      // شمارشگر آرای فراخوان
+      const LS = "stats:hadis-najafi";
+      const voteCountEl = $("#voteCount");
+      function getVotes() { return +localStorage.getItem(LS) || 0; }
+      function setVotes(n) { localStorage.setItem(LS, n); voteCountEl.textContent = n; }
+      setVotes(getVotes());
+      $("#btnVote")?.addEventListener("click", () => {
+        const n = getVotes() + 1;
+        setVotes(n);
+        const btn = $("#btnVote");
+        btn.textContent = t("callout.vote") + " ✓";
+        btn.disabled = true;
+      });
+
+      // نظرات
+      if (window.Comments && typeof window.Comments.create === "function") {
+        const cm = window.Comments.create("comments:hadis-najafi");
+        cm.mount({
+          listEl: $("#commentsList"),
+          formEl: $("#commentForm"),
+          nameEl: $("#cName"),
+          cityEl: $("#cCity"),
+          textEl: $("#cText"),
+          msgEl: $("#cMsg"),
+          clearEl: $("#clearComments")
+        });
+      }
+
+      // منوی موبایل
+      const navToggle = $("#navToggle"), navMenu = $("#navMenu");
+      navToggle?.addEventListener("click", () => {
+        const open = navMenu.classList.toggle("is-open");
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      // تغییر زبان
+      $$(".langbar .chip").forEach(ch => {
+        ch.addEventListener("click", () => {
+          localStorage.setItem(langLS, ch.getAttribute("data-lang"));
+          lang = localStorage.getItem(langLS) || cfg.defaultLang;
+          document.documentElement.setAttribute("lang", lang);
+          document.documentElement.setAttribute("dir", lang === "fa" ? "rtl" : "ltr");
+          renderAll();
+        });
+      });
+
+      window.addEventListener("storage", e => {
+        if (e.key === langLS) {
+          lang = localStorage.getItem(langLS) || cfg.defaultLang;
+          document.documentElement.setAttribute("lang", lang);
+          document.documentElement.setAttribute("dir", lang === "fa" ? "rtl" : "ltr");
+          renderAll();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
