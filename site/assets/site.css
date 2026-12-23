@@ -494,3 +494,28 @@ html.lite .memband{background-image:none}
 .calgrid .mbox .wk,.calgrid .mbox .days{max-width:460px}
 .alist li:target{background:var(--amber-soft);border-radius:8px}
 @media (max-width:860px){.hero2 figcaption{position:static;max-width:none;margin-top:8px;background:none;padding:0;text-align:center}}
+/* photo backgrounds supplied by the site owner (illustrations, no real faces) */
+.hero2{background:linear-gradient(90deg,var(--paper) 0%,color-mix(in srgb,var(--paper) 90%,transparent) 36%,color-mix(in srgb,var(--paper) 25%,transparent) 66%,transparent 100%),url(../images/design-hero-ltr.webp) right center/cover no-repeat}
+html[dir=rtl] .hero2{background:linear-gradient(270deg,var(--paper) 0%,color-mix(in srgb,var(--paper) 90%,transparent) 36%,color-mix(in srgb,var(--paper) 25%,transparent) 66%,transparent 100%),url(../images/design-hero-rtl.webp) left center/cover no-repeat}
+.hero2 .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:clamp(420px,42vw,620px)}
+.hero2 figure svg{display:none}
+.hero2 figure{align-self:end}
+.hero2 figcaption{position:static;margin-inline-start:auto;width:max-content;max-width:26ch;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(2px)}
+@media (max-width:860px){
+  .hero2,html[dir=rtl] .hero2{background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 10%,transparent) 0%,color-mix(in srgb,var(--paper) 55%,transparent) 30%,var(--paper) 52%),url(../images/design-hero-ltr.webp) 80% top/100% auto no-repeat,var(--paper)}
+  html[dir=rtl] .hero2{background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 10%,transparent) 0%,color-mix(in srgb,var(--paper) 55%,transparent) 30%,var(--paper) 52%),url(../images/design-hero-rtl.webp) 20% top/100% auto no-repeat,var(--paper)}
+  .hero2 .wrap{padding-block-start:34vw;min-height:0;grid-template-columns:1fr}
+  .hero2 figcaption{width:auto}
+  .hero2 figure{order:2;margin:0}
+  .hero2 figcaption{text-align:start;margin:0}
+}
+.memband{--bgimg:url(../images/design-memorial.webp)!important;background-position:center}
+.zh{min-height:112px;background-size:cover!important;background-position:center!important}
+.z-red .zh{background:linear-gradient(135deg,rgba(163,32,43,.93),rgba(125,23,32,.72)),url(../images/design-zone-breaking.webp)}
+.z-slate .zh{background:linear-gradient(135deg,rgba(47,74,99,.93),rgba(34,56,77,.72)),url(../images/design-zone-cases.webp)}
+.zh h2,.zh p{text-shadow:0 1px 2px rgba(0,0,0,.35)}
+html.lite .hero2,html.lite html[dir=rtl] .hero2{background:var(--paper)}
+html.lite .hero2{background:var(--paper)!important}
+html.lite .zh{background-image:none!important}
+html.lite .z-red .zh{background:var(--red)!important}html.lite .z-slate .zh{background:var(--slate)!important}
+html.lite .memband{--bgimg:none!important}
