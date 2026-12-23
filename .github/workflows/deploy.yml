@@ -26,6 +26,7 @@ jobs:
           BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
+          TOKEN="$(printf '%s' "$NEOCITIES_API_TOKEN" | tr -d '[:space:]')"
           if [ -z "${BEFORE:-}" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
             echo "No previous commit to compare; nothing uploaded."
             exit 0
@@ -34,7 +35,7 @@ jobs:
           count=0
           while IFS= read -r -d '' f; do
             rel="${f#site/}"
-            curl -sS --fail-with-body -H "Authorization: Bearer $NEOCITIES_API_TOKEN" \
+            curl -sS --fail-with-body -H "Authorization: Bearer $TOKEN" \
               -F "${rel}=@${f}" https://neocities.org/api/upload > /dev/null
             echo "uploaded: $rel"
             count=$((count+1))
