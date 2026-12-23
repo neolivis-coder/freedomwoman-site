@@ -543,3 +543,20 @@ html.lite .memband{--bgimg:none!important}
 .brand b{font-weight:900}
 .fig strong,.days,.alist time,.ticker .today{font-variant-numeric:tabular-nums}
 bdi,.alt span[dir=ltr]{unicode-bidi:isolate}
+/* stats page */
+.stats.sp{border-radius:16px;margin-block:22px}
+.stats.sp .wrap{padding-inline:clamp(12px,2vw,24px)}
+.stats.sp .sh{flex-direction:row;justify-content:flex-start}
+.chart{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,26px);box-shadow:var(--shadow)}
+.chart figcaption{font-size:19px;margin-block-end:10px}
+.chart svg{width:100%;max-width:760px;height:auto;display:block}
+.chart .cl{font-size:15px;fill:var(--mute);font-family:var(--text)}
+.chart .cv{font-size:18px;font-weight:800;fill:var(--ink);font-family:var(--text)}
+.chart .cb{fill:var(--red)}
+.chart g+g .cb{fill:var(--slate)}
+html[dir=rtl] .chart svg{direction:ltr}
+.minlab{display:inline-block;background:#f3c77a;color:#2a1b19;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:800}
+.center{text-align:center}
+.more.light{color:#f3c77a}
+.card h3,.ulist .t,.crow b,.case h2{overflow-wrap:anywhere;hyphens:auto}
+.fig bdi,.fig small a{display:inline-block;direction:ltr;unicode-bidi:isolate}

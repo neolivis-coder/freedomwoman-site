@@ -384,3 +384,13 @@
   const calgrid = $(".calgrid");
   if (calgrid && !homeGrid) { const box = document.createElement("section"); box.className = "mgrid mbox"; box.dataset.kind = "anniv"; calgrid.prepend(box); buildMonth(box, ""); }
 }
+/* menu: add the "figures" page next to the calendar on every page */
+{
+  const nav = document.getElementById("nav");
+  const lang = document.body.dataset.lang;
+  const L = { fa: "آمار", ar: "الإحصاءات", en: "Figures", fr: "Chiffres", de: "Zahlen" }[lang];
+  const cal = nav && [...nav.querySelectorAll("a")].find((a) => /(^|\/)calendar\.html$/.test(a.getAttribute("href")));
+  if (L && cal && ![...nav.querySelectorAll("a")].some((a) => /stats\.html$/.test(a.getAttribute("href")))) {
+    const a = document.createElement("a"); a.href = cal.getAttribute("href").replace(/calendar\.html$/, "stats.html"); a.textContent = L; cal.after(a);
+  }
+}
