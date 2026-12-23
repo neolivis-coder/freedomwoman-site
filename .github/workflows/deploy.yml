@@ -1,0 +1,42 @@
+name: Deploy to Neocities
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: neocities-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - name: Upload changed files
+        env:
+          NEOCITIES_API_TOKEN: ${{ secrets.NEOCITIES_API_TOKEN }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BEFORE:-}" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
+            echo "No previous commit to compare; nothing uploaded."
+            exit 0
+          fi
+          git diff --name-only --diff-filter=AMR -z "$BEFORE" "$GITHUB_SHA" -- site/ > changed.txt
+          count=0
+          while IFS= read -r -d '' f; do
+            rel="${f#site/}"
+            curl -sS --fail-with-body -H "Authorization: Bearer $NEOCITIES_API_TOKEN" \
+              -F "${rel}=@${f}" https://neocities.org/api/upload > /dev/null
+            echo "uploaded: $rel"
+            count=$((count+1))
+          done < changed.txt
+          echo "Total uploaded: $count"
