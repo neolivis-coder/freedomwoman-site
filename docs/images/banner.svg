@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" role="img" aria-labelledby="title desc">
+  <title id="title">Woman, Life, Freedom — زن، زندگی، آزادی</title>
+  <desc id="desc">A quiet typographic banner with a single candle flame and flowing lines, in warm paper, deep burgundy and amber.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f3ec"/>
+      <stop offset="0.62" stop-color="#f1e6e2"/>
+      <stop offset="1" stop-color="#e9d8d2"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e8c27a" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="#e8c27a" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#e8c27a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="520" fill="url(#paper)"/>
+  <g fill="none" stroke="#7a2231" stroke-linecap="round">
+    <path d="M-40 430 C 320 350, 560 470, 920 385 S 1420 300, 1660 350" stroke-width="3" opacity="0.35"/>
+    <path d="M-40 465 C 340 390, 620 500, 980 420 S 1440 340, 1660 390" stroke-width="2" opacity="0.22"/>
+    <path d="M-40 395 C 300 320, 540 430, 880 350 S 1400 265, 1660 310" stroke-width="2" opacity="0.18"/>
+  </g>
+  <circle cx="1335" cy="205" r="150" fill="url(#glow)"/>
+  <g>
+    <path d="M1335 118 C 1308 160, 1306 190, 1335 222 C 1364 190, 1362 160, 1335 118 Z" fill="#e8c27a"/>
+    <path d="M1335 155 C 1322 178, 1321 196, 1335 212 C 1349 196, 1348 178, 1335 155 Z" fill="#fff3d6"/>
+    <rect x="1329" y="222" width="12" height="92" rx="4" fill="#7a2231"/>
+    <path d="M1288 330 H1382" stroke="#7a2231" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="540" y="185" text-anchor="middle" direction="rtl" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-weight="700" fill="#6e1e2a">زن · زندگی · آزادی</text>
+  <text x="114" y="262" font-family="Georgia, 'Times New Roman', serif" font-size="44" letter-spacing="10" fill="#1f1a19">WOMAN · LIFE · FREEDOM</text>
+  <text x="116" y="325" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#6b625d">News, memory and human rights cases from Iran</text>
+  <text x="116" y="392" font-family="Georgia, 'Times New Roman', serif" font-size="25" fill="#6e1e2a">Robabeh Kamali Ardakani &amp; Morteza Delavar</text>
+  <text x="116" y="430" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="4" fill="#6b625d">فارسی · العربية · ENGLISH · FRANÇAIS · DEUTSCH</text>
+</svg>
