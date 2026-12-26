@@ -1,0 +1,44 @@
+{
+  "updated": "2026-12-26",
+  "home": ["exec-2026-hrana", "exec-protest-2026", "death-row-protest", "killed-2025-26"],
+  "memorial": ["exec-protest-2026", "death-row-protest", "killed-2025-26", "women-2026", "killed-2022"],
+  "sections": [
+    {"title": {"fa": "اعدام‌ها", "ar": "الإعدامات", "en": "Executions", "fr": "Exécutions", "de": "Hinrichtungen"},
+     "figures": ["exec-2026-hrana", "exec-2026-un", "exec-2026-ihrngo", "exec-azar-1405", "exec-nov-2026", "exec-protest-2026"], "chart": true},
+    {"title": {"fa": "احکام اعدام و بازداشت‌ها", "ar": "أحكام الإعدام والاعتقالات", "en": "Death sentences and arrests", "fr": "Condamnations à mort et arrestations", "de": "Todesurteile und Festnahmen"},
+     "figures": ["death-row-protest", "sentences-2026", "arrests-2026"]},
+    {"title": {"fa": "کشته‌شدگان اعتراضات", "ar": "ضحايا الاحتجاجات", "en": "Deaths in the protests", "fr": "Morts lors des manifestations", "de": "Todesopfer bei Protesten"},
+     "figures": ["killed-2025-26", "women-2026", "killed-2022"]}
+  ],
+  "chart": [
+    {"id": "exec-2026-ihrngo", "name": "IHRNGO"},
+    {"id": "exec-2026-un", "name": "UN OHCHR"},
+    {"id": "exec-2026-hrana", "name": "HRANA"}
+  ],
+  "figures": {
+    "exec-2026-hrana": {"value": 1303, "period": "2026-01-01 – 2026-12-20", "source": "HRANA — 25 Dec 2026", "url": "https://www.en-hrana.org/annual-statistical-report-of-human-rights-conditions-in-iran-2026/",
+      "text": {"fa": "اعدام ثبت‌شده در سال ۲۰۲۶، به گزارش هرانا (نسخهٔ مقدماتی)", "ar": "عملية إعدام موثّقة في 2026، وفق هرانا (نسخة أولية)", "en": "executions documented in 2026, according to HRANA (preliminary report)", "fr": "exécutions recensées en 2026, selon HRANA (rapport préliminaire)", "de": "dokumentierte Hinrichtungen im Jahr 2026, laut HRANA (vorläufiger Bericht)"}},
+    "exec-2026-un": {"value": 770, "period": "2026-01-01 – 2026-12-08", "source": "Center for Human Rights in Iran — 10 Dec 2026 (UN High Commissioner, 8 Dec)", "url": "https://iranhumanrights.org/2026/12/un-human-rights-chief-warns-of-escalating-repression-and-surge-in-executions-in-iran/",
+      "text": {"fa": "اعدام دست‌کم از ابتدای ۲۰۲۶ تا ۸ دسامبر، به گفتهٔ کمیسر عالی حقوق بشر سازمان ملل", "ar": "حالة إعدام على الأقل منذ بداية 2026 حتى 8 ديسمبر، وفق المفوض السامي لحقوق الإنسان", "en": "executions at least from 1 January to 8 December 2026, according to the UN High Commissioner for Human Rights", "fr": "exécutions au moins du 1er janvier au 8 décembre 2026, selon le Haut-Commissaire de l’ONU aux droits de l’homme", "de": "Hinrichtungen mindestens vom 1. Januar bis 8. Dezember 2026, laut UN-Hochkommissar für Menschenrechte"}},
+    "exec-2026-ihrngo": {"value": 747, "period": "2026-01 – 2026-11", "source": "IHRNGO — 4 Dec 2026", "url": "https://iranhr.net/en/articles/9235/",
+      "text": {"fa": "اعدام دست‌کم در ۱۱ ماه نخست ۲۰۲۶، از جمله ۲۵ زن", "ar": "حالة إعدام على الأقل في الأشهر الـ11 الأولى من 2026، بينها 25 امرأة", "en": "executions at least in the first 11 months of 2026, including 25 women", "fr": "exécutions au moins sur les 11 premiers mois de 2026, dont 25 femmes", "de": "Hinrichtungen mindestens in den ersten 11 Monaten 2026, darunter 25 Frauen"}},
+    "exec-azar-1405": {"value": 65, "period": "2026-11-22 – 2026-12-21", "source": "Voice of America — 22 Dec 2026 (citing HRANA)", "url": "https://www.voanews.com/a/iranian-courts-executed-at-least-65-people-in-past-month/8238926.html",
+      "text": {"fa": "اعدام دست‌کم در آذر ۱۴۰۵، از جمله یک زن؛ و ۱۷ حکم تازهٔ اعدام", "ar": "حالة إعدام على الأقل في شهر آذر، بينها امرأة؛ و17 حكمًا جديدًا بالإعدام", "en": "executions at least in the Persian month of Azar, including one woman; plus 17 new death sentences", "fr": "exécutions au moins pendant le mois persan d’Azar, dont une femme ; et 17 nouvelles condamnations à mort", "de": "Hinrichtungen mindestens im persischen Monat Azar, darunter eine Frau; dazu 17 neue Todesurteile"}},
+    "exec-nov-2026": {"value": 50, "period": "2026-11", "source": "IHRNGO — 4 Dec 2026", "url": "https://iranhr.net/en/articles/9235/",
+      "text": {"fa": "اعدام دست‌کم در نوامبر ۲۰۲۶", "ar": "حالة إعدام على الأقل في نوفمبر 2026", "en": "executions at least in November 2026", "fr": "exécutions au moins en novembre 2026", "de": "Hinrichtungen mindestens im November 2026"}},
+    "exec-protest-2026": {"value": 41, "period": "2026-01-01 – 2026-12-20", "source": "HRANA — 25 Dec 2026", "url": "https://www.en-hrana.org/annual-statistical-report-of-human-rights-conditions-in-iran-2026/", "since": [],
+      "text": {"fa": "اعدام در پیوند با اعتراضات دی‌ماه ۱۴۰۴", "ar": "عملية إعدام مرتبطة باحتجاجات يناير 2026", "en": "executions linked to the January 2026 protests", "fr": "exécutions liées aux manifestations de janvier 2026", "de": "Hinrichtungen mit Bezug zu den Protesten vom Januar 2026"}},
+    "death-row-protest": {"value": 136, "period": "2026-12-22", "source": "IHRNGO — 22 Dec 2026", "url": "https://iranhr.net/en/articles/9255/",
+      "text": {"fa": "نفر دست‌کم با حکم اعدام (دست‌کم بدوی) در پیوند با اعتراضات دی‌ماه", "ar": "شخصًا على الأقل صدرت بحقهم أحكام بالإعدام، ابتدائية على الأقل، على خلفية احتجاجات يناير", "en": "people or more sentenced to death, at least at first instance, over the January protests", "fr": "personnes au moins condamnées à mort, au minimum en première instance, pour les manifestations de janvier", "de": "Menschen mindestens mit einem zumindest erstinstanzlichen Todesurteil wegen der Januarproteste"}},
+    "sentences-2026": {"value": 258, "period": "2026-01-01 – 2026-12-20", "source": "HRANA — 25 Dec 2026", "url": "https://www.en-hrana.org/annual-statistical-report-of-human-rights-conditions-in-iran-2026/",
+      "text": {"fa": "نفر محکوم به اعدام در سال ۲۰۲۶", "ar": "شخصًا حُكم عليهم بالإعدام في 2026", "en": "people sentenced to death in 2026", "fr": "personnes condamnées à mort en 2026", "de": "zum Tode verurteilte Menschen im Jahr 2026"}},
+    "arrests-2026": {"value": 59712, "period": "2026-01-01 – 2026-12-20", "source": "HRANA — 25 Dec 2026", "url": "https://www.en-hrana.org/annual-statistical-report-of-human-rights-conditions-in-iran-2026/",
+      "text": {"fa": "بازداشت به‌سبب فعالیت مدنی، عقیدتی یا سیاسی در سال ۲۰۲۶", "ar": "معتقلًا بسبب نشاط مدني أو عقائدي أو سياسي في 2026", "en": "people arrested for civil, ideological or political activities in 2026", "fr": "personnes arrêtées pour des activités civiles, idéologiques ou politiques en 2026", "de": "wegen zivilgesellschaftlicher, weltanschaulicher oder politischer Aktivitäten Festgenommene im Jahr 2026"}},
+    "killed-2025-26": {"value": 7068, "period": "2025-12 – 2026-12", "source": "HRANA — 25 Dec 2026", "url": "https://www.en-hrana.org/annual-statistical-report-of-human-rights-conditions-in-iran-2026/",
+      "text": {"fa": "مرگ تأییدشده دست‌کم در اعتراضات سراسری که از دی ۱۴۰۴ آغاز شد", "ar": "حالة وفاة مؤكدة على الأقل في الاحتجاجات التي عمّت البلاد منذ ديسمبر 2025", "en": "deaths confirmed so far in the nationwide protests that began in December 2025", "fr": "morts confirmées au moins lors des manifestations nationales commencées en décembre 2025", "de": "bestätigte Todesfälle mindestens bei den landesweiten Protesten seit Dezember 2025"}},
+    "women-2026": {"value": 420, "period": "2026-01", "source": "Rudaw — citing HRANA and IHRNGO, Sept 2026", "url": "https://rudaw.net/english/categories/iran/1079338",
+      "text": {"fa": "زن در میان نام‌های ثبت‌شده برای سرکوب دی‌ماه", "ar": "امرأة بين الأسماء الموثّقة لقمع يناير 2026", "en": "women among those named for the January 2026 crackdown", "fr": "femmes parmi les victimes identifiées de la répression de janvier 2026", "de": "Frauen unter den namentlich erfassten Opfern der Niederschlagung im Januar 2026"}},
+    "killed-2022": {"value": 551, "period": "2022", "source": "Iran Human Rights (IHRNGO) — 2022", "url": "https://iranhr.net/en/print/5/6200/",
+      "text": {"fa": "معترض کشته‌شده در جنبش ۱۴۰۱، از جمله ۶۸ کودک و ۴۹ زن", "ar": "محتجًّا قُتلوا في حركة 2022، بينهم 68 طفلًا و49 امرأة", "en": "protesters killed in the 2022 movement, including 68 children and 49 women", "fr": "manifestants tués lors du mouvement de 2022, dont 68 enfants et 49 femmes", "de": "bei der Bewegung 2022 getötete Demonstrierende, darunter 68 Kinder und 49 Frauen"}}
+  }
+}
