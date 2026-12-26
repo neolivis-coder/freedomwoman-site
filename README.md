@@ -1,3 +1,7 @@
+[English](README.md) · [Français](README.fr.md) · [فارسی](README.fa.md)
+
+> **Update 26 Dec 2026** — Daily news updates continue; live statistics added. Full version history: [CHANGELOG.md](CHANGELOG.md)
+
 <p align="center">
   <img src="docs/images/banner.svg" alt="Woman, Life, Freedom — زن، زندگی، آزادی. A quiet typographic banner with a single candle flame." width="100%">
 </p>
