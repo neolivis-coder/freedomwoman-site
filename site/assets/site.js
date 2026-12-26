@@ -179,15 +179,67 @@
     load().catch(() => {});
     setInterval(() => { if (!document.hidden) load().catch(() => {}); }, 10 * 60e3);
   }
-  // view counter (abacus: a counter only, no cookies); counted once per browser session
-  const vb = $("[data-views]");
-  if (vb && window.fetch) {
-    let seen = false;
-    try { seen = sessionStorage.getItem("wlf-seen") === "1"; sessionStorage.setItem("wlf-seen", "1"); } catch (e) {}
-    const base = "https://abacus.jasoncameron.dev/";
-    fetch(base + (seen ? "get" : "hit") + "/freedomwoman-neocities/views").then((r) => r.json()).then((j) => {
-      if (typeof j.value === "number") { vb.textContent = j.value.toLocaleString(document.documentElement.lang === "fa" ? "fa-IR" : document.documentElement.lang); vb.closest(".views").hidden = false; }
-    }).catch(() => {});
+  // visit counts (abacus: plain counters, no cookies, no identifiers). Not counted with Do Not Track / Global Privacy Control.
+  const vb = $("[data-views]"), panel = $("[data-visits]");
+  if (window.fetch && (vb || panel)) {
+    const quiet = navigator.globalPrivacyControl === true || navigator.doNotTrack === "1";
+    const L = document.documentElement.lang || "en", loc = L === "fa" ? "fa-IR" : L === "ar" ? "ar-u-nu-latn" : L;
+    const nf = (n) => n.toLocaleString(loc);
+    const ss = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
+    // null = not available (never shown as 0)
+    const call = (op, key) => fetch(`https://abacus.jasoncameron.dev/${quiet ? "get" : op}/freedomwoman-neocities/${key}`)
+      .then((r) => (r.status === 404 ? { value: 0 } : r.json())).then((j) => (typeof j.value === "number" ? j.value : null)).catch(() => null);
+    const day = (back = 0) => new Date(Date.now() - back * 864e5).toISOString().slice(0, 10);
+    const show = (k, n) => { const el = panel && $(`[data-v="${k}"]`, panel); if (el) el.textContent = n === null ? "—" : nf(n); };
+    const footer = (n) => { if (vb && n !== null) { vb.textContent = nf(n); vb.closest(".views").hidden = false; } };
+    const bars = (k, rows) => {
+      const ul = panel && $(`[data-v="${k}"]`, panel);
+      if (!ul) return;
+      const ok = rows.filter((r) => r[1] !== null), top = Math.max(1, ...ok.map((r) => r[1]));
+      ul.textContent = "";
+      for (const [name, n] of ok) {
+        const li = document.createElement("li"), a = document.createElement("span"), i = document.createElement("i"), b = document.createElement("b");
+        a.textContent = name; b.textContent = nf(n); i.style.setProperty("--w", `${Math.round((n / top) * 100)}%`);
+        li.append(a, i, b); ul.append(li);
+      }
+    };
+    const fresh = ss.get("wlf-seen") !== "1", newDay = ss.get("wlf-day") !== day();
+    ss.set("wlf-seen", "1"); ss.set("wlf-day", day());
+    const refresh = (first) => Promise.all([call(first && fresh ? "hit" : "get", "views"), first && newDay ? call("hit", "day-" + day()) : panel ? call("get", "day-" + day()) : null])
+      .then(([total, today]) => { footer(total); show("total", total); show("today", today); return today; });
+    const langHit = newDay ? call("hit", "lang-" + L) : Promise.resolve();
+    const started = refresh(true);
+    if (panel) {
+      const START = "2026-12-26", df = (iso) => new Intl.DateTimeFormat(loc, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(iso + "T12:00:00Z"));
+      call("get", "day-" + day(1)).then((y) => show("yesterday", day(1) < START ? null : y));
+      if ($('[data-v="week"]', panel)) {
+        const past = [6, 5, 4, 3, 2, 1].map((n) => day(n)).filter((d) => d >= START);
+        Promise.all([Promise.all(past.map((d) => call("get", "day-" + d))), started]).then(([v, today]) => bars("week", [...past.map((d, i) => [df(d), v[i]]), [df(day()), today]]));
+        const names = { fa: "فارسی", ar: "العربية", en: "English", fr: "Français", de: "Deutsch" };
+        langHit.then(() => Promise.all(Object.keys(names).map((k) => call("get", "lang-" + k)))).then((v) => bars("langs", Object.keys(names).map((k, i) => [names[k], v[i]]).sort((a, b) => b[1] - a[1])));
+      }
+    }
+    // people online: every open, visible page adds 1 to one shared counter each 30 s; the growth between two of our own beats is the number of people here
+    const GAP = 3e4;
+    let last = null, timer = 0;
+    try { last = JSON.parse(ss.get("wlf-beat")); } catch (e) {}
+    const plan = (ms) => { clearTimeout(timer); timer = setTimeout(beat, ms); };
+    async function beat() {
+      if (document.hidden) return;
+      const v = await call("hit", "beat"), t = Date.now();
+      if (v === null) { if (!last) show("online", null); return plan(GAP * 2); }
+      const gap = last ? t - last.t : 0;
+      let n = last ? last.n : null;
+      if (gap > GAP * 0.6 && gap < GAP * 2) n = Math.max(quiet ? 0 : 1, Math.round(((v - last.v) * GAP) / gap));
+      else if (gap >= GAP * 2) n = null;
+      last = { t, v, n }; ss.set("wlf-beat", JSON.stringify(last));
+      if (n !== null) show("online", n);
+      if (panel && gap) refresh(false);
+      plan(GAP);
+    }
+    const resume = () => { const age = last ? Date.now() - last.t : Infinity; if (last && last.n !== null && age < GAP * 2) show("online", last.n); plan(age < GAP ? GAP - age : 0); };
+    document.addEventListener("visibilitychange", () => (document.hidden ? clearTimeout(timer) : resume()));
+    if (!document.hidden) resume();
   }
   // videos: load the player only when the visitor asks for it (youtube-nocookie)
   document.addEventListener("click", (e) => {
@@ -379,7 +431,7 @@
     render();
   };
   const homeGrid = $(".mgrid");
-  if (homeGrid) buildMonth(homeGrid, "calendar.html");
+  if (homeGrid) buildMonth(homeGrid, (document.body.dataset.search || "").replace(/search\.json$/, "") + "calendar.html");
   const calgrid = $(".calgrid");
   if (calgrid && !homeGrid) { const box = document.createElement("section"); box.className = "mgrid mbox"; box.dataset.kind = "anniv"; calgrid.prepend(box); buildMonth(box, ""); }
 }

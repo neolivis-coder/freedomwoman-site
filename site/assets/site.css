@@ -560,3 +560,19 @@ html[dir=rtl] .chart svg{direction:ltr}
 .more.light{color:#f3c77a}
 .card h3,.ulist .t,.crow b,.case h2{overflow-wrap:anywhere;hyphens:auto}
 .fig bdi,.fig small a{display:inline-block;direction:ltr;unicode-bidi:isolate}
+.fig .since{display:block;width:fit-content;margin:8px auto 0;padding:2px 12px;border-radius:999px;background:#f3c77a;color:#2a1b19;font-size:13px;font-weight:700;text-decoration:none}
+.panel .fig .since{margin-inline:0}
+.visits{margin-block:28px}
+.vrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.vt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.vt strong{display:block;font-family:var(--head);font-size:clamp(26px,3.4vw,38px);line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
+.vt span{color:var(--mute);font-size:14px}
+.vt.on span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2e8b57;margin-inline-end:6px}
+.vcols{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;margin-block:20px 12px}
+.vcols h3{font-size:17px;margin:0 0 8px}
+.vbars{list-style:none;margin:0;padding:0}
+.vbars li{display:grid;grid-template-columns:8.5em 1fr auto;align-items:center;gap:10px;padding-block:5px;font-size:14px}
+.vbars i{height:12px;background:linear-gradient(var(--red),var(--red)) no-repeat 0 0/var(--w,0) 100%;border-radius:6px;overflow:hidden}
+[dir=rtl] .vbars i{background-position:100% 0}
+.vbars b{font-variant-numeric:tabular-nums}
+@media (max-width:640px){.vrow{grid-template-columns:1fr 1fr}.vcols{grid-template-columns:1fr}}
