@@ -90,7 +90,6 @@
     };
     $$("[data-m]").forEach((b) => b.addEventListener("click", () => { pressGroup(b); filter = b.dataset.m; apply(); }));
     input.addEventListener("input", apply);
-    addEventListener("claude:export", (e) => e.detail?.setRows?.("#wall", cards.filter((c) => !c.hidden).map((c) => ({ name: c.querySelector("h3").textContent, details: c.querySelector(".meta").textContent }))));
   }
 
   // search page
@@ -132,7 +131,7 @@
   }));
 
   // PWA: service worker (skipped where not allowed) + install offer on first visit
-  if ("serviceWorker" in navigator && location.protocol === "https:" && !location.hostname.endsWith("claude.ai") && !location.hostname.includes("claudeusercontent")) {
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
     navigator.serviceWorker.register(document.body.dataset.root + "sw.js").catch(() => {});
   }
   let deferred = null;
