@@ -302,11 +302,7 @@ and each article links to its source.
 
 ## Licence
 
-No licence file is present in this repository yet, so no reuse rights are
-granted by default. The site's writing, memorial content and imagery
-remain the work of their authors and sources; please ask the authors
-before reusing them. Choosing and adding a licence is a decision for
-Robabeh Kamali Ardakani and Morteza Delavar.
+Code is licensed under the **MIT Licence**; original editorial and memorial content under **CC BY-NC-ND 4.0** (attribution, non-commercial, no derivatives). See [LICENSE](LICENSE). Material credited to human-rights organisations, news outlets or other sources remains theirs.
 
 ---
 

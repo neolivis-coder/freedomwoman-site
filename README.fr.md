@@ -270,13 +270,7 @@ appartient, et chaque article lie sa source.
 
 ## Licence
 
-Aucun fichier de licence n'est encore présent dans ce dépôt, donc aucun
-droit de réutilisation n'est accordé par défaut. Les textes, le contenu du
-mémorial et les images du site restent l'œuvre de leurs auteurs et de leurs
-sources ; demandez aux auteurs avant de les réutiliser. Choisir et ajouter
-une licence est une décision pour Robabeh Kamali Ardakani et Morteza
-Delavar. C'est un manque connu, indiqué ici plutôt que comblé par une
-supposition.
+Le code est sous **licence MIT** ; le contenu éditorial et mémoriel original sous **CC BY-NC-ND 4.0** (attribution, non commercial, sans modification). Voir [LICENSE](LICENSE). Le matériel crédité à des organisations de défense des droits humains, des médias ou d'autres sources reste leur propriété.
 
 ## Historique des versions
 
